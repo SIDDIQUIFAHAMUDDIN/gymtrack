@@ -1,25 +1,29 @@
-/* =====================================================
-   GYMTRACK - COMPLETE STYLE.CSS
-   ===================================================== */
-
-
-/* ================= RESET ================= */
+:root {
+    --black: #080808;
+    --dark: #101010;
+    --card: #151515;
+    --red: #ed202b;
+    --white: #ffffff;
+    --muted: #929292;
+    --border: #292929;
+}
 
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #0b0d10;
-    color: #f5f5f5;
-    line-height: 1.6;
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
 }
 
 a {
@@ -27,913 +31,871 @@ a {
     color: inherit;
 }
 
-button,
-input,
-select {
+button {
     font: inherit;
 }
 
-button {
-    cursor: pointer;
+.red {
+    color: var(--red);
 }
 
-
-/* ================= CONTAINER ================= */
-
-.container {
-    width: min(1120px, 92%);
-    margin: auto;
+.background-glow {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: var(--red);
+    opacity: .08;
+    filter: blur(170px);
+    top: 150px;
+    right: -200px;
+    pointer-events: none;
+    z-index: -1;
 }
 
-
-/* ================= NAVBAR ================= */
+/* NAVBAR */
 
 .navbar {
+    height: 85px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(8,8,8,.95);
     position: sticky;
     top: 0;
     z-index: 1000;
-
-    background: rgba(11, 13, 16, 0.96);
-
-    border-bottom: 1px solid #29313a;
-
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(15px);
 }
-
-.nav-inner {
-    min-height: 70px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 20px;
-}
-
-
-/* Logo */
 
 .logo {
-    font-size: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Barlow Condensed', sans-serif;
     font-weight: 900;
+    font-size: 27px;
     letter-spacing: 1px;
 }
 
-.logo span {
-    color: #ff7a18;
+.logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 50%;
 }
-
-
-/* Navigation */
 
 .nav-links {
     display: flex;
-    align-items: center;
-    gap: 18px;
-
-    flex-wrap: wrap;
+    gap: 30px;
 }
 
 .nav-links a {
-    color: #9aa5b1;
-
-    font-size: 14px;
-    font-weight: 600;
-
-    transition: 0.2s;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #aaa;
+    transition: .3s;
 }
 
-.nav-links a:hover {
-    color: #ffffff;
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--red);
 }
 
+.nav-btn {
+    background: var(--red);
+    padding: 14px 20px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: .3s;
+}
 
-/* Mobile menu button */
+.nav-btn:hover,
+.primary-btn:hover {
+    background: #b90d19;
+    transform: translateY(-3px);
+}
 
-.menu-btn {
+.menu-toggle {
     display: none;
-
-    background: transparent;
-
+    background: none;
+    border: none;
     color: white;
-
-    border: 1px solid #29313a;
-
-    border-radius: 8px;
-
-    padding: 8px 11px;
-
-    font-size: 20px;
+    font-size: 27px;
+    cursor: pointer;
 }
 
-
-/* ================= MAIN ================= */
-
-main {
-    padding: 50px 0 80px;
-}
-
-
-/* ================= HERO ================= */
+/* HERO */
 
 .hero {
-    min-height: 70vh;
-
+    min-height: 650px;
+    padding: 85px 9%;
     display: grid;
-    place-items: center;
-
-    text-align: center;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
 }
 
-.hero-content {
-    max-width: 760px;
-}
-
-.badge {
-    color: #ff7a18;
-
-    font-size: 12px;
-
+.eyebrow,
+.section-tag {
+    color: var(--red);
+    font-size: 11px;
     font-weight: 800;
-
     letter-spacing: 2px;
+}
 
-    text-transform: uppercase;
+.live-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 12px var(--red);
 }
 
 .hero h1 {
-    font-size: clamp(42px, 7vw, 76px);
-
-    line-height: 1.05;
-
-    margin: 18px 0;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(60px, 7vw, 100px);
+    font-weight: 900;
+    line-height: .91;
+    letter-spacing: -2px;
+    margin: 27px 0;
 }
 
 .hero h1 span {
-    color: #ff7a18;
+    color: var(--red);
 }
 
-.hero p {
-    color: #9aa5b1;
-
-    max-width: 650px;
-
-    margin: 0 auto 28px;
-
-    font-size: 16px;
-}
-
-
-/* ================= HEADINGS ================= */
-
-h2 {
-    font-size: 30px;
-
-    line-height: 1.2;
-
-    margin: 5px 0 8px;
-}
-
-h3 {
-    font-size: 19px;
-}
-
-.accent {
-    color: #ff7a18;
-}
-
-.muted {
-    color: #9aa5b1;
-}
-
-
-/* ================= SECTION HEADER ================= */
-
-.section-head {
-    display: flex;
-
-    align-items: flex-end;
-
-    justify-content: space-between;
-
-    gap: 20px;
-
-    margin-bottom: 24px;
-}
-
-
-/* ================= BUTTONS ================= */
-
-.actions {
-    display: flex;
-
-    gap: 12px;
-
-    justify-content: center;
-
-    flex-wrap: wrap;
-}
-
-.btn {
-    border: 0;
-
-    border-radius: 10px;
-
-    padding: 12px 18px;
-
-    font-weight: 800;
-
-    display: inline-flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    gap: 8px;
-
-    transition: 0.2s;
-}
-
-.btn-primary {
-    background: #ff7a18;
-
-    color: #111;
-}
-
-.btn-primary:hover {
-    background: #ff9847;
-
-    transform: translateY(-1px);
-}
-
-.btn-secondary {
-    background: #181d23;
-
-    color: white;
-
-    border: 1px solid #29313a;
-}
-
-.btn-secondary:hover {
-    background: #222830;
-}
-
-.btn-danger {
-    background: transparent;
-
-    color: #ff6670;
-
-    border: 1px solid #4b2930;
-}
-
-.btn-danger:hover {
-    background: #2a171b;
-}
-
-
-/* ================= GRID ================= */
-
-.grid {
-    display: grid;
-
-    gap: 18px;
-}
-
-.grid-2 {
-    grid-template-columns: repeat(2, 1fr);
-}
-
-.grid-3 {
-    grid-template-columns: repeat(3, 1fr);
-}
-
-.grid-4 {
-    grid-template-columns: repeat(4, 1fr);
-}
-
-
-/* ================= CARD ================= */
-
-.card {
-    background: #12161b;
-
-    border: 1px solid #29313a;
-
-    border-radius: 16px;
-
-    padding: 22px;
-
-    transition: 0.2s;
-}
-
-.card:hover {
-    border-color: #39434e;
-}
-
-
-/* ================= DASHBOARD STATS ================= */
-
-.icon-box {
-    font-size: 26px;
-
-    margin-bottom: 8px;
-}
-
-.stat-label {
-    color: #9aa5b1;
-
-    font-size: 13px;
-
-    margin-bottom: 3px;
-}
-
-.stat-number {
-    font-size: 34px;
-
-    font-weight: 900;
-
-    color: #ffffff;
-}
-
-
-/* ================= FORM ================= */
-
-.form-grid {
-    display: grid;
-
-    grid-template-columns: repeat(2, 1fr);
-
-    gap: 16px;
-}
-
-.form-group {
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 7px;
-}
-
-.form-group.full {
-    grid-column: 1 / -1;
-}
-
-label {
+.hero-content > p {
+    color: var(--muted);
     font-size: 14px;
-
-    font-weight: 700;
-
-    color: #e8edf2;
+    line-height: 1.9;
+    max-width: 480px;
 }
 
-
-/* Inputs */
-
-input,
-select {
-    width: 100%;
-
-    background: #0e1115;
-
-    color: white;
-
-    border: 1px solid #29313a;
-
-    border-radius: 9px;
-
-    padding: 12px;
-
-    outline: none;
-
-    transition: 0.2s;
-}
-
-input::placeholder {
-    color: #65707c;
-}
-
-input:focus,
-select:focus {
-    border-color: #ff7a18;
-
-    box-shadow: 0 0 0 2px rgba(255, 122, 24, 0.1);
-}
-
-
-/* ================= MUSCLE BUTTONS ================= */
-
-.muscle-buttons {
+.hero-buttons {
     display: flex;
-
-    gap: 10px;
-
+    gap: 15px;
     flex-wrap: wrap;
-
-    margin: 24px 0;
+    margin-top: 32px;
 }
 
-.muscle-btn {
-    background: #12161b;
-
-    border: 1px solid #29313a;
-
-    color: #dddddd;
-
-    padding: 11px 15px;
-
-    border-radius: 10px;
-
-    transition: 0.2s;
-}
-
-.muscle-btn:hover {
-    background: #ff7a18;
-
-    border-color: #ff7a18;
-
-    color: #111;
-
+.primary-btn,
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+    padding: 17px 22px;
+    font-size: 11px;
     font-weight: 800;
+    letter-spacing: 1px;
+    transition: .3s;
 }
 
-.muscle-btn.active {
-    background: #ff7a18;
-
-    border-color: #ff7a18;
-
-    color: #111;
-
-    font-weight: 800;
+.primary-btn {
+    background: var(--red);
 }
 
+.secondary-btn {
+    border: 1px solid #444;
+}
 
-/* ================= EXERCISE LIST ================= */
+.secondary-btn:hover {
+    border-color: var(--red);
+    color: var(--red);
+}
 
-.exercise-list {
+.hero-note {
+    margin-top: 55px;
+    color: #888;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
     display: flex;
-
-    flex-direction: column;
-
+    align-items: center;
     gap: 12px;
 }
 
-
-/* Exercise card */
-
-.exercise-card {
-    display: flex;
-
-    align-items: center;
-
-    gap: 16px;
-
-    background: #12161b;
-
-    border: 1px solid #29313a;
-
-    border-radius: 14px;
-
-    padding: 18px;
-
-    transition: 0.2s;
+.red-line {
+    height: 2px;
+    width: 40px;
+    background: var(--red);
 }
 
-.exercise-card:hover {
-    border-color: #ff7a18;
+/* HERO VISUAL */
 
-    transform: translateY(-1px);
+.hero-visual {
+    position: relative;
 }
 
-
-/* Exercise number */
-
-.exercise-number {
-    color: #ff7a18;
-
-    font-weight: 900;
-
-    min-width: 32px;
-}
-
-
-/* Exercise information */
-
-.exercise-info {
-    flex: 1;
-}
-
-.exercise-info h3 {
-    margin-bottom: 2px;
-}
-
-.exercise-info p {
-    color: #9aa5b1;
-
-    font-size: 13px;
-}
-
-
-/* Exercise metadata */
-
-.exercise-meta {
-    display: flex;
-
-    gap: 7px;
-
-    flex-wrap: wrap;
-
-    margin-top: 8px;
-}
-
-.exercise-meta span {
-    background: #181d23;
-
-    padding: 4px 8px;
-
-    border-radius: 6px;
-
-    font-size: 12px;
-
-    color: #dce2e8;
-}
-
-
-/* ================= EXERCISE CHECK BUTTON ================= */
-
-.check {
-    width: 36px;
-
-    height: 36px;
-
-    flex-shrink: 0;
-
-    border-radius: 50%;
-
-    border: 1px solid #4b5560;
-
-    background: transparent;
-
-    color: #777;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    font-weight: bold;
-
-    transition: 0.2s;
-}
-
-.check:hover {
-    border-color: #35d07f;
-
-    color: #35d07f;
-}
-
-.check.done {
-    background: #35d07f;
-
-    border-color: #35d07f;
-
-    color: #08120c;
-}
-
-
-/* ================= LIST ================= */
-
-.list {
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 10px;
-}
-
-.list-item {
-    display: flex;
-
-    justify-content: space-between;
-
-    align-items: center;
-
-    gap: 15px;
-
-    background: #12161b;
-
-    border: 1px solid #29313a;
-
-    padding: 16px;
-
-    border-radius: 12px;
-
-    transition: 0.2s;
-}
-
-.list-item:hover {
-    border-color: #39434e;
-}
-
-
-/* ================= PILLS ================= */
-
-.pill {
-    display: inline-block;
-
-    padding: 5px 9px;
-
-    border-radius: 999px;
-
-    background: #252b31;
-
-    color: #dfe5eb;
-
-    font-size: 12px;
-
-    white-space: nowrap;
-}
-
-.pill.accent {
-    background: #3a2517;
-
-    color: #ffab70;
-}
-
-
-/* ================= EMPTY STATE ================= */
-
-.empty {
-    text-align: center;
-
-    padding: 45px 20px;
-
-    color: #9aa5b1;
-
-    background: #12161b;
-
-    border: 1px dashed #29313a;
-
-    border-radius: 14px;
-}
-
-
-/* ================= PROGRESS ================= */
-
-.progress-wrap {
-    height: 10px;
-
-    background: #252b31;
-
-    border-radius: 20px;
-
+.hero-image {
+    height: 460px;
+    background:
+        linear-gradient(0deg, #080808 0%, transparent 70%),
+        linear-gradient(90deg, rgba(0,0,0,.2), rgba(0,0,0,.3)),
+        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1000')
+        center/cover;
+    border: 1px solid #333;
+    position: relative;
     overflow: hidden;
+}
 
+.hero-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(237,32,43,.3);
+    box-shadow: inset 0 0 80px rgba(237,32,43,.12);
+}
+
+.hero-image-text {
+    position: absolute;
+    bottom: 35px;
+    left: 30px;
+    z-index: 2;
+}
+
+.hero-image-text span {
+    font-size: 10px;
+    color: var(--red);
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero-image-text h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 43px;
+    line-height: 1;
+    margin-top: 10px;
+}
+
+.floating-card {
+    position: absolute;
+    bottom: 90px;
+    left: -45px;
+    background: #191919;
+    border: 1px solid #333;
+    padding: 18px 22px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    box-shadow: 0 15px 40px #000;
+}
+
+.floating-icon {
+    width: 38px;
+    height: 38px;
+    background: var(--red);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+
+.floating-card small {
+    color: #888;
+    font-size: 9px;
+}
+
+.floating-card h3 {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.hero-number {
+    text-align: right;
+    color: #777;
+    font-size: 11px;
     margin-top: 15px;
 }
 
-.progress-fill {
-    height: 100%;
+/* STATS */
 
-    width: 0;
-
-    background: #ff7a18;
-
-    border-radius: 20px;
-
-    transition: width 0.5s ease;
-}
-
-
-/* ================= FOOTER ================= */
-
-footer {
-    border-top: 1px solid #29313a;
-
-    padding: 28px 0;
-
+.stats {
+    background: #111;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 35px 8%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
     text-align: center;
-
-    color: #9aa5b1;
-
-    font-size: 14px;
 }
 
+.stat-item {
+    border-right: 1px solid #333;
+}
 
-/* ================= TOAST ================= */
+.stat-item:last-child {
+    border: none;
+}
 
-.toast {
-    position: fixed;
+.stat-item h2 {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 43px;
+    color: var(--red);
+}
 
-    right: 20px;
+.stat-item span {
+    color: var(--red);
+}
 
-    bottom: 20px;
+.stat-item p {
+    color: #888;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-top: 5px;
+}
 
-    z-index: 2000;
+/* GENERAL SECTION */
 
-    background: #182018;
+.section {
+    padding: 100px 9%;
+}
 
-    border: 1px solid #31573e;
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 45px;
+}
 
+.section-heading h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 900;
+    margin-top: 13px;
+}
+
+.section-heading h2 span {
+    color: var(--red);
+}
+
+.section-heading > p {
+    max-width: 240px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* FEATURES */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 35px 27px;
+    position: relative;
+    transition: .3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--red);
+}
+
+.feature-card > span {
+    position: absolute;
+    right: 25px;
+    top: 30px;
+    color: #555;
+    font-size: 12px;
+}
+
+.feature-icon {
+    color: var(--red);
+    font-size: 35px;
+    margin-bottom: 30px;
+}
+
+.feature-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* MUSCLE CARDS */
+
+.muscle-section {
+    background: #0e0e0e;
+}
+
+.muscle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.muscle-card {
+    height: 290px;
+    position: relative;
+    overflow: hidden;
+    background: #181818;
+    border: 1px solid #292929;
+}
+
+.muscle-image {
+    position: absolute;
+    inset: 0;
+    background-position: center;
+    background-size: cover;
+    transition: .6s;
+    opacity: .7;
+}
+
+.muscle-card:hover .muscle-image {
+    transform: scale(1.08);
+    opacity: 1;
+}
+
+.chest {
+    background-image: url('https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=700');
+}
+
+.back {
+    background-image: url('https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?w=700');
+}
+
+.shoulders {
+    background-image: url('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=700');
+}
+
+.arms {
+    background-image: url('https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=700');
+}
+
+.legs {
+    background-image: url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=700');
+}
+
+.abs {
+    background-image: url('https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=700');
+}
+
+.muscle-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, #080808 0%, transparent 100%);
+}
+
+.muscle-info {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    z-index: 2;
+}
+
+.muscle-info span {
+    color: var(--red);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.muscle-info h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 35px;
+    margin: 7px 0;
+}
+
+.muscle-info b {
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* WORKOUT CARDS */
+
+.text-link {
+    font-size: 10px;
+    color: var(--red);
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.workout-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.workout-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    transition: .3s;
+}
+
+.workout-card:hover {
+    border-color: var(--red);
+    transform: translateY(-5px);
+}
+
+.workout-top {
+    height: 210px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.workout-top::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, #111, transparent);
+}
+
+.workout-top span,
+.workout-top b {
+    position: relative;
+    z-index: 1;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.workout-top span {
+    color: var(--red);
+}
+
+.workout-top b {
+    font-size: 25px;
+}
+
+.chest-bg {
+    background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700');
+}
+
+.back-bg {
+    background-image: url('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=700');
+}
+
+.legs-bg {
+    background-image: url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=700');
+}
+
+.workout-details {
+    padding: 25px;
+}
+
+.workout-details h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 27px;
+}
+
+.workout-details p {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 12px 0 20px;
+}
+
+.workout-details a {
+    color: var(--red);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* SCHEDULE */
+
+.schedule-section {
+    background: #0e0e0e;
+}
+
+.schedule-container {
+    border: 1px solid #333;
+    background: #151515;
+}
+
+.days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border-bottom: 1px solid #333;
+}
+
+.day {
+    padding: 22px 5px;
+    color: #888;
+    background: none;
+    border: none;
+    border-right: 1px solid #333;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.day.active,
+.day:hover {
+    background: var(--red);
     color: white;
-
-    padding: 13px 17px;
-
-    border-radius: 10px;
-
-    display: none;
-
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
-.toast.show {
-    display: block;
+.schedule-content {
+    padding: 45px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
 }
 
+.schedule-content span {
+    color: #888;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
 
-/* =====================================================
-   TABLET
-   ===================================================== */
+.schedule-content h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 45px;
+    margin-top: 10px;
+}
 
-@media (max-width: 900px) {
+.schedule-result {
+    border-left: 3px solid var(--red);
+    padding-left: 25px;
+}
 
-    .grid-4 {
-        grid-template-columns: repeat(2, 1fr);
+.schedule-result h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 35px;
+    margin: 7px 0;
+}
+
+.schedule-result p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* CTA */
+
+.cta-section {
+    padding: 100px 9%;
+    text-align: center;
+    background:
+        linear-gradient(rgba(0,0,0,.88), rgba(0,0,0,.94)),
+        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1400')
+        center/cover;
+    border-top: 1px solid #292929;
+}
+
+.cta-content h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(55px, 8vw, 90px);
+    line-height: .95;
+    margin: 22px 0;
+}
+
+.cta-content h2 span {
+    color: var(--red);
+}
+
+.cta-content p {
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+/* FOOTER */
+
+.footer {
+    padding: 45px 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+    background: #080808;
+    border-top: 1px solid #292929;
+}
+
+.footer-brand p {
+    color: #777;
+    font-size: 9px;
+    margin-top: 10px;
+    letter-spacing: 1px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    font-size: 9px;
+    font-weight: 800;
+    color: #999;
+}
+
+.footer-links a:hover {
+    color: var(--red);
+}
+
+.copyright {
+    width: 100%;
+    border-top: 1px solid #292929;
+    padding-top: 20px;
+    text-align: center;
+    color: #666;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+
+    .navbar {
+        padding: 0 5%;
     }
 
-    .grid-3 {
-        grid-template-columns: repeat(2, 1fr);
+    .nav-links {
+        gap: 15px;
     }
 
-    /* Mobile navigation */
+    .nav-links a {
+        font-size: 9px;
+    }
 
-    .menu-btn {
+    .hero {
+        padding: 70px 6%;
+        gap: 30px;
+    }
+
+    .section {
+        padding: 75px 6%;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .navbar {
+        height: 70px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .logo img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .menu-toggle {
         display: block;
     }
 
     .nav-links {
         display: none;
-    }
-
-    .nav-links.open {
-        display: flex;
-
         position: absolute;
-
         top: 70px;
-
         left: 0;
-
-        right: 0;
-
-        background: #0b0d10;
-
-        padding: 18px;
-
+        width: 100%;
+        padding: 25px;
+        background: #101010;
+        border-bottom: 1px solid #333;
         flex-direction: column;
-
-        align-items: flex-start;
-
-        border-bottom: 1px solid #29313a;
+        gap: 25px;
     }
 
-}
-
-
-/* =====================================================
-   MOBILE
-   ===================================================== */
-
-@media (max-width: 650px) {
-
-    main {
-        padding-top: 35px;
+    .nav-links.show {
+        display: flex;
     }
 
-    .grid-2,
-    .grid-3,
-    .grid-4 {
-        grid-template-columns: 1fr;
-    }
-
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .form-group.full {
-        grid-column: auto;
-    }
-
-    .section-head {
-        align-items: flex-start;
-
-        flex-direction: column;
+    .nav-links a {
+        font-size: 12px;
     }
 
     .hero {
-        min-height: 65vh;
+        grid-template-columns: 1fr;
+        padding: 65px 7%;
     }
 
     .hero h1 {
-        font-size: 43px;
+        font-size: 67px;
     }
 
-    .hero p {
-        font-size: 14px;
+    .hero-image {
+        height: 340px;
     }
 
-    .list-item {
+    .floating-card {
+        left: -5px;
+        bottom: 65px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px 10px;
+    }
+
+    .stat-item:nth-child(2) {
+        border-right: none;
+    }
+
+    .feature-grid,
+    .muscle-grid,
+    .workout-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .muscle-card {
+        height: 310px;
+    }
+
+    .section-heading {
         align-items: flex-start;
-
         flex-direction: column;
     }
 
-    .exercise-card {
+    .schedule-content {
+        padding: 30px 20px;
+        flex-direction: column;
         align-items: flex-start;
     }
 
-    .exercise-number {
-        min-width: 25px;
+    .days {
+        overflow-x: auto;
     }
 
-    .muscle-buttons {
-        gap: 7px;
+    .day {
+        min-width: 48px;
+        padding: 18px 5px;
     }
 
-    .muscle-btn {
-        padding: 9px 12px;
-
-        font-size: 13px;
+    .schedule-result {
+        margin-top: 15px;
     }
 
-    .btn {
-        width: 100%;
+    .footer {
+        flex-direction: column;
+        align-items: flex-start;
     }
 
-    .actions .btn {
-        width: auto;
+    .footer-links {
+        gap: 15px;
     }
 
-}
-/* ================= DIET PLAN ================= */
-
-.meal-card {
-    position: relative;
-}
-
-.complete-meal,
-.water-glass {
-    cursor: pointer;
-    border: 1px solid rgba(255,255,255,0.15);
-    background: rgba(255,255,255,0.06);
-    color: white;
-    transition: 0.2s ease;
-}
-
-.complete-meal {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    font-size: 20px;
-}
-
-.complete-meal:hover,
-.water-glass:hover {
-    transform: scale(1.05);
-}
-
-.complete-meal.completed,
-.water-glass.completed {
-    background: #ff7a18;
-    border-color: #ff7a18;
-    color: white;
-}
-
-.water-glasses {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 20px 0;
-}
-
-.water-glass {
-    width: 52px;
-    height: 52px;
-    border-radius: 12px;
-    font-size: 22px;
-}
-
-.meal-card .exercise-meta span {
-    display: inline-block;
-}
-.logo {
-    display: flex;
-    align-items: center;
-}
-
-.logo img {
-    width: 55px;
-    height: 55px;
-    object-fit: contain;
-    display: block;
 }
