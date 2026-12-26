@@ -1,5 +1,5 @@
 /* =====================================================
-   GYMTRACK - FIXED APP.JS
+   GYMTRACK - PROFESSIONAL APP.JS
    ===================================================== */
 
 const STORAGE = {
@@ -15,7 +15,6 @@ const STORAGE = {
    ===================================================== */
 
 const workoutData = {
-
     chest: [
         ["Bench Press", "4", "10"],
         ["Incline Dumbbell Press", "3", "10"],
@@ -65,47 +64,75 @@ const workoutData = {
 
 
 /* =====================================================
-   HELPERS
+   STORAGE HELPERS
    ===================================================== */
 
 function getData(key, defaultValue) {
-
-    const saved = localStorage.getItem(key);
-
-    if (!saved) {
-        return defaultValue;
-    }
-
     try {
-        return JSON.parse(saved);
-    } catch {
+        const saved = localStorage.getItem(key);
+        return saved ? JSON.parse(saved) : defaultValue;
+    } catch (error) {
+        console.error("Storage read error:", error);
         return defaultValue;
     }
 }
-
 
 function saveData(key, value) {
+    try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+    } catch (error) {
+        console.error("Storage save error:", error);
+        showToast("Unable to save data. Check browser storage.");
+        return false;
+    }
+}
 
-    localStorage.setItem(
-        key,
-        JSON.stringify(value)
-    );
+function getProfile() {
+    const profile = getData(STORAGE.profile, {});
+
+    return {
+        ...profile,
+        name: profile.name || "Gym Member",
+        weight:
+            Number.isFinite(Number(profile.weight)) &&
+            profile.weight !== null &&
+            profile.weight !== "" &&
+            Number(profile.weight) > 0
+                ? Number(profile.weight)
+                : null
+    };
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
 }
 
 
+/* =====================================================
+   NOTIFICATIONS
+   ===================================================== */
+
 function showToast(message) {
-
     const toast = document.getElementById("toast");
-
     if (!toast) return;
 
     toast.textContent = message;
-
     toast.classList.add("show");
+    toast.style.display = "block";
 
-    setTimeout(() => {
+    clearTimeout(showToast.timer);
+
+    showToast.timer = setTimeout(() => {
         toast.classList.remove("show");
-    }, 2000);
+        toast.style.display = "";
+    }, 2500);
 }
 
 
@@ -114,19 +141,25 @@ function showToast(message) {
    ===================================================== */
 
 function setupNavigation() {
-
-    const menuBtn =
-        document.getElementById("menuBtn");
-
-    const navLinks =
-        document.getElementById("navLinks");
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
 
     if (!menuBtn || !navLinks) return;
 
     menuBtn.addEventListener("click", () => {
+        const open = navLinks.classList.toggle("active");
+        navLinks.classList.toggle("open", open);
 
-        navLinks.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", String(open));
+        menuBtn.textContent = open ? "✕" : "☰";
+    });
 
+    navLinks.addEventListener("click", event => {
+        if (event.target.closest("a")) {
+            navLinks.classList.remove("active", "open");
+            menuBtn.setAttribute("aria-expanded", "false");
+            menuBtn.textContent = "☰";
+        }
     });
 }
 
@@ -136,233 +169,102 @@ function setupNavigation() {
    ===================================================== */
 
 let selectedWorkout = "chest";
-
 let completed = [];
 
-
 function showWorkout(type) {
-
     selectedWorkout = type;
 
-    const list =
-        document.getElementById("exerciseList");
-
+    const list = document.getElementById("exerciseList");
     if (!list) return;
 
-    const exercises =
-        workoutData[type];
-
+    const exercises = workoutData[type];
     if (!exercises) return;
 
-
-    /* Change title */
-
-    const title =
-        document.getElementById("workoutTitle");
+    const title = document.getElementById("workoutTitle");
 
     if (title) {
-
         title.textContent =
-            type.charAt(0).toUpperCase()
-            + type.slice(1)
-            + " Workout";
-
+            type.charAt(0).toUpperCase() +
+            type.slice(1) + " Workout";
     }
 
-
-    /* Change description */
-
-    const info =
-        document.getElementById("workoutInfo");
+    const info = document.getElementById("workoutInfo");
 
     if (info) {
-
         info.textContent =
             `${exercises.length} exercises • Complete your workout and save it to history.`;
-
     }
-
-
-    /* Clear */
 
     list.innerHTML = "";
 
-
-    /* Create exercises */
-
     exercises.forEach((exercise, index) => {
+        const key = type + "-" + index;
+        const isDone = completed.includes(key);
 
-        const card =
-            document.createElement("div");
-
-        card.className =
-            "exercise-card";
-
-
-        const isDone =
-            completed.includes(
-                type + "-" + index
-            );
-
+        const card = document.createElement("div");
+        card.className = "exercise-card";
 
         card.innerHTML = `
-
-            <div class="exercise-number">
-                ${index + 1}
-            </div>
+            <div class="exercise-number">${index + 1}</div>
 
             <div class="exercise-info">
-
-                <h3>
-                    ${exercise[0]}
-                </h3>
-
-                <p>
-                    ${type.toUpperCase()}
-                </p>
+                <h3>${escapeHTML(exercise[0])}</h3>
+                <p>${escapeHTML(type.toUpperCase())}</p>
 
                 <div class="exercise-meta">
-
-                    <span>
-                        ${exercise[1]} Sets
-                    </span>
-
-                    <span>
-                        ${exercise[2]} Reps
-                    </span>
-
+                    <span>${escapeHTML(exercise[1])} Sets</span>
+                    <span>${escapeHTML(exercise[2])} Reps</span>
                 </div>
-
             </div>
 
-            <button
-                class="check ${isDone ? "done" : ""}"
-                data-index="${index}"
-                type="button"
-            >
+            <button class="check ${isDone ? "done" : ""}"
+                data-index="${index}" type="button"
+                aria-label="Mark exercise complete">
                 ✓
             </button>
         `;
 
-
         list.appendChild(card);
-
     });
 
+    list.querySelectorAll(".check").forEach(button => {
+        button.addEventListener("click", () => {
+            const key = selectedWorkout + "-" + button.dataset.index;
 
-    /* Complete buttons */
-
-    list
-        .querySelectorAll(".check")
-        .forEach(button => {
-
-            button.addEventListener(
-                "click",
-                () => {
-
-                    const key =
-                        selectedWorkout
-                        + "-"
-                        + button.dataset.index;
-
-
-                    if (
-                        completed.includes(key)
-                    ) {
-
-                        completed =
-                            completed.filter(
-                                item => item !== key
-                            );
-
-                        button.classList.remove(
-                            "done"
-                        );
-
-                    } else {
-
-                        completed.push(key);
-
-                        button.classList.add(
-                            "done"
-                        );
-
-                    }
-
-                }
-            );
-
+            if (completed.includes(key)) {
+                completed = completed.filter(item => item !== key);
+                button.classList.remove("done");
+            } else {
+                completed.push(key);
+                button.classList.add("done");
+            }
         });
+    });
 
-
-    /* Active button */
-
-    document
-        .querySelectorAll("[data-workout]")
-        .forEach(button => {
-
-            button.classList.toggle(
-                "active",
-                button.dataset.workout === type
-            );
-
-        });
+    document.querySelectorAll("[data-workout]").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.workout === type
+        );
+    });
 }
 
-
 function setupWorkoutPage() {
-
-    const list =
-        document.getElementById("exerciseList");
-
+    const list = document.getElementById("exerciseList");
     if (!list) return;
 
-
-    /* IMPORTANT:
-       Attach buttons */
-
-    const buttons =
-        document.querySelectorAll(
-            "[data-workout]"
-        );
-
-
-    buttons.forEach(button => {
-
-        button.addEventListener(
-            "click",
-            function () {
-
-                showWorkout(
-                    this.dataset.workout
-                );
-
-            }
-        );
-
+    document.querySelectorAll("[data-workout]").forEach(button => {
+        button.addEventListener("click", () => {
+            showWorkout(button.dataset.workout);
+        });
     });
-
-
-    /* First workout */
 
     showWorkout("chest");
 
-
-    /* Save workout */
-
-    const saveButton =
-        document.getElementById(
-            "startWorkout"
-        );
-
+    const saveButton = document.getElementById("startWorkout");
 
     if (saveButton) {
-
-        saveButton.addEventListener(
-            "click",
-            saveCurrentWorkout
-        );
-
+        saveButton.addEventListener("click", saveCurrentWorkout);
     }
 }
 
@@ -372,75 +274,102 @@ function setupWorkoutPage() {
    ===================================================== */
 
 function saveCurrentWorkout() {
+    const history = getData(STORAGE.history, []);
+    const exercises = workoutData[selectedWorkout];
 
-    const history =
-        getData(
-            STORAGE.history,
-            []
-        );
+    if (!exercises) return;
 
+    const completedCount = exercises.filter((_, index) =>
+        completed.includes(selectedWorkout + "-" + index)
+    ).length;
 
-    const exercises =
-        workoutData[selectedWorkout];
+    if (completedCount === 0) {
+        showToast("Complete at least one exercise first.");
+        return;
+    }
 
-
-    const completedCount =
-        exercises.filter(
-            (_, index) =>
-                completed.includes(
-                    selectedWorkout
-                    + "-"
-                    + index
-                )
-        ).length;
-
+    const now = new Date();
 
     const workout = {
-
         id: Date.now(),
-
         name:
-            selectedWorkout
-                .charAt(0)
-                .toUpperCase()
-            +
+            selectedWorkout.charAt(0).toUpperCase() +
             selectedWorkout.slice(1),
-
-        date:
-            new Date().toLocaleDateString(),
-
-        time:
-            new Date().toLocaleTimeString(),
-
-        exercises:
-            exercises.length,
-
-        completed:
-            completedCount
-
+        date: now.toLocaleDateString(),
+        dateISO: getLocalDateKey(now),
+        time: now.toLocaleTimeString(),
+        exercises: exercises.length,
+        completed: completedCount
     };
-
 
     history.unshift(workout);
 
-
-    saveData(
-        STORAGE.history,
-        history
-    );
-
+    if (!saveData(STORAGE.history, history)) return;
 
     completed = [];
+    showWorkout(selectedWorkout);
+
+    showToast("Workout saved successfully!");
+}
 
 
-    showWorkout(
-        selectedWorkout
-    );
+/* =====================================================
+   DATE HELPERS AND WORKOUT STREAK
+   ===================================================== */
 
+function getLocalDateKey(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
 
-    showToast(
-        "Workout saved successfully!"
-    );
+    return `${year}-${month}-${day}`;
+}
+
+function getWorkoutDate(workout) {
+    if (workout.dateISO &&
+        /^\d{4}-\d{2}-\d{2}$/.test(workout.dateISO)) {
+        return workout.dateISO;
+    }
+
+    const parsed = new Date(workout.date);
+
+    if (Number.isNaN(parsed.getTime())) return null;
+
+    return getLocalDateKey(parsed);
+}
+
+function calculateStreak(history) {
+    const dates = [...new Set(
+        history.map(getWorkoutDate).filter(Boolean)
+    )].sort().reverse();
+
+    if (!dates.length) return 0;
+
+    const today = new Date();
+    const yesterday = new Date(today);
+    yesterday.setDate(today.getDate() - 1);
+
+    let cursor = getLocalDateKey(today);
+
+    if (!dates.includes(cursor)) {
+        cursor = getLocalDateKey(yesterday);
+
+        if (!dates.includes(cursor)) return 0;
+    }
+
+    let streak = 0;
+
+    for (const date of dates) {
+        if (date !== cursor) break;
+
+        streak++;
+
+        const previous = new Date(cursor + "T12:00:00");
+        previous.setDate(previous.getDate() - 1);
+        cursor = getLocalDateKey(previous);
+    }
+
+    return streak;
 }
 
 
@@ -449,215 +378,89 @@ function saveCurrentWorkout() {
    ===================================================== */
 
 function setupExerciseLibrary() {
-
-    const list =
-        document.getElementById(
-            "libraryList"
-        );
-
+    const list = document.getElementById("libraryList");
     if (!list) return;
-
 
     let currentFilter = "all";
 
-
     function render() {
+        const searchInput = document.getElementById("exerciseSearch");
 
-        const searchInput =
-            document.getElementById(
-                "exerciseSearch"
-            );
-
-
-        const search =
-            searchInput
-                ? searchInput.value
-                    .toLowerCase()
-                    .trim()
-                : "";
-
+        const search = searchInput
+            ? searchInput.value.toLowerCase().trim()
+            : "";
 
         let allExercises = [];
 
-
-        Object.keys(workoutData)
-            .forEach(muscle => {
-
-                workoutData[muscle]
-                    .forEach(exercise => {
-
-                        allExercises.push({
-
-                            name: exercise[0],
-
-                            sets: exercise[1],
-
-                            reps: exercise[2],
-
-                            muscle: muscle
-
-                        });
-
-                    });
-
+        Object.keys(workoutData).forEach(muscle => {
+            workoutData[muscle].forEach(exercise => {
+                allExercises.push({
+                    name: exercise[0],
+                    sets: exercise[1],
+                    reps: exercise[2],
+                    muscle
+                });
             });
+        });
 
+        const filtered = allExercises.filter(exercise => {
+            const matchesFilter =
+                currentFilter === "all" ||
+                exercise.muscle === currentFilter;
 
-        const filtered =
-            allExercises.filter(exercise => {
+            const matchesSearch =
+                exercise.name.toLowerCase().includes(search) ||
+                exercise.muscle.toLowerCase().includes(search);
 
-                const matchesFilter =
-                    currentFilter === "all"
-                    ||
-                    exercise.muscle ===
-                    currentFilter;
-
-
-                const matchesSearch =
-                    exercise.name
-                        .toLowerCase()
-                        .includes(search)
-                    ||
-                    exercise.muscle
-                        .toLowerCase()
-                        .includes(search);
-
-
-                return (
-                    matchesFilter
-                    &&
-                    matchesSearch
-                );
-
-            });
-
+            return matchesFilter && matchesSearch;
+        });
 
         list.innerHTML = "";
 
-
-        if (filtered.length === 0) {
-
-            list.innerHTML = `
-                <div class="empty">
-                    No exercises found.
-                </div>
-            `;
-
+        if (!filtered.length) {
+            list.innerHTML = '<div class="empty">No exercises found.</div>';
             return;
         }
 
+        filtered.forEach((exercise, index) => {
+            const card = document.createElement("div");
+            card.className = "exercise-card";
 
-        filtered.forEach(
-            (exercise, index) => {
+            card.innerHTML = `
+                <div class="exercise-number">${index + 1}</div>
 
-                const card =
-                    document.createElement(
-                        "div"
-                    );
+                <div class="exercise-info">
+                    <h3>${escapeHTML(exercise.name)}</h3>
+                    <p>${escapeHTML(exercise.muscle)}</p>
 
-                card.className =
-                    "exercise-card";
-
-
-                card.innerHTML = `
-
-                    <div class="exercise-number">
-                        ${index + 1}
+                    <div class="exercise-meta">
+                        <span>${escapeHTML(exercise.sets)} Sets</span>
+                        <span>${escapeHTML(exercise.reps)} Reps</span>
                     </div>
+                </div>
+            `;
 
-                    <div class="exercise-info">
-
-                        <h3>
-                            ${exercise.name}
-                        </h3>
-
-                        <p>
-                            ${exercise.muscle}
-                        </p>
-
-                        <div class="exercise-meta">
-
-                            <span>
-                                ${exercise.sets} Sets
-                            </span>
-
-                            <span>
-                                ${exercise.reps} Reps
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                `;
-
-
-                list.appendChild(card);
-
-            }
-        );
+            list.appendChild(card);
+        });
     }
 
-
-    /* Search */
-
-    const search =
-        document.getElementById(
-            "exerciseSearch"
-        );
-
+    const search = document.getElementById("exerciseSearch");
 
     if (search) {
-
-        search.addEventListener(
-            "input",
-            render
-        );
-
+        search.addEventListener("input", render);
     }
 
+    document.querySelectorAll("[data-filter]").forEach(button => {
+        button.addEventListener("click", () => {
+            currentFilter = button.dataset.filter;
 
-    /* Filter buttons */
+            document.querySelectorAll("[data-filter]").forEach(btn => {
+                btn.classList.toggle("active", btn === button);
+            });
 
-    document
-        .querySelectorAll(
-            "[data-filter]"
-        )
-        .forEach(button => {
-
-            button.addEventListener(
-                "click",
-                () => {
-
-                    currentFilter =
-                        button.dataset.filter;
-
-
-                    document
-                        .querySelectorAll(
-                            "[data-filter]"
-                        )
-                        .forEach(btn => {
-
-                            btn.classList.remove(
-                                "active"
-                            );
-
-                        });
-
-
-                    button.classList.add(
-                        "active"
-                    );
-
-
-                    render();
-
-                }
-            );
-
+            render();
         });
-
+    });
 
     render();
 }
@@ -668,118 +471,51 @@ function setupExerciseLibrary() {
    ===================================================== */
 
 function setupHistory() {
-
-    const list =
-        document.getElementById(
-            "historyList"
-        );
-
+    const list = document.getElementById("historyList");
     if (!list) return;
 
-
     function render() {
+        const history = getData(STORAGE.history, []);
 
-        const history =
-            getData(
-                STORAGE.history,
-                []
-            );
-
-
-        if (history.length === 0) {
-
-            list.innerHTML = `
-                <div class="empty">
-                    No workouts completed yet.
-                </div>
-            `;
-
+        if (!history.length) {
+            list.innerHTML = '<div class="empty">No workouts completed yet.</div>';
             return;
         }
 
-
         list.innerHTML = "";
 
-
         history.forEach(workout => {
-
-            const item =
-                document.createElement(
-                    "div"
-                );
-
-            item.className =
-                "list-item";
-
+            const item = document.createElement("div");
+            item.className = "list-item";
 
             item.innerHTML = `
-
                 <div>
-
-                    <h3>
-                        ${workout.name} Workout
-                    </h3>
-
-                    <p class="muted">
-                        ${workout.date}
-                    </p>
-
+                    <h3>${escapeHTML(workout.name)} Workout</h3>
+                    <p class="muted">${escapeHTML(workout.date)}</p>
                 </div>
 
                 <span class="pill accent">
-                    ${workout.completed}/${workout.exercises}
-                    Done
+                    ${Number(workout.completed) || 0}/${Number(workout.exercises) || 0} Done
                 </span>
-
             `;
 
-
             list.appendChild(item);
-
         });
-
     }
-
 
     render();
 
-
-    const clearButton =
-        document.getElementById(
-            "clearHistory"
-        );
-
+    const clearButton = document.getElementById("clearHistory");
 
     if (clearButton) {
+        clearButton.addEventListener("click", () => {
+            if (!confirm("Clear all workout history?")) return;
 
-        clearButton.addEventListener(
-            "click",
-            () => {
+            if (!saveData(STORAGE.history, [])) return;
 
-                if (
-                    !confirm(
-                        "Clear all workout history?"
-                    )
-                ) {
-                    return;
-                }
-
-
-                localStorage.removeItem(
-                    STORAGE.history
-                );
-
-
-                render();
-
-
-                showToast(
-                    "History cleared!"
-                );
-
-            }
-        );
-
+            render();
+            showToast("History cleared!");
+        });
     }
 }
 
@@ -789,182 +525,76 @@ function setupHistory() {
    ===================================================== */
 
 function setupPlanner() {
-
-    const form =
-        document.getElementById(
-            "plannerForm"
-        );
-
-    const list =
-        document.getElementById(
-            "plannerList"
-        );
-
+    const form = document.getElementById("plannerForm");
+    const list = document.getElementById("plannerList");
 
     if (!form || !list) return;
 
-
     function render() {
+        const planner = getData(STORAGE.planner, []);
 
-        const planner =
-            getData(
-                STORAGE.planner,
-                []
-            );
-
-
-        if (planner.length === 0) {
-
-            list.innerHTML = `
-                <div class="empty">
-                    No workouts planned yet.
-                </div>
-            `;
-
+        if (!planner.length) {
+            list.innerHTML = '<div class="empty">No workouts planned yet.</div>';
             return;
         }
 
-
         list.innerHTML = "";
 
+        planner.forEach((plan, index) => {
+            const item = document.createElement("div");
+            item.className = "list-item";
 
-        planner.forEach(
-            (plan, index) => {
+            item.innerHTML = `
+                <div>
+                    <h3>${escapeHTML(plan.day)}</h3>
+                    <p class="muted">${escapeHTML(plan.workout)}</p>
+                </div>
 
-                const item =
-                    document.createElement(
-                        "div"
-                    );
+                <button class="btn btn-danger"
+                    data-delete="${index}" type="button">
+                    Delete
+                </button>
+            `;
 
-                item.className =
-                    "list-item";
+            list.appendChild(item);
+        });
 
+        list.querySelectorAll("[data-delete]").forEach(button => {
+            button.addEventListener("click", () => {
+                const planner = getData(STORAGE.planner, []);
 
-                item.innerHTML = `
+                planner.splice(Number(button.dataset.delete), 1);
 
-                    <div>
+                if (!saveData(STORAGE.planner, planner)) return;
 
-                        <h3>
-                            ${plan.day}
-                        </h3>
-
-                        <p class="muted">
-                            ${plan.workout}
-                        </p>
-
-                    </div>
-
-                    <button
-                        class="btn btn-danger"
-                        data-delete="${index}"
-                        type="button"
-                    >
-                        Delete
-                    </button>
-
-                `;
-
-
-                list.appendChild(item);
-
-            }
-        );
-
-
-        list
-            .querySelectorAll(
-                "[data-delete]"
-            )
-            .forEach(button => {
-
-                button.addEventListener(
-                    "click",
-                    () => {
-
-                        const planner =
-                            getData(
-                                STORAGE.planner,
-                                []
-                            );
-
-
-                        planner.splice(
-                            Number(
-                                button.dataset.delete
-                            ),
-                            1
-                        );
-
-
-                        saveData(
-                            STORAGE.planner,
-                            planner
-                        );
-
-
-                        render();
-
-
-                        showToast(
-                            "Workout removed!"
-                        );
-
-                    }
-                );
-
+                render();
+                showToast("Workout removed!");
             });
-
+        });
     }
 
+    form.addEventListener("submit", event => {
+        event.preventDefault();
 
-    form.addEventListener(
-        "submit",
-        event => {
+        const day = document.getElementById("plannerDay")?.value;
+        const workout = document.getElementById("plannerWorkout")?.value;
 
-            event.preventDefault();
-
-
-            const day =
-                document.getElementById(
-                    "plannerDay"
-                ).value;
-
-
-            const workout =
-                document.getElementById(
-                    "plannerWorkout"
-                ).value;
-
-
-            const planner =
-                getData(
-                    STORAGE.planner,
-                    []
-                );
-
-
-            planner.push({
-                day: day,
-                workout: workout
-            });
-
-
-            saveData(
-                STORAGE.planner,
-                planner
-            );
-
-
-            render();
-
-
-            showToast(
-                "Workout added!"
-            );
-
+        if (!day || !workout) {
+            showToast("Please complete all fields.");
+            return;
         }
-    );
 
+        const planner = getData(STORAGE.planner, []);
+
+        planner.push({ day, workout });
+
+        if (!saveData(STORAGE.planner, planner)) return;
+
+        form.reset();
+        render();
+
+        showToast("Workout added!");
+    });
 
     render();
 }
@@ -975,150 +605,174 @@ function setupPlanner() {
    ===================================================== */
 
 function setupProgress() {
-
-    const form =
-        document.getElementById(
-            "progressForm"
-        );
-
-    const list =
-        document.getElementById(
-            "progressList"
-        );
-
+    const form = document.getElementById("progressForm");
+    const list = document.getElementById("progressList");
 
     if (!form || !list) return;
 
-
     function render() {
+        const progress = getData(STORAGE.progress, []);
 
-        const progress =
-            getData(
-                STORAGE.progress,
-                []
-            );
-
-
-        if (progress.length === 0) {
-
-            list.innerHTML = `
-                <div class="empty">
-                    No progress entries yet.
-                </div>
-            `;
-
+        if (!progress.length) {
+            list.innerHTML = '<div class="empty">No progress entries yet.</div>';
             return;
         }
 
-
         list.innerHTML = "";
 
-
         progress.forEach(entry => {
-
-            const item =
-                document.createElement(
-                    "div"
-                );
-
-            item.className =
-                "list-item";
-
+            const item = document.createElement("div");
+            item.className = "list-item";
 
             item.innerHTML = `
-
                 <div>
-
-                    <h3>
-                        ${entry.weight} kg
-                    </h3>
-
-                    <p class="muted">
-                        ${entry.date}
-                    </p>
-
+                    <h3>${Number(entry.weight)} kg</h3>
+                    <p class="muted">${escapeHTML(entry.date)}</p>
                 </div>
 
-                <span class="pill accent">
-                    Weight
-                </span>
-
+                <span class="pill accent">Weight</span>
             `;
 
-
             list.appendChild(item);
-
         });
-
     }
 
+    form.addEventListener("submit", event => {
+        event.preventDefault();
 
-    form.addEventListener(
-        "submit",
-        event => {
+        const input = document.getElementById("progressWeight");
+        const weight = Number(input?.value);
 
-            event.preventDefault();
-
-
-            const input =
-                document.getElementById(
-                    "progressWeight"
-                );
-
-
-            const weight =
-                Number(input.value);
-
-
-            if (!weight || weight <= 0) {
-
-                showToast(
-                    "Enter a valid weight."
-                );
-
-                return;
-            }
-
-
-            const progress =
-                getData(
-                    STORAGE.progress,
-                    []
-                );
-
-
-            progress.unshift({
-
-                weight: weight,
-
-                date:
-                    new Date()
-                        .toLocaleDateString()
-
-            });
-
-
-            saveData(
-                STORAGE.progress,
-                progress
-            );
-
-
-            input.value = "";
-
-
-            render();
-
-
-            showToast(
-                "Progress saved!"
-            );
-
+        if (!Number.isFinite(weight) || weight <= 0 || weight > 500) {
+            showToast("Enter a valid weight.");
+            return;
         }
-    );
 
+        const progress = getData(STORAGE.progress, []);
+
+        progress.unshift({
+            weight,
+            date: new Date().toLocaleDateString(),
+            dateISO: getLocalDateKey(new Date())
+        });
+
+        const profile = getProfile();
+        profile.weight = weight;
+
+        if (!saveData(STORAGE.progress, progress)) return;
+        if (!saveData(STORAGE.profile, profile)) return;
+
+        input.value = "";
+
+        render();
+
+        showToast("Progress and current weight updated!");
+
+        if (document.getElementById("statWeight")) {
+            setupDashboard();
+        }
+    });
 
     render();
+}
+
+
+/* =====================================================
+   DASHBOARD WEIGHT SETUP
+   ===================================================== */
+
+function setupWeightEditor() {
+    const weightDisplay = document.getElementById("statWeight");
+    if (!weightDisplay) return;
+
+    const card = weightDisplay.closest(".card");
+    if (!card || card.querySelector("#editWeightBtn")) return;
+
+    const button = document.createElement("button");
+
+    button.id = "editWeightBtn";
+    button.type = "button";
+    button.className = "btn btn-secondary";
+    button.textContent = "Set Weight";
+    button.style.marginTop = "15px";
+    button.style.padding = "9px 13px";
+    button.style.fontSize = "12px";
+
+    const form = document.createElement("form");
+    form.id = "weightEditor";
+    form.hidden = true;
+    form.style.marginTop = "12px";
+
+    form.innerHTML = `
+        <label for="dashboardWeight"
+            style="display:block;font-size:12px;margin-bottom:7px;color:#aaa">
+            Your weight (kg)
+        </label>
+
+        <input id="dashboardWeight"
+            type="number"
+            min="1"
+            max="500"
+            step="0.1"
+            placeholder="Enter weight"
+            required
+            style="width:100%;padding:10px;background:#222;color:white;border:1px solid #444;border-radius:6px">
+
+        <div style="display:flex;gap:8px;margin-top:9px">
+            <button type="submit" class="btn btn-primary"
+                style="padding:9px 12px;font-size:12px">
+                Save
+            </button>
+
+            <button type="button" id="cancelWeight"
+                class="btn btn-secondary"
+                style="padding:9px 12px;font-size:12px">
+                Cancel
+            </button>
+        </div>
+    `;
+
+    card.append(button, form);
+
+    button.addEventListener("click", () => {
+        form.hidden = false;
+        button.hidden = true;
+
+        form.querySelector("input").value =
+            getProfile().weight ?? "";
+
+        form.querySelector("input").focus();
+    });
+
+    document.getElementById("cancelWeight").addEventListener("click", () => {
+        form.hidden = true;
+        button.hidden = false;
+    });
+
+    form.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const input = document.getElementById("dashboardWeight");
+        const value = Number(input.value);
+
+        if (!Number.isFinite(value) || value <= 0 || value > 500) {
+            showToast("Please enter a valid weight.");
+            return;
+        }
+
+        const profile = getProfile();
+        profile.weight = value;
+
+        if (!saveData(STORAGE.profile, profile)) return;
+
+        weightDisplay.textContent = value + " kg";
+
+        form.hidden = true;
+        button.hidden = false;
+        button.textContent = "Edit Weight";
+
+        showToast("Your weight has been saved!");
+    });
 }
 
 
@@ -1127,203 +781,93 @@ function setupProgress() {
    ===================================================== */
 
 function setupDashboard() {
+    const workouts = document.getElementById("statWorkouts");
+    const progress = document.getElementById("statProgress");
+    const weight = document.getElementById("statWeight");
+    const recent = document.getElementById("recentWorkouts");
 
-    const workouts =
-        document.getElementById(
-            "statWorkouts"
-        );
+    if (!workouts && !progress && !weight && !recent) return;
 
-
-    const progress =
-        document.getElementById(
-            "statProgress"
-        );
-
-
-    const weight =
-        document.getElementById(
-            "statWeight"
-        );
-
-
-    const recent =
-        document.getElementById(
-            "recentWorkouts"
-        );
-
-
-    if (
-        !workouts &&
-        !progress &&
-        !weight &&
-        !recent
-    ) {
-        return;
-    }
-
-
-    const history =
-        getData(
-            STORAGE.history,
-            []
-        );
-
-
-    const progressData =
-        getData(
-            STORAGE.progress,
-            []
-        );
-
-
-    const profile =
-        getData(
-            STORAGE.profile,
-            {
-                name: "Gym Member",
-                weight: 55
-            }
-        );
-
+    const history = getData(STORAGE.history, []);
+    const progressData = getData(STORAGE.progress, []);
+    const profile = getProfile();
 
     if (workouts) {
-
-        workouts.textContent =
-            history.length;
-
+        workouts.textContent = history.length;
     }
-
 
     if (progress) {
-
-        progress.textContent =
-            progressData.length;
-
+        progress.textContent = progressData.length;
     }
-
 
     if (weight) {
-
-        weight.textContent =
-            profile.weight
-                ? profile.weight + " kg"
-                : "--";
-
+        weight.textContent = profile.weight !== null
+            ? profile.weight + " kg"
+            : "-- kg";
     }
 
-
-    const name =
-        document.getElementById(
-            "dashboardName"
-        );
-
+    const name = document.getElementById("dashboardName");
 
     if (name) {
-
-        name.textContent =
-            profile.name ||
-            "Gym Member";
-
+        name.textContent = profile.name;
     }
 
-
-    const streak =
-        document.getElementById(
-            "statStreak"
-        );
-
+    const streak = document.getElementById("statStreak");
 
     if (streak) {
-
-        streak.textContent =
-            history.length > 0
-                ? "1"
-                : "0";
-
+        streak.textContent = calculateStreak(history);
     }
 
-
     if (recent) {
-
-        if (history.length === 0) {
-
+        if (!history.length) {
             recent.innerHTML = `
                 <div class="empty">
                     No workouts completed yet.
+                    <br><br>
+                    Start your first workout today!
                 </div>
             `;
-
         } else {
-
             recent.innerHTML = "";
 
+            history.slice(0, 5).forEach(workout => {
+                const item = document.createElement("div");
+                item.className = "list-item";
 
-            history
-                .slice(0, 5)
-                .forEach(workout => {
+                item.innerHTML = `
+                    <div>
+                        <h3>${escapeHTML(workout.name)} Workout</h3>
+                        <p class="muted">
+                            ${escapeHTML(workout.date)}
+                        </p>
+                    </div>
 
-                    const item =
-                        document.createElement(
-                            "div"
-                        );
+                    <span class="pill accent">
+                        ${Number(workout.completed) || 0}/${Number(workout.exercises) || 0}
+                    </span>
+                `;
 
-                    item.className =
-                        "list-item";
-
-
-                    item.innerHTML = `
-
-                        <div>
-
-                            <h3>
-                                ${workout.name}
-                                Workout
-                            </h3>
-
-                            <p class="muted">
-                                ${workout.date}
-                            </p>
-
-                        </div>
-
-                        <span class="pill accent">
-                            ${workout.completed}/${workout.exercises}
-                        </span>
-
-                    `;
-
-
-                    recent.appendChild(item);
-
-                });
-
+                recent.appendChild(item);
+            });
         }
-
     }
+
+    setupWeightEditor();
 }
 
 
 /* =====================================================
-   START
+   APPLICATION START
    ===================================================== */
 
-document.addEventListener(
-    "DOMContentLoaded",
-    () => {
+document.addEventListener("DOMContentLoaded", () => {
+    setupNavigation();
+    setupWorkoutPage();
+    setupExerciseLibrary();
+    setupHistory();
+    setupPlanner();
+    setupProgress();
+    setupDashboard();
 
-        setupNavigation();
-
-        setupWorkoutPage();
-
-        setupExerciseLibrary();
-
-        setupHistory();
-
-        setupPlanner();
-
-        setupProgress();
-
-        setupDashboard();
-
-    }
-);
+    console.log("GYMTRACK initialized successfully.");
+});
