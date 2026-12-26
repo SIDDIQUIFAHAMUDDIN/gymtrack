@@ -862,7 +862,7 @@ function setupDashboard() {
 
 document.addEventListener("DOMContentLoaded", () => {
     setupNavigation();
-    setupWorkoutPage();
+    setupWorkoutsPage();
     setupExerciseLibrary();
     setupHistory();
     setupPlanner();
