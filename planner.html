@@ -1,273 +1,1241 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GYMTRACK | Workout Planner</title>
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+<style>
+:root {
+    --red: #ff3030;
+    --bg: #080808;
+    --panel: #121212;
+    --panel2: #191919;
+    --border: #292929;
+    --muted: #999;
+    --white: #fff;
+    --green: #45d69b;
+}
 
-    <title>GymTrack | Planner</title>
-    <title>Workout Planner | GymTrack</title>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-<meta name="description"
-content="Plan your workouts with GymTrack and organize your exercise routine for better consistency.">
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+}
 
-<meta name="robots" content="index, follow">
+button, input, select {
+    font: inherit;
+}
 
-<link rel="canonical"
-href="https://siddiquifahamuddin.github.io/gymtrack/planner.html">
+button {
+    cursor: pointer;
+}
 
-<link rel="stylesheet" href="style.css">
+/* SIDEBAR */
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="style.css">
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    inset: 0 auto 0 0;
+    background: #101010;
+    border-right: 1px solid var(--border);
+    padding: 28px 18px;
+    z-index: 20;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin: 5px 10px 40px;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+.nav-label {
+    color: #666;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 25px 12px 12px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    margin: 5px 0;
+    color: #aaa;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: white;
+    background: rgba(255,48,48,.13);
+}
+
+.nav-link.active {
+    border-left: 3px solid var(--red);
+}
+
+.nav-icon {
+    width: 23px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.sidebar-bottom {
+    position: absolute;
+    bottom: 25px;
+    left: 18px;
+    right: 18px;
+    padding: 16px;
+    background: #191919;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.sidebar-bottom strong {
+    color: var(--red);
+    font-size: 13px;
+}
+
+.sidebar-bottom p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 7px;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 250px;
+    padding: 30px 38px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 38px;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.breadcrumb span {
+    color: var(--red);
+}
+
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.date {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--red);
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.menu-btn {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 25px;
+}
+
+.heading {
+    margin-bottom: 28px;
+}
+
+.heading h1 {
+    font-size: clamp(28px, 4vw, 39px);
+    margin-bottom: 10px;
+    font-weight: 900;
+}
+
+.heading h1 span {
+    color: var(--red);
+}
+
+.heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* HERO */
+
+.hero {
+    padding: 27px;
+    min-height: 185px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 25px;
+    background:
+        linear-gradient(90deg, #090909 5%, rgba(9,9,9,.88) 55%, rgba(9,9,9,.35)),
+        url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1300&q=85")
+        center 45% / cover no-repeat;
+}
+
+.hero-tag {
+    color: var(--red);
+    font-weight: bold;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 13px;
+}
+
+.hero h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #ccc;
+    font-size: 13px;
+    line-height: 1.6;
+    max-width: 450px;
+}
+
+/* SUMMARY */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    padding: 19px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.summary-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.summary-card h2 {
+    font-size: 29px;
+    margin-top: 12px;
+}
+
+.summary-card small {
+    color: var(--red);
+    font-size: 11px;
+}
+
+/* LAYOUT */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(270px, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.panel-header h2 {
+    font-size: 18px;
+}
+
+.panel-header p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.red-btn {
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.red-btn:hover {
+    background: #d90000;
+}
+
+/* WEEK DAYS */
+
+.week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.day-card {
+    min-width: 0;
+    min-height: 125px;
+    padding: 12px 5px;
+    text-align: center;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: white;
+    transition: .2s;
+}
+
+.day-card:hover {
+    border-color: var(--red);
+}
+
+.day-card.selected {
+    background: rgba(255,48,48,.12);
+    border-color: var(--red);
+}
+
+.day-name {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.day-number {
+    font-size: 19px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.day-count {
+    color: var(--red);
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.today-label {
+    display: block;
+    color: var(--green);
+    font-size: 9px;
+    margin-top: 5px;
+}
+
+/* EXERCISE LIST */
+
+.exercise-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.exercise-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.exercise-item.done {
+    border-color: #245c43;
+}
+
+.exercise-item.done .exercise-name {
+    text-decoration: line-through;
+    color: #888;
+}
+
+.exercise-check {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--red);
+    flex-shrink: 0;
+}
+
+.exercise-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.exercise-name {
+    font-size: 14px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.exercise-meta {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.delete-btn {
+    background: transparent;
+    border: none;
+    color: #888;
+    font-size: 19px;
+    padding: 5px;
+}
+
+.delete-btn:hover {
+    color: var(--red);
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 28px 12px;
+    line-height: 1.6;
+    font-size: 13px;
+}
+
+/* FORM */
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    color: #aaa;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    background: #1b1b1b;
+    color: white;
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 7px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--red);
+}
+
+.form-group select option {
+    background: #171717;
+}
+
+/* PROGRESS */
+
+.progress-track {
+    width: 100%;
+    height: 9px;
+    background: #292929;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 13px 0 9px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: var(--red);
+    border-radius: 20px;
+    transition: .3s;
+}
+
+.progress-caption {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.tip {
+    background: rgba(255,48,48,.08);
+    border: 1px solid rgba(255,48,48,.2);
+    border-radius: 10px;
+    padding: 17px;
+    line-height: 1.6;
+}
+
+.tip strong {
+    color: var(--red);
+    font-size: 13px;
+}
+
+.tip p {
+    color: #bbb;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+/* NOTIFICATION */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #202020;
+    border: 1px solid var(--red);
+    border-radius: 8px;
+    padding: 13px 18px;
+    color: white;
+    font-size: 13px;
+    z-index: 100;
+    opacity: 0;
+    transform: translateY(15px);
+    pointer-events: none;
+    transition: .25s;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+.overlay {
+    display: none;
+}
+
+@media(max-width: 1050px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 750px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: .25s;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .overlay.show {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,.7);
+        z-index: 15;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px 15px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .date {
+        display: none;
+    }
+
+    .summary {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .summary-card {
+        padding: 15px;
+    }
+
+    .week-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .panel {
+        padding: 17px;
+    }
+
+    .hero {
+        padding: 21px;
+    }
+}
+
+@media(max-width: 380px) {
+    .week-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- ================= NAVBAR ================= -->
+<div class="overlay" id="overlay"></div>
+<div class="toast" id="toast"></div>
 
-    <header class="navbar">
+<div class="sidebar" id="sidebar">
 
-        <div class="container nav-inner">
+    <div class="logo">GYM<span>TRACK</span></div>
 
-            <!-- Logo -->
-            <a class="logo" href="index.html">
-                GYM<span>TRACK</span>
-            </a>
+    <div class="nav-label">MAIN MENU</div>
 
-            <!-- Mobile Menu Button -->
-            <button id="menuBtn" class="menu-btn">
-                ☰
-            </button>
+    <a href="index.html" class="nav-link">
+        <span class="nav-icon">⌂</span> Home
+    </a>
 
-            <!-- Navigation -->
-            <nav id="navLinks" class="nav-links">
+    <a href="dashboard.html" class="nav-link">
+        <span class="nav-icon">▦</span> Dashboard
+    </a>
 
-                <a href="index.html">
-                    Home
-                </a>
+    <a href="planner.html" class="nav-link active">
+        <span class="nav-icon">▣</span> Workout Planner
+    </a>
 
-                <a href="dashboard.html">
-                    Dashboard
-                </a>
+    <a href="workout.html" class="nav-link">
+        <span class="nav-icon">🏋</span> Workouts
+    </a>
 
-                <a href="workouts.html">
-                    Workouts
-                </a>
+    <a href="progress.html" class="nav-link">
+        <span class="nav-icon">↗</span> Progress
+    </a>
 
-                <a href="progress.html">
-                    Progress
-                </a>
+    <div class="nav-label">PERSONAL</div>
 
-                <a href="planner.html">
-                    Planner
-                </a>
+    <a href="diet.html" class="nav-link">
+        <span class="nav-icon">◈</span> Nutrition
+    </a>
 
-                <a href="history.html">
-                    History
-                </a>
+    <a href="profile.html" class="nav-link">
+        <span class="nav-icon">◎</span> My Profile
+    </a>
 
-                <a href="exercise.html">
-                    Exercise
-                </a>
+    <a href="quotes.html" class="nav-link">
+        <span class="nav-icon">❝</span> Motivation
+    </a>
 
-                <a href="profile.html">
-                    Profile
-                </a>
-                
-                <a href="diet.html">
-                    diet
-                </a>
-                 <a href="quotes.html">
-            quotes
-         </a>
+    <div class="sidebar-bottom">
+        <strong>PLAN. TRAIN. REPEAT.</strong>
+        <p>Build consistency through a balanced and organised routine.</p>
+    </div>
 
-            </nav>
+</div>
 
+<main class="main">
+
+    <header class="topbar">
+
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+        <div class="breadcrumb">
+            GYMTRACK / <span>WORKOUT PLANNER</span>
+        </div>
+
+        <div class="top-right">
+            <div class="date" id="currentDate"></div>
+            <div class="avatar" id="avatar">G</div>
         </div>
 
     </header>
 
+    <section class="heading">
+        <h1>WORKOUT <span>PLANNER</span></h1>
+        <p>Organise your training week. Track your exercises. Stay consistent.</p>
+    </section>
 
-    <!-- ================= MAIN ================= -->
+    <section class="hero">
+        <div class="hero-tag">YOUR TRAINING. YOUR PLAN.</div>
+        <h2>MAKE EVERY SESSION COUNT.</h2>
+        <p>Create your personal weekly schedule and keep your training organised in one place.</p>
+    </section>
 
-    <main class="container">
+    <!-- SUMMARY -->
 
-        <!-- Page Header -->
+    <section class="summary">
 
-        <div class="section-head">
-
-            <div>
-
-                <span class="badge">
-                    PLANNER
-                </span>
-
-                <h2>
-                    Weekly Workout Planner
-                </h2>
-
-                <p class="muted">
-                    Create and manage your weekly workout schedule.
-                </p>
-
-            </div>
-
+        <div class="summary-card">
+            <p>PLANNED EXERCISES</p>
+            <h2 id="totalExercises">0</h2>
+            <small>Across your weekly schedule</small>
         </div>
 
+        <div class="summary-card">
+            <p>COMPLETED EXERCISES</p>
+            <h2 id="completedExercises">0</h2>
+            <small>Marked as completed</small>
+        </div>
 
-        <!-- ================= ADD PLAN FORM ================= -->
+        <div class="summary-card">
+            <p>WEEKLY COMPLETION</p>
+            <h2 id="completionRate">0%</h2>
+            <small>Your current plan progress</small>
+        </div>
 
-        <form
-            id="plannerForm"
-            class="card form-grid"
-        >
+    </section>
 
-            <!-- Day -->
+    <div class="content-grid">
 
-            <div class="form-group">
+        <!-- LEFT COLUMN -->
 
-                <label for="plannerDay">
-                    Day
-                </label>
+        <section>
 
-                <select id="plannerDay">
+            <div class="panel">
 
-                    <option value="Monday">
-                        Monday
-                    </option>
+                <div class="panel-header">
+                    <div>
+                        <h2>Weekly Schedule</h2>
+                        <p>Select a day to view or manage exercises.</p>
+                    </div>
 
-                    <option value="Tuesday">
-                        Tuesday
-                    </option>
+                    <button class="red-btn" id="todayBtn" type="button">
+                        Today
+                    </button>
+                </div>
 
-                    <option value="Wednesday">
-                        Wednesday
-                    </option>
-
-                    <option value="Thursday">
-                        Thursday
-                    </option>
-
-                    <option value="Friday">
-                        Friday
-                    </option>
-
-                    <option value="Saturday">
-                        Saturday
-                    </option>
-
-                    <option value="Sunday">
-                        Sunday
-                    </option>
-
-                </select>
+                <div class="week-grid" id="weekGrid"></div>
 
             </div>
 
+            <div class="panel">
 
-            <!-- Workout -->
+                <div class="panel-header">
+                    <div>
+                        <h2 id="selectedDayTitle">Today's Exercises</h2>
+                        <p>Tick the checkbox when an exercise is completed.</p>
+                    </div>
+                </div>
 
-            <div class="form-group">
-
-                <label for="plannerWorkout">
-                    Workout
-                </label>
-
-                <select id="plannerWorkout">
-
-                    <option value="Chest">
-                        Chest
-                    </option>
-
-                    <option value="Back">
-                        Back
-                    </option>
-
-                    <option value="Shoulders">
-                        Shoulders
-                    </option>
-
-                    <option value="Arms">
-                        Arms
-                    </option>
-
-                    <option value="Legs">
-                        Legs
-                    </option>
-
-                    <option value="Abs">
-                        Abs
-                    </option>
-
-                    <option value="Rest">
-                        Rest
-                    </option>
-
-                </select>
-
-            </div>
-
-
-            <!-- Add Button -->
-
-            <div class="form-group full">
-
-                <button
-                    type="submit"
-                    class="btn btn-primary"
-                >
-                    + Add to Planner
-                </button>
-
-            </div>
-
-        </form>
-
-
-        <!-- ================= PLANNER LIST ================= -->
-
-        <section style="margin-top: 25px;">
-
-            <div
-                id="plannerList"
-                class="list"
-            >
-
-                <!-- JavaScript will generate
-                     planner items here -->
+                <div class="exercise-list" id="exerciseList"></div>
 
             </div>
 
         </section>
 
-    </main>
+        <!-- RIGHT COLUMN -->
 
+        <section>
 
-    <!-- ================= FOOTER ================= -->
+            <div class="panel">
 
-    <footer>
+                <div class="panel-header">
+                    <div>
+                        <h2>Add Exercise</h2>
+                        <p>Create a new workout for your selected day.</p>
+                    </div>
+                    <span style="font-size:23px;color:var(--red)">＋</span>
+                </div>
 
-        <div class="container">
+                <form id="exerciseForm">
 
-            GYMTRACK • Train smart. Track progress.
+                    <div class="form-group">
+                        <label for="exerciseName">Exercise Name</label>
+                        <input
+                            type="text"
+                            id="exerciseName"
+                            placeholder="Example: Bench Press"
+                            maxlength="50"
+                            required
+                        >
+                    </div>
 
-        </div>
+                    <div class="form-group">
+                        <label for="muscleGroup">Muscle Group</label>
+                        <select id="muscleGroup" required>
+                            <option value="Chest">Chest</option>
+                            <option value="Back">Back</option>
+                            <option value="Shoulders">Shoulders</option>
+                            <option value="Biceps">Biceps</option>
+                            <option value="Triceps">Triceps</option>
+                            <option value="Legs">Legs</option>
+                            <option value="Core">Core</option>
+                            <option value="Full Body">Full Body</option>
+                            <option value="Cardio">Cardio</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
 
-    </footer>
+                    <div class="form-group">
+                        <label for="sets">Sets</label>
+                        <input
+                            type="number"
+                            id="sets"
+                            min="1"
+                            max="20"
+                            value="3"
+                            required
+                        >
+                    </div>
 
+                    <div class="form-group">
+                        <label for="reps">Reps / Duration</label>
+                        <input
+                            type="text"
+                            id="reps"
+                            placeholder="Example: 10 reps"
+                            maxlength="30"
+                            required
+                        >
+                    </div>
 
-    <!-- Toast Notification -->
+                    <div class="form-group">
+                        <label for="exerciseDay">Training Day</label>
+                        <select id="exerciseDay" required></select>
+                    </div>
 
-    <div id="toast" class="toast"></div>
+                    <button class="red-btn" type="submit" style="width:100%">
+                        + Add To Weekly Plan
+                    </button>
 
+                </form>
 
-    <!-- JavaScript -->
+            </div>
 
-    <script src="app.js"></script>
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Plan Progress</h2>
+                        <p>Completion of your planned exercises.</p>
+                    </div>
+                </div>
+
+                <div class="progress-caption">
+                    <span>Completed</span>
+                    <strong id="progressText">0 / 0</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+            </div>
+
+            <div class="tip">
+                <strong>TRAIN SMART</strong>
+                <p>Include appropriate rest days, warm up before exercise, use controlled movements and adjust your training to your experience level.</p>
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<script>
+const STORAGE_KEY = "gymtrackPlanner";
+
+const days = [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+];
+
+const shortDays = [
+    "SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"
+];
+
+let selectedDay = new Date().getDay();
+let planner = {};
+
+const weekGrid = document.getElementById("weekGrid");
+const exerciseList = document.getElementById("exerciseList");
+const exerciseForm = document.getElementById("exerciseForm");
+const daySelect = document.getElementById("exerciseDay");
+
+function createEmptyPlanner() {
+    const data = {};
+
+    days.forEach(day => {
+        data[day] = [];
+    });
+
+    return data;
+}
+
+function loadPlanner() {
+    try {
+        const saved = JSON.parse(
+            localStorage.getItem(STORAGE_KEY) || "null"
+        );
+
+        planner = createEmptyPlanner();
+
+        if (saved && typeof saved === "object" && !Array.isArray(saved)) {
+            days.forEach(day => {
+                if (Array.isArray(saved[day])) {
+                    planner[day] = saved[day].filter(item =>
+                        item &&
+                        typeof item.name === "string"
+                    ).map(item => ({
+                        id: item.id || (
+                            Date.now() + Math.random()
+                        ),
+                        name: item.name,
+                        muscle: item.muscle || "Other",
+                        sets: item.sets || 3,
+                        reps: item.reps || "10 reps",
+                        done: Boolean(item.done)
+                    }));
+                }
+            });
+        }
+    } catch (error) {
+        planner = createEmptyPlanner();
+    }
+}
+
+function savePlanner() {
+    try {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(planner)
+        );
+        return true;
+    } catch (error) {
+        showToast("Unable to save. Check browser storage.");
+        return false;
+    }
+}
+
+function getAllExercises() {
+    return days.flatMap(day => planner[day] || []);
+}
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(showToast.timer);
+
+    showToast.timer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2400);
+}
+
+/* CREATE DAY OPTIONS */
+
+function initialiseDayOptions() {
+    daySelect.innerHTML = "";
+
+    days.forEach((day, index) => {
+        const option = document.createElement("option");
+        option.value = day;
+        option.textContent = day;
+        daySelect.appendChild(option);
+    });
+
+    daySelect.value = days[selectedDay];
+}
+
+/* WEEKLY SCHEDULE */
+
+function renderWeek() {
+    const today = new Date().getDay();
+
+    weekGrid.innerHTML = "";
+
+    days.forEach((day, index) => {
+        const exercises = planner[day] || [];
+        const completed = exercises.filter(item => item.done).length;
+
+        const card = document.createElement("button");
+
+        card.type = "button";
+        card.className = "day-card" +
+            (selectedDay === index ? " selected" : "");
+
+        const name = document.createElement("div");
+        name.className = "day-name";
+        name.textContent = shortDays[index];
+
+        const number = document.createElement("div");
+        number.className = "day-number";
+        number.textContent = index + 1;
+
+        const count = document.createElement("div");
+        count.className = "day-count";
+        count.textContent = exercises.length
+            ? `${completed}/${exercises.length} done`
+            : "Rest / Free";
+
+        card.append(name, number, count);
+
+        if (today === index) {
+            const todayLabel = document.createElement("span");
+            todayLabel.className = "today-label";
+            todayLabel.textContent = "TODAY";
+            card.appendChild(todayLabel);
+        }
+
+        card.addEventListener("click", () => {
+            selectedDay = index;
+            daySelect.value = day;
+            renderAll();
+        });
+
+        weekGrid.appendChild(card);
+    });
+}
+
+/* EXERCISE LIST */
+
+function renderExercises() {
+    const day = days[selectedDay];
+    const exercises = planner[day] || [];
+
+    document.getElementById("selectedDayTitle").textContent =
+        day + "'s Exercises";
+
+    exerciseList.innerHTML = "";
+
+    if (exercises.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent =
+            "No exercises planned for this day. Use the form to add your first exercise.";
+
+        exerciseList.appendChild(empty);
+        return;
+    }
+
+    exercises.forEach(exercise => {
+        const item = document.createElement("div");
+
+        item.className = "exercise-item" +
+            (exercise.done ? " done" : "");
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "exercise-check";
+        checkbox.checked = exercise.done;
+        checkbox.setAttribute("aria-label", "Mark as completed");
+
+        checkbox.addEventListener("change", () => {
+            exercise.done = checkbox.checked;
+
+            if (savePlanner()) {
+                renderAll();
+                showToast(
+                    exercise.done
+                        ? "Exercise completed!"
+                        : "Exercise marked incomplete."
+                );
+            }
+        });
+
+        const info = document.createElement("div");
+        info.className = "exercise-info";
+
+        const name = document.createElement("div");
+        name.className = "exercise-name";
+        name.textContent = exercise.name;
+
+        const meta = document.createElement("div");
+        meta.className = "exercise-meta";
+        meta.textContent =
+            `${exercise.muscle} • ${exercise.sets} sets • ${exercise.reps}`;
+
+        info.append(name, meta);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "delete-btn";
+        deleteButton.textContent = "×";
+        deleteButton.setAttribute("aria-label", "Delete exercise");
+
+        deleteButton.addEventListener("click", () => {
+            if (!confirm(`Delete ${exercise.name} from ${day}?`)) {
+                return;
+            }
+
+            planner[day] = planner[day].filter(
+                item => item.id !== exercise.id
+            );
+
+            if (savePlanner()) {
+                renderAll();
+                showToast("Exercise deleted.");
+            }
+        });
+
+        item.append(checkbox, info, deleteButton);
+        exerciseList.appendChild(item);
+    });
+}
+
+/* SUMMARY */
+
+function renderStats() {
+    const all = getAllExercises();
+
+    const total = all.length;
+    const completed = all.filter(item => item.done).length;
+
+    const percentage = total
+        ? Math.round((completed / total) * 100)
+        : 0;
+
+    document.getElementById("totalExercises").textContent = total;
+    document.getElementById("completedExercises").textContent = completed;
+    document.getElementById("completionRate").textContent =
+        percentage + "%";
+
+    document.getElementById("progressText").textContent =
+        `${completed} / ${total}`;
+
+    document.getElementById("progressFill").style.width =
+        percentage + "%";
+}
+
+/* ADD EXERCISE */
+
+exerciseForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const name = document.getElementById("exerciseName")
+        .value.trim();
+
+    const muscle = document.getElementById("muscleGroup").value;
+
+    const sets = Number(document.getElementById("sets").value);
+
+    const reps = document.getElementById("reps")
+        .value.trim();
+
+    const day = daySelect.value;
+
+    if (!name || !reps || !Number.isInteger(sets) ||
+        sets < 1 || sets > 20 || !days.includes(day)) {
+        showToast("Please enter valid exercise details.");
+        return;
+    }
+
+    const exercise = {
+        id: Date.now() + Math.random(),
+        name,
+        muscle,
+        sets,
+        reps,
+        done: false
+    };
+
+    planner[day].push(exercise);
+
+    if (!savePlanner()) {
+        planner[day].pop();
+        return;
+    }
+
+    selectedDay = days.indexOf(day);
+
+    exerciseForm.reset();
+
+    document.getElementById("sets").value = 3;
+    daySelect.value = day;
+
+    renderAll();
+
+    showToast("Exercise added to your plan!");
+});
+
+/* TODAY BUTTON */
+
+document.getElementById("todayBtn").addEventListener("click", () => {
+    selectedDay = new Date().getDay();
+    daySelect.value = days[selectedDay];
+    renderAll();
+});
+
+/* RENDER EVERYTHING */
+
+function renderAll() {
+    renderWeek();
+    renderExercises();
+    renderStats();
+}
+
+/* MOBILE SIDEBAR */
+
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+
+document.getElementById("menuBtn").addEventListener("click", () => {
+    sidebar.classList.add("open");
+    overlay.classList.add("show");
+});
+
+overlay.addEventListener("click", () => {
+    sidebar.classList.remove("open");
+    overlay.classList.remove("show");
+});
+
+/* DATE AND PROFILE */
+
+document.getElementById("currentDate").textContent =
+    new Date().toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    });
+
+const savedName = localStorage.getItem("gymtrackUserName");
+
+if (savedName && savedName.trim()) {
+    document.getElementById("avatar").textContent =
+        savedName.trim().charAt(0).toUpperCase();
+}
+
+/* INITIALISE */
+
+loadPlanner();
+initialiseDayOptions();
+renderAll();
+
+</script>
 
 </body>
-
 </html>
