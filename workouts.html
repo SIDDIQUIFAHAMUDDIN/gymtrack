@@ -1,516 +1,1180 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0a0a0a">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GYMTRACK | Workouts</title>
 
-    <title>GYMTRACK | Workouts</title>
+<style>
+:root {
+    --red: #ff3030;
+    --dark: #080808;
+    --panel: #121212;
+    --panel2: #191919;
+    --border: #292929;
+    --muted: #999;
+    --white: #fff;
+}
 
-    <meta name="description" content="GYMTRACK workout tracker. Track exercises, sets, reps and training sessions.">
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    <link rel="stylesheet" href="style.css">
+body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+}
 
-    <style>
-        :root {
-            --red: #ed2525;
-            --dark: #0a0a0a;
-            --card: #171717;
-            --border: #303030;
-            --muted: #999;
-        }
+button, input {
+    font: inherit;
+}
 
-        * { box-sizing: border-box; }
+button {
+    cursor: pointer;
+}
 
-        body {
-            margin: 0;
-            background: var(--dark);
-            color: white;
-            font-family: Arial, sans-serif;
-        }
+/* SIDEBAR */
 
-        .container {
-            width: min(1150px, 92%);
-            margin: auto;
-        }
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #101010;
+    border-right: 1px solid var(--border);
+    padding: 28px 18px;
+    z-index: 20;
+}
 
-        .navbar {
-            background: #111;
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    margin: 5px 10px 40px;
+    letter-spacing: 1px;
+}
 
-        .nav-inner {
-            min-height: 72px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-        }
+.logo span {
+    color: var(--red);
+}
 
-        .logo {
-            color: white;
-            font-size: 24px;
-            font-weight: 900;
-            text-decoration: none;
-        }
+.nav-label {
+    color: #666;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 25px 12px 12px;
+}
 
-        .logo span { color: var(--red); }
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    margin: 5px 0;
+    color: #aaa;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: .2s;
+}
 
-        .nav-links {
-            display: flex;
-            gap: 17px;
-        }
+.nav-link:hover,
+.nav-link.active {
+    color: white;
+    background: rgba(255,48,48,.13);
+}
 
-        .nav-links a {
-            color: #bbb;
-            text-decoration: none;
-            font-size: 13px;
-        }
+.nav-link.active {
+    border-left: 3px solid var(--red);
+}
 
-        .nav-links a:hover,
-        .nav-links a.current {
-            color: var(--red);
-        }
+.nav-icon {
+    width: 23px;
+    font-size: 18px;
+    text-align: center;
+}
 
-        .menu-btn {
-            display: none;
-            background: #222;
-            border: 1px solid #444;
-            color: white;
-            padding: 9px 13px;
-            border-radius: 7px;
-            font-size: 20px;
-        }
+.sidebar-bottom {
+    position: absolute;
+    bottom: 25px;
+    left: 18px;
+    right: 18px;
+    padding: 16px;
+    background: #191919;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
 
-        main {
-            padding-top: 35px;
-            padding-bottom: 60px;
-        }
+.sidebar-bottom strong {
+    color: var(--red);
+    font-size: 13px;
+}
 
-        .section-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 24px;
-        }
+.sidebar-bottom p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 7px;
+}
 
-        .badge {
-            background: #351313;
-            color: #ff6262;
-            border: 1px solid #682323;
-            border-radius: 5px;
-            padding: 7px 11px;
-            font-size: 11px;
-            letter-spacing: 1px;
-        }
+/* MAIN */
 
-        h2 { font-size: 26px; margin: 13px 0 7px; }
-        h3 { font-size: 17px; }
-        .muted { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.main {
+    margin-left: 250px;
+    padding: 30px 38px;
+}
 
-        .card {
-            background: linear-gradient(145deg, #1d1d1d, #121212);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 22px;
-        }
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 38px;
+}
 
-        .btn {
-            padding: 12px 19px;
-            border: 0;
-            border-radius: 7px;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 13px;
-        }
+.breadcrumb {
+    font-size: 13px;
+    color: var(--muted);
+}
 
-        .btn-primary {
-            background: var(--red);
-            color: white;
-        }
+.breadcrumb span {
+    color: var(--red);
+}
 
-        .btn-primary:hover { background: #b91414; }
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
 
-        .btn-secondary {
-            background: #252525;
-            color: white;
-            border: 1px solid #444;
-        }
+.date {
+    color: var(--muted);
+    font-size: 13px;
+}
 
-        button:focus-visible, a:focus-visible {
-            outline: 2px solid #ff6868;
-            outline-offset: 3px;
-        }
+.avatar {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    background: var(--red);
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
 
-        .muscle-buttons {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 10px;
-            margin-top: 20px;
-        }
+.menu-btn {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 25px;
+}
 
-        .muscle-btn {
-            padding: 14px 5px;
-            background: #242424;
-            border: 1px solid #3a3a3a;
-            border-radius: 8px;
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-            transition: .2s;
-        }
+.heading {
+    margin-bottom: 27px;
+}
 
-        .muscle-btn:hover { border-color: var(--red); }
+.heading h1 {
+    font-size: clamp(28px, 4vw, 39px);
+    font-weight: 900;
+    margin-bottom: 10px;
+}
 
-        .muscle-btn.active {
-            background: var(--red);
-            border-color: var(--red);
-        }
+.heading h1 span {
+    color: var(--red);
+}
 
-        .session-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-            margin: 22px 0;
-        }
+.heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
 
-        .session-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 18px;
-        }
+/* HERO */
 
-        .session-label { color: var(--muted); font-size: 12px; }
+.hero {
+    min-height: 240px;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 35px;
+    margin-bottom: 30px;
+    background:
+        linear-gradient(90deg, #090909 0%, rgba(9,9,9,.92) 35%, rgba(9,9,9,.15) 100%),
+        url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=85")
+        center 45% / cover no-repeat;
+    border: 1px solid #292929;
+}
 
-        .session-value {
-            font-size: 27px;
-            font-weight: 900;
-            margin: 12px 0;
-        }
+.hero-content {
+    max-width: 440px;
+    position: relative;
+    z-index: 1;
+}
 
-        .timer-controls {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 7px;
-        }
+.hero-tag {
+    color: var(--red);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
 
-        .timer-controls button {
-            padding: 8px 12px;
-            background: #292929;
-            color: white;
-            border: 1px solid #444;
-            border-radius: 5px;
-            cursor: pointer;
-        }
+.hero h2 {
+    font-size: clamp(25px, 4vw, 35px);
+    line-height: 1.15;
+    margin-bottom: 12px;
+}
 
-        .timer-controls button:hover {
-            background: var(--red);
-        }
+.hero p {
+    color: #ccc;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
 
-        .progress-area { margin: 25px 0 35px; }
+.hero-btn {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 12px 19px;
+    border-radius: 7px;
+    font-weight: bold;
+    text-decoration: none;
+}
 
-        .progress-info {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 10px;
-            font-size: 13px;
-        }
+.hero-btn:hover {
+    background: #d90000;
+}
 
-        .progress-track {
-            height: 9px;
-            background: #333;
-            border-radius: 20px;
-            overflow: hidden;
-        }
+/* STATS */
 
-        .progress-fill {
-            height: 100%;
-            width: 0;
-            background: linear-gradient(90deg, #b91414, #ff5555);
-            transition: width .3s;
-        }
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+}
 
-        .exercise-list {
-            display: grid;
-            gap: 13px;
-        }
+.stat-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 19px;
+}
 
-        .exercise-card {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            background: #171717;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 17px;
-        }
+.stat-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
 
-        .exercise-number {
-            min-width: 40px;
-            height: 40px;
-            background: #351313;
-            color: #ff6060;
-            border-radius: 8px;
-            display: grid;
-            place-items: center;
-            font-weight: bold;
-        }
+.stat-card h2 {
+    font-size: 28px;
+    margin-top: 10px;
+}
 
-        .exercise-info { flex: 1; min-width: 0; }
-        .exercise-info h3 { margin: 0 0 7px; }
-        .exercise-info p { color: var(--muted); font-size: 11px; margin: 0 0 8px; }
+/* SECTION */
 
-        .exercise-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 7px;
-        }
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
 
-        .exercise-meta span {
-            background: #292929;
-            border: 1px solid #393939;
-            padding: 5px 9px;
-            border-radius: 5px;
-            font-size: 11px;
-            color: #ccc;
-        }
+.section-heading h2 {
+    font-size: 20px;
+}
 
-        .check {
-            min-width: 39px;
-            height: 39px;
-            border-radius: 8px;
-            border: 1px solid #444;
-            background: #292929;
-            color: white;
-            font-size: 18px;
-            cursor: pointer;
-        }
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 6px;
+}
 
-        .check.done {
-            background: var(--red);
-            border-color: var(--red);
-        }
+/* SEARCH */
 
-        .tip-card {
-            margin-top: 25px;
-            padding: 20px;
-            background: #211313;
-            border: 1px solid #512525;
-            border-radius: 10px;
-        }
+.search-box {
+    width: 100%;
+    max-width: 350px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding: 0 13px;
+}
 
-        .empty {
-            background: #171717;
-            border: 1px solid var(--border);
-            padding: 30px;
-            text-align: center;
-            color: var(--muted);
-            border-radius: 10px;
-        }
+.search-box span {
+    color: var(--muted);
+}
 
-        footer {
-            background: #111;
-            border-top: 1px solid var(--border);
-            text-align: center;
-            padding: 25px;
-            color: #888;
-            font-size: 12px;
-        }
+.search-box input {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+}
 
-        .toast {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: var(--red);
-            color: white;
-            padding: 14px 20px;
-            border-radius: 8px;
-            display: none;
-            z-index: 999;
-        }
+/* FILTERS */
 
-        .toast.show { display: block; }
+.filters {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin: 22px 0;
+}
 
-        @media(max-width: 950px) {
-            .nav-links { gap: 10px; }
-            .nav-links a { font-size: 11px; }
-            .muscle-buttons { grid-template-columns: repeat(4, 1fr); }
-        }
+.filter-btn {
+    background: #171717;
+    color: #aaa;
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    border-radius: 7px;
+    font-size: 12px;
+    transition: .2s;
+}
 
-        @media(max-width: 700px) {
-            .menu-btn { display: block; }
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--red);
+    color: white;
+    border-color: var(--red);
+}
 
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 72px;
-                left: 0;
-                width: 100%;
-                padding: 12px 5%;
-                background: #111;
-                flex-direction: column;
-                gap: 0;
-            }
+/* WORKOUT CARDS */
 
-            .nav-links.open { display: flex; }
+.workout-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
 
-            .nav-links a {
-                padding: 13px 5px;
-                border-bottom: 1px solid #292929;
-                font-size: 14px;
-            }
+.workout-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: .25s;
+}
 
-            .section-head { align-items: flex-start; flex-direction: column; }
-            .session-grid { grid-template-columns: 1fr; }
-            .muscle-buttons { grid-template-columns: repeat(2, 1fr); }
-            h2 { font-size: 22px; }
-        }
-    </style>
+.workout-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--red);
+}
+
+.workout-image {
+    height: 175px;
+    position: relative;
+    overflow: hidden;
+    background: #222;
+}
+
+.workout-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .3s;
+}
+
+.workout-card:hover .workout-image img {
+    transform: scale(1.05);
+}
+
+.category-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--red);
+    color: white;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.workout-info {
+    padding: 17px;
+}
+
+.workout-info h3 {
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.workout-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+    min-height: 36px;
+}
+
+.workout-meta {
+    display: flex;
+    gap: 13px;
+    margin: 16px 0;
+    color: #bbb;
+    font-size: 11px;
+    flex-wrap: wrap;
+}
+
+.difficulty {
+    color: #ffb347;
+}
+
+.start-btn {
+    width: 100%;
+    background: #222;
+    color: white;
+    border: 1px solid #383838;
+    padding: 11px;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.start-btn:hover {
+    background: var(--red);
+    border-color: var(--red);
+}
+
+.start-btn.completed {
+    background: #173b2c;
+    border-color: #286847;
+    color: #65e5a8;
+}
+
+.no-results {
+    display: none;
+    color: var(--muted);
+    text-align: center;
+    padding: 45px 10px;
+    background: var(--panel);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.82);
+    z-index: 50;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 440px;
+    background: #151515;
+    border: 1px solid #333;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    font-size: 21px;
+}
+
+.close-btn {
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 25px;
+}
+
+.modal-box p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 13px;
+}
+
+.modal-box ul {
+    padding-left: 20px;
+    color: #ddd;
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.modal-actions button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 7px;
+    border: none;
+    font-weight: bold;
+}
+
+.confirm-btn {
+    background: var(--red);
+    color: white;
+}
+
+.cancel-btn {
+    background: #292929;
+    color: white;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 35px 10px 15px;
+    color: #666;
+    font-size: 11px;
+}
+
+/* MOBILE */
+
+.overlay {
+    display: none;
+}
+
+@media(max-width: 1100px) {
+    .workout-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 750px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: .25s;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .overlay.show {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,.7);
+        z-index: 15;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px 15px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .date {
+        display: none;
+    }
+
+    .hero {
+        padding: 24px;
+        min-height: 250px;
+        background-position: center;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .search-box {
+        max-width: 100%;
+    }
+
+    .workout-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(min-width: 751px) and (max-width: 950px) {
+    .main {
+        padding: 25px 20px;
+    }
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .main {
+        margin-left: 220px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<header class="navbar">
-    <div class="container nav-inner">
+<div class="overlay" id="overlay"></div>
 
-        <a href="index.html" class="logo">
-            GYM<span>TRACK</span>
-        </a>
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
 
-        <button id="menuBtn" class="menu-btn"
-            type="button" aria-label="Toggle navigation"
-            aria-expanded="false">☰</button>
+    <div class="logo">GYM<span>TRACK</span></div>
 
-        <nav id="navLinks" class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="workouts.html" class="current">Workouts</a>
-            <a href="progress.html">Progress</a>
-            <a href="planner.html">Planner</a>
-            <a href="history.html">History</a>
-            <a href="exercise.html">Exercise</a>
-            <a href="profile.html">Profile</a>
-            <a href="diet.html">Diet</a>
-            <a href="quotes.html">Quotes</a>
-        </nav>
+    <div class="nav-label">MAIN MENU</div>
+
+    <a href="index.html" class="nav-link">
+        <span class="nav-icon">⌂</span> Home
+    </a>
+
+    <a href="dashboard.html" class="nav-link">
+        <span class="nav-icon">▦</span> Dashboard
+    </a>
+
+    <a href="planner.html" class="nav-link">
+        <span class="nav-icon">▣</span> Workout Planner
+    </a>
+
+    <a href="workout.html" class="nav-link active">
+        <span class="nav-icon">🏋</span> Workouts
+    </a>
+
+    <a href="progress.html" class="nav-link">
+        <span class="nav-icon">↗</span> Progress
+    </a>
+
+    <div class="nav-label">PERSONAL</div>
+
+    <a href="diet.html" class="nav-link">
+        <span class="nav-icon">◈</span> Nutrition
+    </a>
+
+    <a href="profile.html" class="nav-link">
+        <span class="nav-icon">◎</span> My Profile
+    </a>
+
+    <a href="quotes.html" class="nav-link">
+        <span class="nav-icon">❝</span> Motivation
+    </a>
+
+    <div class="sidebar-bottom">
+        <strong>NO EXCUSES.</strong>
+        <p>Train with purpose. Build consistency. Keep improving.</p>
     </div>
-</header>
 
-<main class="container">
+</aside>
 
-    <div class="section-head">
-        <div>
-            <span class="badge">WORKOUT CENTER</span>
-            <h2 id="workoutTitle">Chest Workout</h2>
-            <p id="workoutInfo" class="muted">
-                Select a muscle group to begin.
-            </p>
+<!-- MAIN CONTENT -->
+<main class="main">
+
+    <header class="topbar">
+
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+        <div class="breadcrumb">
+            GYMTRACK / <span>WORKOUTS</span>
         </div>
 
-        <a href="history.html" class="btn btn-secondary">
-            View History →
-        </a>
-    </div>
+        <div class="top-right">
+            <div class="date" id="currentDate"></div>
+            <div class="avatar" id="avatar">G</div>
+        </div>
 
-    <section class="card">
-        <h3>Choose Muscle Group</h3>
-        <p class="muted">Select your training target.</p>
+    </header>
 
-        <div class="muscle-buttons">
-            <button class="muscle-btn active" type="button" data-workout="chest">Chest</button>
-            <button class="muscle-btn" type="button" data-workout="back">Back</button>
-            <button class="muscle-btn" type="button" data-workout="shoulders">Shoulders</button>
-            <button class="muscle-btn" type="button" data-workout="biceps">Biceps</button>
-            <button class="muscle-btn" type="button" data-workout="triceps">Triceps</button>
-            <button class="muscle-btn" type="button" data-workout="legs">Legs</button>
-            <button class="muscle-btn" type="button" data-workout="abs">Abs</button>
+    <!-- PAGE HEADING -->
+    <section class="heading">
+        <h1>EXPLORE <span>WORKOUTS</span></h1>
+        <p>Find exercises, organise your training and build a consistent routine.</p>
+    </section>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-tag">GYMTRACK TRAINING LIBRARY</div>
+            <h2>YOUR NEXT LEVEL STARTS HERE.</h2>
+            <p>Discover exercises for different muscle groups and build a training routine that works for you.</p>
+            <a href="#library" class="hero-btn">Explore Exercises →</a>
         </div>
     </section>
 
-    <div class="session-grid">
+    <!-- STATS -->
+    <section class="stats">
 
-        <div class="session-card">
-            <div class="session-label">WORKOUT TIMER</div>
-            <div class="session-value" id="workoutTimer">00:00</div>
-            <div class="timer-controls">
-                <button id="timerStart" type="button">Start</button>
-                <button id="timerPause" type="button">Pause</button>
-                <button id="timerReset" type="button">Reset</button>
-            </div>
+        <div class="stat-card">
+            <p>AVAILABLE EXERCISES</p>
+            <h2 id="exerciseCount">12</h2>
         </div>
 
-        <div class="session-card">
-            <div class="session-label">EXERCISES COMPLETED</div>
-            <div class="session-value" id="completedCount">0 / 4</div>
-            <p class="muted">Track your session.</p>
+        <div class="stat-card">
+            <p>COMPLETED WORKOUTS</p>
+            <h2 id="completedCount">0</h2>
         </div>
 
-        <div class="session-card">
-            <div class="session-label">SESSION STATUS</div>
-            <div class="session-value" id="sessionStatus">Ready</div>
-            <p class="muted" id="sessionMessage">Start when ready.</p>
+        <div class="stat-card">
+            <p>MUSCLE GROUPS</p>
+            <h2>6+</h2>
         </div>
 
-    </div>
+    </section>
 
-    <div class="progress-area">
-        <div class="progress-info">
-            <strong>Workout Progress</strong>
-            <span id="progressPercent">0%</span>
-        </div>
-        <div class="progress-track">
-            <div class="progress-fill" id="workoutProgress"></div>
-        </div>
-    </div>
+    <!-- LIBRARY -->
+    <section id="library">
 
-    <section>
-        <div class="section-head">
+        <div class="section-heading">
             <div>
-                <h2>Today's Exercises</h2>
-                <p class="muted">Mark each exercise when completed.</p>
+                <h2>Workout Library</h2>
+                <p>Choose a muscle group or search for an exercise.</p>
             </div>
 
-            <button id="startWorkout" class="btn btn-primary" type="button">
-                Save Workout
-            </button>
+            <div class="search-box">
+                <span>⌕</span>
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search workouts..."
+                    aria-label="Search workouts"
+                >
+            </div>
         </div>
 
-        <div id="exerciseList" class="exercise-list">
-            <div class="empty">Loading exercises...</div>
+        <!-- FILTERS -->
+        <div class="filters" id="filters">
+
+            <button class="filter-btn active" data-filter="All">All</button>
+            <button class="filter-btn" data-filter="Chest">Chest</button>
+            <button class="filter-btn" data-filter="Back">Back</button>
+            <button class="filter-btn" data-filter="Shoulders">Shoulders</button>
+            <button class="filter-btn" data-filter="Arms">Arms</button>
+            <button class="filter-btn" data-filter="Legs">Legs</button>
+            <button class="filter-btn" data-filter="Core">Core</button>
+
         </div>
+
+        <!-- CARDS -->
+        <div class="workout-grid" id="workoutGrid"></div>
+
+        <div class="no-results" id="noResults">
+            No exercises found. Try another search or category.
+        </div>
+
     </section>
 
-    <div class="tip-card">
-        <h3>🔥 Training Reminder</h3>
-        <p class="muted" id="workoutTip">
-            Focus on good technique, controlled movements and appropriate rest.
-        </p>
-    </div>
-
-    <section class="card" style="margin-top:25px;text-align:center">
-        <h3>Finished Your Workout?</h3>
-        <p class="muted">Save this session to your workout history.</p>
-        <button id="finishWorkout" class="btn btn-primary" type="button">
-            Finish & Save Session
-        </button>
-    </section>
+    <footer class="footer">
+        © <span id="year"></span> GYMTRACK. TRAIN SMART. STAY CONSISTENT.
+    </footer>
 
 </main>
 
-<footer>
-    <div class="container">
-        GYMTRACK © 2026 • Train Smart. Track Progress.
+<!-- WORKOUT MODAL -->
+<div class="modal" id="workoutModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <h2 id="modalTitle">Workout Details</h2>
+            <button class="close-btn" id="closeModal" aria-label="Close">×</button>
+        </div>
+
+        <p id="modalDescription"></p>
+
+        <ul id="modalDetails"></ul>
+
+        <div class="modal-actions">
+            <button class="cancel-btn" id="cancelWorkout">Cancel</button>
+            <button class="confirm-btn" id="completeWorkout">Complete Workout</button>
+        </div>
+
     </div>
-</footer>
 
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</div>
 
-<script src="app.js"></script>
+<script>
+const exercises = [
+    {
+        id: 1,
+        name: "Bench Press",
+        category: "Chest",
+        level: "Intermediate",
+        sets: "3 sets",
+        reps: "8–12 reps",
+        description: "A classic compound exercise for developing chest strength.",
+        image: "https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?auto=format&fit=crop&w=800&q=85"
+    },
+    {
+        id: 2,
+        name: "Incline Dumbbell Press",
+        category: "Chest",
+        level: "Intermediate",
+        sets: "3 sets",
+        reps: "10–12 reps",
+        description: "A pressing movement that targets the upper chest.",
+        image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=85"
+    },
+    {
+        id: 3,
+        name: "Lat Pulldown",
+        category: "Back",
+        level: "Beginner",
+        sets: "3 sets",
+        reps: "10–12 reps",
+        description: "A machine-based pulling exercise for the back.",
+        image: "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=800&q=85"
+    },
+    {
+        id: 4,
+        name: "Seated Cable Row",
+        category: "Back",
+        level: "Beginner",
+        sets: "3 sets",
+        reps: "10–12 reps",
+        description: "A controlled rowing movement for the back muscles.",
+        image: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=85"
+    },
+    {
+        id: 5,
+        name: "Shoulder Press",
+        category: "Shoulders",
+        level: "Intermediate",
+        sets: "3 sets",
+        reps: "8–12 reps",
+        description: "A pressing movement for the shoulder muscles.",
+        image: "https://images.unsplash.com/photo-1532029837206-abbe2b7620e3?auto=format&fit=crop&w=800&q=85"
+    },
+    {
+        id: 6,
+        name: "Lateral Raises",
+        category: "Shoulders",
+        level: "Beginner",
+        sets: "2–3 sets",
+        reps: "12–15 reps",
+        description: "A shoulder isolation movement using controlled raises.",
+        image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=85"
+    },
+    {
+        id: 7,
+        name: "Dumbbell Bicep Curl",
+        category: "Arms",
+        level: "Beginner",
+        sets: "3 sets",
+        reps: "10–12 reps",
+        description: "A simple exercise for strengthening the biceps.",
+        image: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=85"
+    },
+    {
+        id: 8,
+        name: "Triceps Pushdown",
+        category: "Arms",
+        level: "Beginner",
+        sets: "3 sets",
+        reps: "10–12 reps",
+        description: "A cable exercise for the triceps.",
+        image: "https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=800&q=85"
+    },
+    {
+        id: 9,
+        name: "Squats",
+        category: "Legs",
+        level: "Intermediate",
+        sets: "3 sets",
+        reps: "8–12 reps",
+        description: "A fundamental lower-body strength movement.",
+        image: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=800&q=85"
+    },
+    {
+        id: 10,
+        name: "Leg Press",
+        category: "Legs",
+        level: "Beginner",
+        sets: "3 sets",
+        reps: "10–12 reps",
+        description: "A machine exercise for the lower-body muscles.",
+        image: "https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?auto=format&fit=crop&w=800&q=85"
+    },
+    {
+        id: 11,
+        name: "Plank",
+        category: "Core",
+        level: "Beginner",
+        sets: "3 sets",
+        reps: "20–40 seconds",
+        description: "An isometric exercise that trains core stability.",
+        image: "https://images.unsplash.com/photo-1566241142559-40e1dab266c6?auto=format&fit=crop&w=800&q=85"
+    },
+    {
+        id: 12,
+        name: "Crunches",
+        category: "Core",
+        level: "Beginner",
+        sets: "2–3 sets",
+        reps: "12–15 reps",
+        description: "A basic core exercise using controlled movement.",
+        image: "https://images.unsplash.com/photo-1599058917765-a780eda07a3e?auto=format&fit=crop&w=800&q=85"
+    }
+];
+
+let activeFilter = "All";
+let selectedExercise = null;
+
+const grid = document.getElementById("workoutGrid");
+const searchInput = document.getElementById("searchInput");
+const modal = document.getElementById("workoutModal");
+
+function getCompletedWorkouts() {
+    try {
+        const data = JSON.parse(localStorage.getItem("gymtrackWorkouts") || "[]");
+        return Array.isArray(data) ? data : [];
+    } catch {
+        return [];
+    }
+}
+
+function saveCompletedWorkout(exercise) {
+    const workouts = getCompletedWorkouts();
+
+    workouts.push({
+        name: exercise.name,
+        date: new Date().toISOString(),
+        duration: 0
+    });
+
+    localStorage.setItem("gymtrackWorkouts", JSON.stringify(workouts));
+}
+
+function renderStats() {
+    document.getElementById("exerciseCount").textContent = exercises.length;
+    document.getElementById("completedCount").textContent =
+        getCompletedWorkouts().length;
+}
+
+function renderWorkouts() {
+    const search = searchInput.value.toLowerCase().trim();
+    const completed = getCompletedWorkouts();
+
+    const filtered = exercises.filter(exercise => {
+        const matchesCategory =
+            activeFilter === "All" ||
+            exercise.category === activeFilter;
+
+        const matchesSearch =
+            exercise.name.toLowerCase().includes(search) ||
+            exercise.category.toLowerCase().includes(search);
+
+        return matchesCategory && matchesSearch;
+    });
+
+    grid.innerHTML = "";
+
+    filtered.forEach(exercise => {
+        const isCompleted = completed.some(item =>
+            item.name === exercise.name
+        );
+
+        const card = document.createElement("article");
+        card.className = "workout-card";
+
+        const imageWrap = document.createElement("div");
+        imageWrap.className = "workout-image";
+
+        const img = document.createElement("img");
+        img.src = exercise.image;
+        img.alt = exercise.name;
+        img.loading = "lazy";
+        img.onerror = () => {
+            img.style.display = "none";
+        };
+
+        const badge = document.createElement("span");
+        badge.className = "category-badge";
+        badge.textContent = exercise.category;
+
+        imageWrap.append(img, badge);
+
+        const info = document.createElement("div");
+        info.className = "workout-info";
+
+        const title = document.createElement("h3");
+        title.textContent = exercise.name;
+
+        const description = document.createElement("p");
+        description.className = "workout-description";
+        description.textContent = exercise.description;
+
+        const meta = document.createElement("div");
+        meta.className = "workout-meta";
+
+        const sets = document.createElement("span");
+        sets.textContent = "▦ " + exercise.sets;
+
+        const reps = document.createElement("span");
+        reps.textContent = "↻ " + exercise.reps;
+
+        const level = document.createElement("span");
+        level.className = "difficulty";
+        level.textContent = "★ " + exercise.level;
+
+        meta.append(sets, reps, level);
+
+        const button = document.createElement("button");
+        button.className = "start-btn" +
+            (isCompleted ? " completed" : "");
+
+        button.textContent = isCompleted
+            ? "✓ Completed Before"
+            : "View & Start Workout →";
+
+        button.addEventListener("click", () => {
+            openWorkout(exercise);
+        });
+
+        info.append(title, description, meta, button);
+        card.append(imageWrap, info);
+        grid.appendChild(card);
+    });
+
+    document.getElementById("noResults").style.display =
+        filtered.length ? "none" : "block";
+}
+
+function openWorkout(exercise) {
+    selectedExercise = exercise;
+
+    document.getElementById("modalTitle").textContent = exercise.name;
+
+    document.getElementById("modalDescription").textContent =
+        exercise.description;
+
+    const details = document.getElementById("modalDetails");
+    details.innerHTML = "";
+
+    [
+        "Muscle group: " + exercise.category,
+        "Training level: " + exercise.level,
+        "Recommended sets: " + exercise.sets,
+        "Suggested repetitions: " + exercise.reps,
+        "Use controlled movement and appropriate resistance."
+    ].forEach(detail => {
+        const li = document.createElement("li");
+        li.textContent = detail;
+        details.appendChild(li);
+    });
+
+    modal.classList.add("show");
+}
+
+function closeWorkout() {
+    modal.classList.remove("show");
+    selectedExercise = null;
+}
+
+document.getElementById("completeWorkout")
+    .addEventListener("click", () => {
+        if (!selectedExercise) return;
+
+        saveCompletedWorkout(selectedExercise);
+        closeWorkout();
+        renderStats();
+        renderWorkouts();
+    });
+
+document.getElementById("closeModal")
+    .addEventListener("click", closeWorkout);
+
+document.getElementById("cancelWorkout")
+    .addEventListener("click", closeWorkout);
+
+modal.addEventListener("click", event => {
+    if (event.target === modal) closeWorkout();
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeWorkout();
+});
+
+searchInput.addEventListener("input", renderWorkouts);
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        renderWorkouts();
+    });
+});
+
+/* MOBILE SIDEBAR */
+
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+
+document.getElementById("menuBtn").addEventListener("click", () => {
+    sidebar.classList.add("open");
+    overlay.classList.add("show");
+});
+
+overlay.addEventListener("click", () => {
+    sidebar.classList.remove("open");
+    overlay.classList.remove("show");
+});
+
+/* DATE AND PROFILE */
+
+document.getElementById("currentDate").textContent =
+    new Date().toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    });
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+const savedName = localStorage.getItem("gymtrackUserName");
+
+if (savedName) {
+    document.getElementById("avatar").textContent =
+        savedName.trim().charAt(0).toUpperCase();
+}
+
+/* INITIALISE */
+
+renderStats();
+renderWorkouts();
+</script>
 
 </body>
 </html>
