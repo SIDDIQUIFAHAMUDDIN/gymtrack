@@ -3,221 +3,682 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0a">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <title>GYMTRACK | Workouts</title>
 
-    <title>GymTrack | Workouts</title>
-    <title>Workout Tracker | GymTrack</title>
+    <meta name="description"
+        content="Track workouts, exercises, sets, reps and training sessions with GYMTRACK.">
 
-<meta name="description"
-content="Track your workouts with GymTrack. Record exercises, sets, reps and workout sessions to stay consistent.">
+    <meta name="robots" content="index, follow">
 
-<meta name="robots" content="index, follow">
-
-<link rel="canonical"
-href="https://siddiquifahamuddin.github.io/gymtrack/workout.html">
-
-<link rel="stylesheet" href="style.css">
+    <link rel="canonical"
+        href="https://siddiquifahamuddin.github.io/gymtrack/workouts.html">
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --surface: #151515;
+            --surface2: #1d1d1d;
+            --red: #ed2525;
+            --red-dark: #b91414;
+            --white: #fff;
+            --muted: #999;
+            --border: #303030;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--white);
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .container {
+            width: min(1150px, 92%);
+            margin: auto;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: #101010;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-inner {
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--red);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .nav-links a {
+            color: #bbb;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a[href="workouts.html"] {
+            color: var(--red);
+        }
+
+        .menu-btn {
+            display: none;
+            background: #202020;
+            border: 1px solid var(--border);
+            color: white;
+            padding: 8px 13px;
+            font-size: 20px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        /* MAIN */
+
+        main.container {
+            min-height: 75vh;
+            padding-top: 40px;
+            padding-bottom: 60px;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(237, 37, 37, .12);
+            border: 1px solid rgba(237, 37, 37, .3);
+            color: #ff5555;
+            border-radius: 5px;
+            padding: 7px 12px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        h2 {
+            font-size: 27px;
+            margin: 12px 0 8px;
+        }
+
+        h3 {
+            font-size: 17px;
+            margin-top: 0;
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px 20px;
+            border-radius: 7px;
+            border: 1px solid transparent;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .btn-primary {
+            background: var(--red);
+            color: white;
+            box-shadow: 0 5px 18px rgba(237, 37, 37, .15);
+        }
+
+        .btn-primary:hover {
+            background: var(--red-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #222;
+            border-color: #393939;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--red);
+            color: #ff5555;
+        }
+
+        /* CARDS */
+
+        .card {
+            background: linear-gradient(145deg, #1b1b1b, #121212);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 23px;
+        }
+
+        .muscle-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .muscle-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--red);
+        }
+
+        /* MUSCLE BUTTONS */
+
+        .muscle-buttons {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .muscle-btn {
+            background: #202020;
+            border: 1px solid #363636;
+            border-radius: 8px;
+            color: #ccc;
+            padding: 14px 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .muscle-btn:hover {
+            border-color: var(--red);
+            color: white;
+        }
+
+        .muscle-btn.active {
+            background: var(--red);
+            border-color: var(--red);
+            color: white;
+            box-shadow: 0 5px 18px rgba(237, 37, 37, .2);
+        }
+
+        /* SESSION PANEL */
+
+        .session-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .session-card {
+            background: #151515;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 19px;
+        }
+
+        .session-label {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .session-value {
+            font-size: 27px;
+            font-weight: 900;
+            margin-top: 9px;
+        }
+
+        .timer-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .timer-controls button {
+            background: #292929;
+            border: 1px solid #404040;
+            color: white;
+            border-radius: 6px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .timer-controls button:hover {
+            background: var(--red);
+            border-color: var(--red);
+        }
+
+        /* PROGRESS */
+
+        .progress-area {
+            margin-top: 23px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .progress-track {
+            height: 9px;
+            width: 100%;
+            background: #303030;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #b91414, #ff4949);
+            border-radius: 20px;
+            transition: width .3s ease;
+        }
+
+        /* EXERCISE LIST */
+
+        .exercise-list {
+            display: grid;
+            gap: 14px;
+        }
+
+        .exercise-card {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            background: linear-gradient(110deg, #191919, #111);
+            border: 1px solid var(--border);
+            padding: 19px;
+            border-radius: 11px;
+            transition: .25s;
+        }
+
+        .exercise-card:hover {
+            border-color: #763030;
+            transform: translateY(-2px);
+        }
+
+        .exercise-number {
+            min-width: 42px;
+            height: 42px;
+            border-radius: 9px;
+            background: rgba(237, 37, 37, .13);
+            border: 1px solid rgba(237, 37, 37, .3);
+            color: #ff5555;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+        }
+
+        .exercise-info {
+            flex: 1;
+        }
+
+        .exercise-info h3 {
+            margin: 0 0 6px;
+            font-size: 16px;
+        }
+
+        .exercise-info p {
+            color: var(--muted);
+            font-size: 11px;
+            margin: 0 0 9px;
+        }
+
+        .exercise-meta {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .exercise-meta span {
+            background: #252525;
+            border: 1px solid #373737;
+            padding: 5px 9px;
+            border-radius: 5px;
+            color: #ccc;
+            font-size: 11px;
+        }
+
+        .check {
+            min-width: 39px;
+            height: 39px;
+            background: #252525;
+            border: 1px solid #454545;
+            color: white;
+            border-radius: 9px;
+            font-size: 19px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .check:hover {
+            border-color: var(--red);
+        }
+
+        .check.done {
+            background: var(--red);
+            border-color: var(--red);
+            color: white;
+        }
+
+        /* COMPLETED CARD */
+
+        .exercise-card:has(.check.done) {
+            border-color: rgba(237, 37, 37, .45);
+        }
+
+        /* TIP */
+
+        .tip-card {
+            margin-top: 28px;
+            background: linear-gradient(110deg, #281313, #151515);
+            border: 1px solid #512424;
+            border-radius: 11px;
+            padding: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .tip-icon {
+            font-size: 28px;
+        }
+
+        .tip-card h3 {
+            margin-bottom: 6px;
+            color: #ff6666;
+        }
+
+        .tip-card p {
+            margin: 0;
+            color: #bbb;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .empty {
+            background: #151515;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: #999;
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #101010;
+            border-top: 1px solid var(--border);
+            color: #777;
+            text-align: center;
+            padding: 25px 10px;
+            font-size: 12px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: var(--red);
+            color: white;
+            padding: 14px 20px;
+            border-radius: 8px;
+            display: none;
+            z-index: 999;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 950px) {
+            .nav-links {
+                gap: 11px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .muscle-buttons {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media(max-width: 700px) {
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 68px;
+                left: 0;
+                width: 100%;
+                padding: 15px 5%;
+                background: #111;
+                border-bottom: 1px solid var(--border);
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0;
+            }
+
+            .nav-links.active,
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 12px 5px;
+                width: 100%;
+                border-bottom: 1px solid #292929;
+                font-size: 14px;
+            }
+
+            .section-head {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            h2 {
+                font-size: 23px;
+            }
+
+            .muscle-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .session-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .exercise-card {
+                padding: 14px;
+                gap: 11px;
+            }
+
+            .exercise-number {
+                min-width: 35px;
+                height: 35px;
+            }
+
+            .tip-card {
+                align-items: flex-start;
+            }
+        }
+
+        @media(max-width: 380px) {
+            .exercise-info h3 {
+                font-size: 14px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-
-    <!-- ================= NAVBAR ================= -->
+    <!-- NAVBAR -->
 
     <header class="navbar">
-
         <div class="container nav-inner">
 
-            <!-- Logo -->
             <a href="index.html" class="logo">
                 GYM<span>TRACK</span>
             </a>
 
-
-            <!-- Mobile menu -->
-            <button
-                id="menuBtn"
+            <button id="menuBtn"
                 class="menu-btn"
                 type="button"
-                aria-label="Open menu"
-            >
+                aria-label="Toggle menu"
+                aria-expanded="false">
                 ☰
             </button>
 
-
-            <!-- Navigation -->
-            <nav
-                id="navLinks"
-                class="nav-links"
-            >
-
-                <a href="index.html">
-                    Home
-                </a>
-
-                <a href="dashboard.html">
-                    Dashboard
-                </a>
-
-                <a href="workouts.html">
-                    Workouts
-                </a>
-
-                <a href="progress.html">
-                    Progress
-                </a>
-
-                <a href="planner.html">
-                    Planner
-                </a>
-
-                <a href="history.html">
-                    History
-                </a>
-
-                <a href="exercise.html">
-                    Exercise
-                </a>
-
-                <a href="profile.html">
-                    Profile
-                </a>
-                
-                <a href="diet.html">
-                    diet
-                </a>
-                 <a href="quotes.html">
-            quotes
-         </a>
-
+            <nav id="navLinks" class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="workouts.html">Workouts</a>
+                <a href="progress.html">Progress</a>
+                <a href="planner.html">Planner</a>
+                <a href="history.html">History</a>
+                <a href="exercise.html">Exercise</a>
+                <a href="profile.html">Profile</a>
+                <a href="diet.html">Diet</a>
+                <a href="quotes.html">Quotes</a>
             </nav>
 
         </div>
-
     </header>
 
 
-    <!-- ================= MAIN ================= -->
-
     <main class="container">
 
-
-        <!-- PAGE HEADER -->
+        <!-- HEADER -->
 
         <div class="section-head">
 
             <div>
+                <span class="badge">WORKOUT CENTER</span>
 
-                <span class="badge">
-                    WORKOUTS
-                </span>
+                <h2 id="workoutTitle">Chest Workout</h2>
 
-                <h2 id="workoutTitle">
-                    Chest Workout
-                </h2>
-
-                <p
-                    id="workoutInfo"
-                    class="muted"
-                >
-                    Choose a muscle group to start.
+                <p id="workoutInfo" class="muted">
+                    Choose your muscle group and begin training.
                 </p>
-
             </div>
 
-
-            <button
-                id="startWorkout"
-                class="btn btn-primary"
-                type="button"
-            >
-                Save Workout
-            </button>
+            <a href="history.html" class="btn btn-secondary">
+                View History →
+            </a>
 
         </div>
 
 
-        <!-- ================= MUSCLE GROUPS ================= -->
+        <!-- MUSCLE GROUPS -->
 
-        <div class="card">
+        <div class="card muscle-card">
 
-            <h3>
-                Choose Muscle Group
-            </h3>
+            <h3>Choose Muscle Group</h3>
 
             <p class="muted">
-                Select a muscle group below.
+                Select the muscle group you want to train today.
             </p>
-
 
             <div class="muscle-buttons">
 
-
-                <button
-                    type="button"
-                    class="muscle-btn active"
-                    data-workout="chest"
-                >
+                <button class="muscle-btn active"
+                    type="button" data-workout="chest">
                     Chest
                 </button>
 
-
-                <button
-                    type="button"
-                    class="muscle-btn"
-                    data-workout="back"
-                >
+                <button class="muscle-btn"
+                    type="button" data-workout="back">
                     Back
                 </button>
 
-
-                <button
-                    type="button"
-                    class="muscle-btn"
-                    data-workout="shoulders"
-                >
+                <button class="muscle-btn"
+                    type="button" data-workout="shoulders">
                     Shoulders
                 </button>
 
-
-                <button
-                    type="button"
-                    class="muscle-btn"
-                    data-workout="biceps"
-                >
+                <button class="muscle-btn"
+                    type="button" data-workout="biceps">
                     Biceps
                 </button>
 
-
-                <button
-                    type="button"
-                    class="muscle-btn"
-                    data-workout="triceps"
-                >
+                <button class="muscle-btn"
+                    type="button" data-workout="triceps">
                     Triceps
                 </button>
 
-
-                <button
-                    type="button"
-                    class="muscle-btn"
-                    data-workout="legs"
-                >
+                <button class="muscle-btn"
+                    type="button" data-workout="legs">
                     Legs
                 </button>
 
-
-                <button
-                    type="button"
-                    class="muscle-btn"
-                    data-workout="abs"
-                >
+                <button class="muscle-btn"
+                    type="button" data-workout="abs">
                     Abs
                 </button>
 
@@ -226,39 +687,92 @@ href="https://siddiquifahamuddin.github.io/gymtrack/workout.html">
         </div>
 
 
-        <!-- ================= EXERCISES ================= -->
+        <!-- SESSION STATISTICS -->
 
-        <section style="margin-top: 28px;">
+        <div class="session-grid">
+
+            <div class="session-card">
+                <div class="session-label">SESSION TIMER</div>
+
+                <div id="workoutTimer" class="session-value">
+                    00:00
+                </div>
+
+                <div class="timer-controls">
+                    <button id="timerStart" type="button">Start</button>
+                    <button id="timerPause" type="button">Pause</button>
+                    <button id="timerReset" type="button">Reset</button>
+                </div>
+            </div>
+
+            <div class="session-card">
+                <div class="session-label">EXERCISES COMPLETED</div>
+
+                <div class="session-value" id="completedCount">
+                    0 / 4
+                </div>
+
+                <p class="muted">Keep going!</p>
+            </div>
+
+            <div class="session-card">
+                <div class="session-label">SESSION STATUS</div>
+
+                <div class="session-value" id="sessionStatus"
+                    style="color:#ed4545">
+                    Ready
+                </div>
+
+                <p class="muted" id="sessionMessage">
+                    Your training session is waiting.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- PROGRESS BAR -->
+
+        <div class="progress-area">
+
+            <div class="progress-info">
+                <span>Workout Progress</span>
+                <span id="progressPercent">0%</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="workoutProgress"></div>
+            </div>
+
+        </div>
+
+
+        <!-- EXERCISES -->
+
+        <section style="margin-top:38px">
 
             <div class="section-head">
 
                 <div>
-
-                    <h2>
-                        Today's Exercises
-                    </h2>
+                    <h2>Today's Exercises</h2>
 
                     <p class="muted">
-                        Tap ✓ when you complete an exercise.
+                        Complete each exercise and mark it with ✓.
                     </p>
-
                 </div>
+
+                <button id="startWorkout"
+                    class="btn btn-primary"
+                    type="button">
+                    ✓ Save Workout
+                </button>
 
             </div>
 
-
-            <!--
-                IMPORTANT:
-                app.js uses this exact ID.
-            -->
-
-            <div
-                id="exerciseList"
-                class="exercise-list"
-            >
+            <div id="exerciseList" class="exercise-list">
 
                 <div class="empty">
-                    Loading workout...
+                    Loading exercises...
                 </div>
 
             </div>
@@ -266,67 +780,225 @@ href="https://siddiquifahamuddin.github.io/gymtrack/workout.html">
         </section>
 
 
-        <!-- ================= SAVE AREA ================= -->
+        <!-- MOTIVATION -->
 
-        <div
-            class="card"
-            style="margin-top: 28px; text-align: center;"
-        >
+        <div class="tip-card">
 
-            <h3>
-                Finished your workout?
-            </h3>
+            <div class="tip-icon">🔥</div>
 
-            <p
-                class="muted"
-                style="margin-bottom: 16px;"
-            >
-                Save this session to your workout history.
+            <div>
+                <h3>Today's Training Reminder</h3>
+
+                <p id="workoutTip">
+                    Focus on controlled movements, proper technique
+                    and sufficient rest between sets. Consistency matters.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- FINISH -->
+
+        <div class="card" style="margin-top:28px;text-align:center">
+
+            <h3>Finished Your Workout?</h3>
+
+            <p class="muted">
+                Save your completed exercises to your workout history.
             </p>
 
-
-            <button
-                id="startWorkout"
+            <button id="finishWorkout"
                 class="btn btn-primary"
-                type="button"
-                onclick="saveCurrentWorkout()"
-            >
-                ✓ Save Workout
+                type="button">
+                Finish & Save Session
             </button>
 
         </div>
 
-
     </main>
 
 
-    <!-- ================= FOOTER ================= -->
+    <!-- FOOTER -->
 
     <footer>
-
         <div class="container">
-
-            GYMTRACK • Train smart. Track progress.
-
+            GYMTRACK © 2026 • Train Smart. Track Progress.
         </div>
-
     </footer>
 
 
-    <!-- ================= TOAST ================= -->
-
-    <div
-        id="toast"
-        class="toast"
-        role="status"
-        aria-live="polite"
-    ></div>
+    <div id="toast" class="toast"
+        role="status" aria-live="polite"></div>
 
 
-    <!-- ================= JAVASCRIPT ================= -->
+    <!-- EXISTING APP.JS -->
 
     <script src="app.js"></script>
 
-</body>
 
+    <!-- ADDITIONAL WORKOUT FEATURES -->
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        /* MOBILE MENU */
+
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        if (menuBtn && navLinks) {
+            menuBtn.addEventListener("click", function () {
+                const open = navLinks.classList.toggle("active");
+                navLinks.classList.toggle("open", open);
+
+                menuBtn.setAttribute("aria-expanded", String(open));
+                menuBtn.textContent = open ? "✕" : "☰";
+            });
+
+            navLinks.addEventListener("click", function (event) {
+                if (event.target.closest("a")) {
+                    navLinks.classList.remove("active", "open");
+                    menuBtn.setAttribute("aria-expanded", "false");
+                    menuBtn.textContent = "☰";
+                }
+            });
+        }
+
+
+        /* WORKOUT TIMER */
+
+        let seconds = 0;
+        let timerInterval = null;
+
+        const timerDisplay = document.getElementById("workoutTimer");
+        const startTimer = document.getElementById("timerStart");
+        const pauseTimer = document.getElementById("timerPause");
+        const resetTimer = document.getElementById("timerReset");
+
+        function renderTimer() {
+            const minutes = Math.floor(seconds / 60);
+            const remaining = seconds % 60;
+
+            timerDisplay.textContent =
+                String(minutes).padStart(2, "0") +
+                ":" +
+                String(remaining).padStart(2, "0");
+        }
+
+        startTimer.addEventListener("click", function () {
+            if (timerInterval) return;
+
+            timerInterval = setInterval(function () {
+                seconds++;
+                renderTimer();
+            }, 1000);
+
+            document.getElementById("sessionStatus").textContent = "Active";
+            document.getElementById("sessionMessage").textContent =
+                "Your workout is in progress.";
+        });
+
+        pauseTimer.addEventListener("click", function () {
+            clearInterval(timerInterval);
+            timerInterval = null;
+
+            document.getElementById("sessionStatus").textContent = "Paused";
+            document.getElementById("sessionMessage").textContent =
+                "Take your time and resume when ready.";
+        });
+
+        resetTimer.addEventListener("click", function () {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            seconds = 0;
+
+            renderTimer();
+
+            document.getElementById("sessionStatus").textContent = "Ready";
+            document.getElementById("sessionMessage").textContent =
+                "Your timer has been reset.";
+        });
+
+
+        /* LIVE EXERCISE PROGRESS */
+
+        const exerciseList = document.getElementById("exerciseList");
+
+        function updateProgress() {
+            const buttons = exerciseList.querySelectorAll(".check");
+            const total = buttons.length;
+
+            const done = exerciseList.querySelectorAll(".check.done").length;
+
+            const percentage = total
+                ? Math.round((done / total) * 100)
+                : 0;
+
+            document.getElementById("completedCount").textContent =
+                done + " / " + total;
+
+            document.getElementById("progressPercent").textContent =
+                percentage + "%";
+
+            document.getElementById("workoutProgress").style.width =
+                percentage + "%";
+
+            if (total > 0 && done === total) {
+                document.getElementById("sessionStatus").textContent =
+                    "Completed";
+
+                document.getElementById("sessionMessage").textContent =
+                    "Excellent work! All exercises completed.";
+            }
+        }
+
+        exerciseList.addEventListener("click", function (event) {
+            if (event.target.closest(".check")) {
+                setTimeout(updateProgress, 0);
+            }
+        });
+
+        const observer = new MutationObserver(updateProgress);
+
+        observer.observe(exerciseList, {
+            childList: true,
+            subtree: true
+        });
+
+
+        /* MUSCLE GROUP UPDATE */
+
+        document.querySelectorAll("[data-workout]").forEach(button => {
+            button.addEventListener("click", function () {
+
+                setTimeout(function () {
+                    updateProgress();
+
+                    document.getElementById("sessionStatus").textContent =
+                        "Ready";
+
+                    document.getElementById("sessionMessage").textContent =
+                        "New muscle group selected.";
+                }, 0);
+            });
+        });
+
+
+        /* SINGLE SAVE ACTION */
+
+        const saveButton = document.getElementById("startWorkout");
+        const finishButton = document.getElementById("finishWorkout");
+
+        finishButton.addEventListener("click", function () {
+            saveButton.click();
+        });
+
+        updateProgress();
+        renderTimer();
+
+    });
+    </script>
+
+</body>
 </html>
