@@ -1,720 +1,474 @@
 <!DOCTYPE html>
 <html lang="en">
-
-    <head>
+<head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>GymTrack - Workout & Fitness Progress Tracker</title>
-    <link rel="icon" type="image/png" href="1000071323.png">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "GymTrack",
-  "url": "https://siddiquifahamuddin.github.io/gymtrack/",
-  "description": "A free workout and fitness progress tracker for planning workouts, tracking exercises and monitoring progress.",
-  "applicationCategory": "HealthApplication",
-  "operatingSystem": "Web"
-}
-</script>
+    <title>GYMTRACK | Train Beyond Limits</title>
+
     <meta name="description"
-        content="GymTrack is a free fitness and workout tracker to plan workouts, track exercises, monitor progress, explore diet plans and stay motivated.">
-
-    <meta name="keywords"
-        content="GymTrack, workout tracker, gym tracker, fitness tracker, workout planner, exercise tracker, gym progress tracker, fitness planner">
-
-    <meta name="author" content="GymTrack">
-
-    <meta name="robots" content="index, follow">
-
-    <!-- Canonical URL -->
-    <link rel="canonical"
-        href="https://siddiquifahamuddin.github.io/gymtrack/">
-
-    <!-- Website Icon -->
-    <link rel="icon" type="image/png" href="logo.png">
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="style.css">
-
-    <!-- Social Media Preview -->
-    <meta property="og:title"
-        content="GymTrack - Workout & Fitness Progress Tracker">
-
-    <meta property="og:description"
-        content="Plan workouts, track exercises, monitor fitness progress and stay motivated with GymTrack.">
-
-    <meta property="og:type" content="website">
-
-    <meta property="og:url"
-        content="https://siddiquifahamuddin.github.io/gymtrack/">
-
-    <meta property="og:image"
-        content="https://siddiquifahamuddin.github.io/gymtrack/logo.png">
-
-    <!-- Twitter/X Preview -->
-    <meta name="twitter:card" content="summary_large_image">
-
-    <meta name="twitter:title"
-        content="GymTrack - Workout & Fitness Progress Tracker">
-
-    <meta name="twitter:description"
-        content="Plan workouts, track exercises and monitor your fitness progress with GymTrack.">
-
-</head>
+        content="GYMTRACK - Track workouts, explore exercises and monitor your fitness journey.">
 
     <link rel="stylesheet" href="style.css">
 
-    <style>
-        /* =========================================
-           HOME PAGE ONLY
-        ========================================= */
-
-        .home-page {
-            width: 100%;
-        }
-
-        /* HERO */
-
-        .home-hero {
-            min-height: 650px;
-            width: 100%;
-            position: relative;
-            overflow: hidden;
-
-            display: flex;
-            align-items: center;
-
-            background:
-                linear-gradient(
-                    90deg,
-                    rgba(5,5,5,0.98) 0%,
-                    rgba(5,5,5,0.92) 38%,
-                    rgba(5,5,5,0.55) 65%,
-                    rgba(5,5,5,0.25) 100%
-                ),
-                url("https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1600&q=85");
-
-            background-size: cover;
-            background-position: center;
-        }
-
-        .hero-overlay {
-            position: absolute;
-            inset: 0;
-
-            background:
-                linear-gradient(
-                    180deg,
-                    rgba(0,0,0,0.25),
-                    transparent 45%,
-                    rgba(0,0,0,0.85)
-                );
-
-            pointer-events: none;
-        }
-
-        .home-content {
-            width: min(1180px, 90%);
-            margin: auto;
-
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-small {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-
-            color: #ff3038;
-
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 2px;
-
-            margin-bottom: 18px;
-        }
-
-        .hero-small::before {
-            content: "";
-            width: 30px;
-            height: 2px;
-            background: #e50914;
-        }
-
-        .home-title {
-            max-width: 700px;
-
-            font-size: clamp(48px, 7vw, 82px);
-            line-height: 0.98;
-
-            font-weight: 900;
-            letter-spacing: -3px;
-
-            color: white;
-
-            margin-bottom: 22px;
-        }
-
-        .home-title span {
-            color: #e50914;
-        }
-
-        .home-description {
-            max-width: 560px;
-
-            color: #c5c5c5;
-
-            font-size: 17px;
-            line-height: 1.7;
-
-            margin-bottom: 30px;
-        }
-
-        .home-buttons {
-            display: flex;
-            gap: 13px;
-            flex-wrap: wrap;
-        }
-
-        .home-primary {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-
-            padding: 14px 24px;
-
-            border-radius: 9px;
-
-            background: #e50914;
-            color: white;
-
-            font-weight: 800;
-
-            box-shadow: 0 10px 30px rgba(229,9,20,0.3);
-
-            transition: 0.25s;
-        }
-
-        .home-primary:hover {
-            background: #ff2631;
-            transform: translateY(-3px);
-        }
-
-        .home-secondary {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-
-            padding: 14px 24px;
-
-            border-radius: 9px;
-
-            background: rgba(20,20,20,0.75);
-            border: 1px solid rgba(255,255,255,0.2);
-
-            color: white;
-
-            font-weight: 700;
-
-            backdrop-filter: blur(8px);
-
-            transition: 0.25s;
-        }
-
-        .home-secondary:hover {
-            border-color: #e50914;
-            transform: translateY(-3px);
-        }
-
-        /* HERO STATS */
-
-        .hero-stats {
-            display: flex;
-            gap: 35px;
-            margin-top: 45px;
-            flex-wrap: wrap;
-        }
-
-        .hero-stat {
-            border-left: 2px solid #e50914;
-            padding-left: 14px;
-        }
-
-        .hero-stat strong {
-            display: block;
-
-            color: white;
-            font-size: 22px;
-            font-weight: 900;
-        }
-
-        .hero-stat small {
-            color: #888;
-            font-size: 11px;
-            letter-spacing: 1px;
-        }
-
-        /* FEATURES */
-
-        .home-section {
-            width: min(1180px, 90%);
-            margin: 70px auto;
-        }
-
-        .home-section-heading {
-            margin-bottom: 30px;
-        }
-
-        .home-section-heading span {
-            color: #e50914;
-
-            font-size: 11px;
-            font-weight: 900;
-            letter-spacing: 2px;
-        }
-
-        .home-section-heading h2 {
-            margin-top: 8px;
-            font-size: 36px;
-        }
-
-        .home-feature-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
-        }
-
-        .home-feature {
-            display: block;
-
-            padding: 25px;
-
-            background: #181818;
-
-            border: 1px solid #292929;
-            border-radius: 14px;
-
-            transition: 0.25s;
-        }
-
-        .home-feature:hover {
-            transform: translateY(-5px);
-            border-color: rgba(229,9,20,0.5);
-            background: #1d1d1d;
-        }
-
-        .feature-icon {
-            width: 48px;
-            height: 48px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            border-radius: 12px;
-
-            background: rgba(229,9,20,0.1);
-            border: 1px solid rgba(229,9,20,0.2);
-
-            font-size: 22px;
-
-            margin-bottom: 20px;
-        }
-
-        .home-feature h3 {
-            margin-bottom: 8px;
-        }
-
-        .home-feature p {
-            font-size: 13px;
-        }
-
-        /* CTA */
-
-        .home-cta {
-            width: min(1180px, 90%);
-            margin: 80px auto;
-
-            position: relative;
-            overflow: hidden;
-
-            padding: 55px 40px;
-
-            text-align: center;
-
-            border-radius: 18px;
-
-            border: 1px solid rgba(229,9,20,0.3);
-
-            background:
-                radial-gradient(
-                    circle at center,
-                    rgba(229,9,20,0.16),
-                    transparent 60%
-                ),
-                #151515;
-        }
-
-        .home-cta h2 {
-            font-size: 38px;
-            margin-bottom: 12px;
-        }
-
-        .home-cta p {
-            max-width: 550px;
-            margin: 0 auto 25px;
-        }
-
-        /* MOBILE */
-
-        @media (max-width: 900px) {
-
-            .home-feature-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .home-hero {
-                min-height: 620px;
-
-                background-position:
-                    65% center;
-            }
-        }
-
-        @media (max-width: 600px) {
-
-            .home-hero {
-                min-height: 650px;
-
-                background:
-                    linear-gradient(
-                        90deg,
-                        rgba(5,5,5,0.94),
-                        rgba(5,5,5,0.65)
-                    ),
-                    url("https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1000&q=85");
-
-                background-size: cover;
-                background-position: 65% center;
-            }
-
-            .home-content {
-                width: 92%;
-            }
-
-            .home-title {
-                font-size: 48px;
-                letter-spacing: -2px;
-            }
-
-            .home-description {
-                font-size: 15px;
-            }
-
-            .hero-stats {
-                gap: 20px;
-            }
-
-            .home-feature-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .home-section,
-            .home-cta {
-                width: 92%;
-            }
-
-            .home-cta {
-                padding: 40px 20px;
-            }
-
-            .home-cta h2 {
-                font-size: 30px;
-            }
-        }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 </head>
 
 <body>
 
-<!-- ================= NAVBAR ================= -->
+    <!-- BACKGROUND -->
+    <div class="background-glow"></div>
 
-<header class="navbar">
+    <!-- NAVBAR -->
+    <header class="navbar">
 
-    <div class="nav-inner">
-
-        <a href="index.html" class="logo">
-            GYM<span>TRACk</span>
+        <a href="#home" class="logo">
+            <img src="images/logo.jpg" alt="GYMTRACK Logo">
+            <span>GYM<span class="red">TRACK</span></span>
         </a>
 
-        <nav class="nav-links">
+        <nav class="nav-links" id="navLinks">
 
-            <a href="index.html" class="active">
-                Home
-            </a>
-
-            <a href="dashboard.html">
-                Dashboard
-            </a>
-
-            <a href="workouts.html">
-                Workouts
-            </a>
-
-            <a href="diet.html">
-                Diet
-            </a>
-
-            <a href="progress.html">
-                Progress
-            </a>
-
-            <a href="planner.html">
-                Planner
-            </a>
-
-            <a href="history.html">
-                History
-            </a>
-
-            <a href="profile.html">
-                Profile
-            </a>
-            <a href="quotes.html">
-            quotes
-         </a>
+            <a href="#home" class="active">HOME</a>
+            <a href="#features">FEATURES</a>
+            <a href="#muscles">MUSCLES</a>
+            <a href="#workouts">WORKOUTS</a>
+            <a href="#schedule">SCHEDULE</a>
 
         </nav>
 
-    </div>
+        <a href="#workouts" class="nav-btn">START TRAINING ↗</a>
 
-</header>
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false">
+            ☰
+        </button>
+
+    </header>
 
 
-<!-- ================= HOME HERO ================= -->
+    <main>
 
-<main class="home-page">
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
 
-    <section class="home-hero">
+            <div class="hero-content">
 
-        <div class="hero-overlay"></div>
+                <div class="eyebrow">
+                    <span class="live-dot"></span>
+                    YOUR FITNESS. YOUR RULES.
+                </div>
 
-        <div class="home-content">
+                <h1>
+                    BUILT BY<br>
+                    <span>DISCIPLINE.</span><br>
+                    DEFINED BY<br>
+                    STRENGTH.
+                </h1>
 
-            <div class="hero-small">
-                PERSONAL FITNESS TRACKER
+                <p>
+                    Every rep has a purpose. Every workout tells a story.
+                    Track your training, discover your potential and
+                    build consistency with GYMTRACK.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#workouts" class="primary-btn">
+                        EXPLORE WORKOUTS
+                        <span>↗</span>
+                    </a>
+
+                    <a href="#features" class="secondary-btn">
+                        DISCOVER MORE
+                    </a>
+
+                </div>
+
+                <div class="hero-note">
+                    <span class="red-line"></span>
+                    NO SHORTCUTS. JUST PROGRESS.
+                </div>
+
             </div>
 
-            <h1 class="home-title">
-                BUILD YOUR
-                <span>STRONGEST</span>
-                SELF.
-            </h1>
+            <div class="hero-visual">
 
-            <p class="home-description">
-                Plan your workouts, track every improvement,
-                manage your nutrition and stay consistent —
-                all from one powerful fitness dashboard.
-            </p>
+                <div class="hero-image">
+                    <div class="image-overlay"></div>
 
-            <div class="home-buttons">
+                    <div class="hero-image-text">
+                        <span>THE GYMTRACK STANDARD</span>
+                        <h2>UNLEASH<br>YOUR POTENTIAL.</h2>
+                    </div>
+                </div>
 
-                <a
-                    href="dashboard.html"
-                    class="home-primary"
-                >
-                    Open Dashboard →
+                <div class="floating-card">
+
+                    <div class="floating-icon">↗</div>
+
+                    <div>
+                        <small>YOUR NEXT LEVEL</small>
+                        <h3>START TODAY</h3>
+                    </div>
+
+                </div>
+
+                <div class="hero-number">01 / 04</div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats">
+
+            <div class="stat-item">
+                <h2 class="counter" data-target="100">0</h2>
+                <span>%</span>
+                <p>DEDICATION</p>
+            </div>
+
+            <div class="stat-item">
+                <h2 class="counter" data-target="6">0</h2>
+                <p>MUSCLE GROUPS</p>
+            </div>
+
+            <div class="stat-item">
+                <h2 class="counter" data-target="7">0</h2>
+                <p>DAYS OF POSSIBILITY</p>
+            </div>
+
+            <div class="stat-item">
+                <h2>∞</h2>
+                <p>ROOM TO IMPROVE</p>
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES -->
+        <section class="section" id="features">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-tag">WHY GYMTRACK?</span>
+                    <h2>TRAIN WITH A <span>PURPOSE.</span></h2>
+                </div>
+
+                <p>
+                    More than a workout website.
+                    Your training companion.
+                </p>
+
+            </div>
+
+            <div class="feature-grid">
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">◈</div>
+                    <span>01</span>
+
+                    <h3>WORKOUT TRACKER</h3>
+
+                    <p>
+                        Organize exercises, track sets and reps
+                        and record your workout sessions.
+                    </p>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">✦</div>
+                    <span>02</span>
+
+                    <h3>EXERCISE LIBRARY</h3>
+
+                    <p>
+                        Explore exercises with muscle targets,
+                        instructions and training information.
+                    </p>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">↗</div>
+                    <span>03</span>
+
+                    <h3>PROGRESS TRACKING</h3>
+
+                    <p>
+                        Review workout history and see how
+                        your training develops over time.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- MUSCLE GROUPS -->
+        <section class="section muscle-section" id="muscles">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-tag">TARGET EVERY MUSCLE</span>
+                    <h2>CHOOSE YOUR <span>FOCUS.</span></h2>
+                </div>
+
+                <p>
+                    Explore your training targets.
+                </p>
+
+            </div>
+
+            <div class="muscle-grid">
+
+                <a href="#workouts" class="muscle-card">
+                    <div class="muscle-image chest"></div>
+                    <div class="muscle-info">
+                        <span>01 / UPPER BODY</span>
+                        <h3>CHEST</h3>
+                        <b>EXPLORE ↗</b>
+                    </div>
                 </a>
 
-                <a
-                    href="workouts.html"
-                    class="home-secondary"
-                >
-                    Start Workout
+                <a href="#workouts" class="muscle-card">
+                    <div class="muscle-image back"></div>
+                    <div class="muscle-info">
+                        <span>02 / UPPER BODY</span>
+                        <h3>BACK</h3>
+                        <b>EXPLORE ↗</b>
+                    </div>
+                </a>
+
+                <a href="#workouts" class="muscle-card">
+                    <div class="muscle-image shoulders"></div>
+                    <div class="muscle-info">
+                        <span>03 / UPPER BODY</span>
+                        <h3>SHOULDERS</h3>
+                        <b>EXPLORE ↗</b>
+                    </div>
+                </a>
+
+                <a href="#workouts" class="muscle-card">
+                    <div class="muscle-image arms"></div>
+                    <div class="muscle-info">
+                        <span>04 / UPPER BODY</span>
+                        <h3>ARMS</h3>
+                        <b>EXPLORE ↗</b>
+                    </div>
+                </a>
+
+                <a href="#workouts" class="muscle-card">
+                    <div class="muscle-image legs"></div>
+                    <div class="muscle-info">
+                        <span>05 / LOWER BODY</span>
+                        <h3>LEGS</h3>
+                        <b>EXPLORE ↗</b>
+                    </div>
+                </a>
+
+                <a href="#workouts" class="muscle-card">
+                    <div class="muscle-image abs"></div>
+                    <div class="muscle-info">
+                        <span>06 / CORE</span>
+                        <h3>ABS</h3>
+                        <b>EXPLORE ↗</b>
+                    </div>
                 </a>
 
             </div>
 
+        </section>
 
-            <div class="hero-stats">
 
-                <div class="hero-stat">
-                    <strong>50+</strong>
-                    <small>EXERCISES</small>
+        <!-- WORKOUTS -->
+        <section class="section" id="workouts">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-tag">YOUR TRAINING STARTS HERE</span>
+                    <h2>FEATURED <span>WORKOUTS.</span></h2>
                 </div>
 
-                <div class="hero-stat">
-                    <strong>7</strong>
-                    <small>TRACKING TOOLS</small>
-                </div>
+                <a href="#schedule" class="text-link">
+                    VIEW TRAINING SPLIT ↗
+                </a>
 
-                <div class="hero-stat">
-                    <strong>24/7</strong>
-                    <small>YOUR PROGRESS</small>
+            </div>
+
+            <div class="workout-grid">
+
+                <article class="workout-card">
+
+                    <div class="workout-top chest-bg">
+                        <span>UPPER BODY</span>
+                        <b>01</b>
+                    </div>
+
+                    <div class="workout-details">
+                        <h3>CHEST DAY</h3>
+                        <p>Build a balanced chest training routine.</p>
+                        <a href="#schedule">VIEW ROUTINE ↗</a>
+                    </div>
+
+                </article>
+
+                <article class="workout-card">
+
+                    <div class="workout-top back-bg">
+                        <span>UPPER BODY</span>
+                        <b>02</b>
+                    </div>
+
+                    <div class="workout-details">
+                        <h3>BACK DAY</h3>
+                        <p>Explore back exercises and training plans.</p>
+                        <a href="#schedule">VIEW ROUTINE ↗</a>
+                    </div>
+
+                </article>
+
+                <article class="workout-card">
+
+                    <div class="workout-top legs-bg">
+                        <span>LOWER BODY</span>
+                        <b>03</b>
+                    </div>
+
+                    <div class="workout-details">
+                        <h3>LEG DAY</h3>
+                        <p>Build a structured lower body session.</p>
+                        <a href="#schedule">VIEW ROUTINE ↗</a>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRAINING SCHEDULE -->
+        <section class="section schedule-section" id="schedule">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-tag">PLAN YOUR WEEK</span>
+                    <h2>WEEKLY <span>SPLIT.</span></h2>
                 </div>
 
             </div>
 
-        </div>
+            <div class="schedule-container">
 
-    </section>
+                <div class="days">
 
+                    <button class="day active" data-day="Monday">MON</button>
+                    <button class="day" data-day="Tuesday">TUE</button>
+                    <button class="day" data-day="Wednesday">WED</button>
+                    <button class="day" data-day="Thursday">THU</button>
+                    <button class="day" data-day="Friday">FRI</button>
+                    <button class="day" data-day="Saturday">SAT</button>
+                    <button class="day" data-day="Sunday">SUN</button>
 
-    <!-- ================= FEATURES ================= -->
-
-    <section class="home-section">
-
-        <div class="home-section-heading">
-
-            <span>EVERYTHING IN ONE PLACE</span>
-
-            <h2>
-                Your Fitness Command Center
-            </h2>
-
-        </div>
-
-
-        <div class="home-feature-grid">
-
-
-            <a
-                href="workouts.html"
-                class="home-feature"
-            >
-
-                <div class="feature-icon">
-                    💪
                 </div>
 
-                <h3>
-                    Workouts
-                </h3>
+                <div class="schedule-content">
 
-                <p>
-                    Find exercises for different
-                    muscle groups and build your
-                    training routine.
-                </p>
+                    <div>
+                        <span>SELECTED TRAINING DAY</span>
+                        <h2 id="selectedDay">MONDAY</h2>
+                    </div>
 
-            </a>
+                    <div class="schedule-result">
+                        <span>YOUR SESSION</span>
+                        <h3 id="selectedWorkout">CHEST</h3>
+                        <p id="scheduleDescription">
+                            Upper body training session.
+                        </p>
+                    </div>
 
-
-            <a
-                href="progress.html"
-                class="home-feature"
-            >
-
-                <div class="feature-icon">
-                    📈
                 </div>
 
-                <h3>
-                    Progress
-                </h3>
+            </div>
+
+        </section>
+
+
+        <!-- CTA -->
+        <section class="cta-section">
+
+            <div class="cta-content">
+
+                <span class="section-tag">YOUR JOURNEY STARTS NOW</span>
+
+                <h2>
+                    DON'T WAIT FOR<br>
+                    <span>MOTIVATION.</span>
+                </h2>
 
                 <p>
-                    Keep track of your fitness
-                    improvements over time.
+                    Build consistency. Track every session.
+                    Make every workout count.
                 </p>
 
+                <a href="#home" class="primary-btn">
+                    BACK TO TOP ↗
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-brand">
+
+            <a href="#home" class="logo">
+                <img src="images/logo.jpg" alt="GYMTRACK Logo">
+                <span>GYM<span class="red">TRACK</span></span>
             </a>
 
-
-            <a
-                href="diet.html"
-                class="home-feature"
-            >
-
-                <div class="feature-icon">
-                    🥗
-                </div>
-
-                <h3>
-                    Nutrition
-                </h3>
-
-                <p>
-                    Explore foods and monitor
-                    your daily nutrition.
-                </p>
-
-            </a>
-
-
-            <a
-                href="planner.html"
-                class="home-feature"
-            >
-
-                <div class="feature-icon">
-                    📅
-                </div>
-
-                <h3>
-                    Planner
-                </h3>
-
-                <p>
-                    Organize your weekly training
-                    schedule and stay consistent.
-                </p>
-
-            </a>
+            <p>TRAIN SMART. TRACK PROGRESS.</p>
 
         </div>
 
-    </section>
-
-
-    <!-- ================= CTA ================= -->
-
-    <section class="home-cta">
-
-        <div class="hero-small"
-             style="justify-content:center;">
-            NO EXCUSES. JUST PROGRESS.
+        <div class="footer-links">
+            <a href="#home">HOME</a>
+            <a href="#features">FEATURES</a>
+            <a href="#muscles">MUSCLES</a>
+            <a href="#workouts">WORKOUTS</a>
         </div>
 
-        <h2>
-            Ready to Train?
-        </h2>
+        <div class="copyright">
+            © 2026 GYMTRACK. ALL RIGHTS RESERVED.
+        </div>
 
-        <p>
-            Start your workout, track your progress
-            and make every session count.
-        </p>
-
-        <a
-            href="workouts.html"
-            class="home-primary"
-        >
-            Start Training →
-        </a>
-
-    </section>
-
-</main>
+    </footer>
 
 
-<!-- ================= FOOTER ================= -->
-
-<footer>
-
-    <p>
-        © 2026
-        <span>GYMTRACK</span>
-        — Train. Track. Transform.
-    </p>
-
-</footer>
-
-
-<script src="app.js"></script>
+    <script src="script.js"></script>
 
 </body>
 </html>
