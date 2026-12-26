@@ -1,745 +1,726 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>GYMTRACK | Train Beyond Limits</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
-
-    <style>
-        :root {
-            --red: #ed2029;
-            --black: #080808;
-            --card: #141414;
-            --white: #ffffff;
-            --gray: #a1a1a1;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background: var(--black);
-            color: var(--white);
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        button {
-            font: inherit;
-        }
-
-        .container {
-            width: min(1180px, 90%);
-            margin: auto;
-        }
-
-        /* NAVBAR */
-
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            background: rgba(8,8,8,0.88);
-            backdrop-filter: blur(18px);
-            border-bottom: 1px solid #ffffff12;
-        }
-
-        .navbar {
-            height: 82px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .logo {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 35px;
-            font-weight: 900;
-            letter-spacing: 1px;
-        }
-
-        .logo span {
-            color: var(--red);
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 28px;
-        }
-
-        .nav-links a {
-            font-size: 12px;
-            font-weight: 700;
-            color: #c8c8c8;
-            text-transform: uppercase;
-            transition: .3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--red);
-        }
-
-        .nav-btn {
-            background: var(--red);
-            padding: 13px 20px;
-            color: white !important;
-            border-radius: 3px;
-        }
-
-        .menu-btn {
-            display: none;
-            background: none;
-            border: 0;
-            color: white;
-            font-size: 27px;
-            cursor: pointer;
-        }
-
-        /* HERO */
-
-        .hero {
-            min-height: 780px;
-            height: 100vh;
-            max-height: 950px;
-            position: relative;
-            display: flex;
-            align-items: center;
-            background:
-                linear-gradient(90deg, #080808 2%, rgba(8,8,8,.92) 30%, rgba(8,8,8,.35) 75%, rgba(8,8,8,.45)),
-                linear-gradient(0deg, #080808 0%, transparent 35%),
-                url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2000&q=90') center/cover no-repeat;
-        }
-
-        .hero-content {
-            padding-top: 70px;
-            max-width: 720px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .eyebrow {
-            color: var(--red);
-            letter-spacing: 5px;
-            font-size: 12px;
-            font-weight: 800;
-            margin-bottom: 22px;
-        }
-
-        .hero h1 {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: clamp(75px, 10vw, 130px);
-            font-weight: 900;
-            line-height: .82;
-            text-transform: uppercase;
-            letter-spacing: -2px;
-        }
-
-        .hero h1 span {
-            color: var(--red);
-            display: block;
-        }
-
-        .hero-description {
-            color: #c3c3c3;
-            font-size: 15px;
-            line-height: 1.9;
-            max-width: 470px;
-            margin: 30px 0;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 17px 27px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            font-size: 12px;
-            font-weight: 800;
-            text-transform: uppercase;
-            transition: .3s;
-            cursor: pointer;
-            border: 1px solid transparent;
-        }
-
-        .btn-red {
-            background: var(--red);
-            color: white;
-        }
-
-        .btn-red:hover {
-            background: white;
-            color: black;
-            transform: translateY(-4px);
-        }
-
-        .btn-outline {
-            border-color: #ffffff60;
-            color: white;
-        }
-
-        .btn-outline:hover {
-            border-color: var(--red);
-            color: var(--red);
-        }
-
-        .hero-tag {
-            position: absolute;
-            right: 5%;
-            bottom: 16%;
-            border-left: 3px solid var(--red);
-            padding-left: 18px;
-            color: white;
-        }
-
-        .hero-tag strong {
-            display: block;
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 30px;
-        }
-
-        .hero-tag small {
-            color: #aaa;
-            font-size: 10px;
-            letter-spacing: 2px;
-        }
-
-        /* STATS */
-
-        .stats {
-            background: var(--red);
-            padding: 28px 0;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4,1fr);
-            text-align: center;
-        }
-
-        .stat {
-            border-right: 1px solid #ffffff50;
-        }
-
-        .stat:last-child {
-            border: 0;
-        }
-
-        .stat h2 {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 43px;
-            font-weight: 900;
-        }
-
-        .stat p {
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: 2px;
-        }
-
-        /* SECTION COMMON */
-
-        section {
-            padding: 105px 0;
-        }
-
-        .section-heading {
-            margin-bottom: 45px;
-        }
-
-        .section-heading small {
-            color: var(--red);
-            letter-spacing: 4px;
-            font-size: 11px;
-            font-weight: 800;
-        }
-
-        .section-heading h2 {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: clamp(45px, 6vw, 68px);
-            line-height: 1;
-            text-transform: uppercase;
-            margin-top: 14px;
-        }
-
-        .section-heading h2 span {
-            color: var(--red);
-        }
-
-        .section-heading p {
-            color: var(--gray);
-            margin-top: 16px;
-            font-size: 14px;
-            line-height: 1.8;
-        }
-
-        /* WORKOUT CARDS */
-
-        .workout-grid {
-            display: grid;
-            grid-template-columns: repeat(3,1fr);
-            gap: 22px;
-        }
-
-        .workout-card {
-            position: relative;
-            height: 380px;
-            overflow: hidden;
-            background: var(--card);
-            border: 1px solid #ffffff12;
-        }
-
-        .workout-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: .6s;
-            filter: brightness(.65);
-        }
-
-        .workout-card:hover img {
-            transform: scale(1.1);
-            filter: brightness(.85);
-        }
-
-        .workout-info {
-            position: absolute;
-            bottom: 0;
-            width: 100%;
-            padding: 25px;
-            background: linear-gradient(transparent, #000000ee);
-        }
-
-        .workout-info small {
-            color: var(--red);
-            font-weight: 800;
-            letter-spacing: 2px;
-        }
-
-        .workout-info h3 {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 34px;
-            text-transform: uppercase;
-            margin: 7px 0 14px;
-        }
-
-        .workout-info a {
-            font-size: 11px;
-            font-weight: 800;
-            text-transform: uppercase;
-        }
-
-        .workout-info a:hover {
-            color: var(--red);
-        }
-
-        /* ABOUT */
-
-        .about {
-            background: #101010;
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 65px;
-            align-items: center;
-        }
-
-        .about-image {
-            position: relative;
-        }
-
-        .about-image img {
-            width: 100%;
-            height: 520px;
-            object-fit: cover;
-            filter: brightness(.8);
-        }
-
-        .image-label {
-            position: absolute;
-            bottom: 25px;
-            right: -20px;
-            background: var(--red);
-            padding: 22px 28px;
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 27px;
-            font-weight: 900;
-        }
-
-        .about-text h2 {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 65px;
-            line-height: .95;
-            text-transform: uppercase;
-            margin: 18px 0;
-        }
-
-        .about-text h2 span {
-            color: var(--red);
-        }
-
-        .about-text p {
-            color: var(--gray);
-            line-height: 1.9;
-            font-size: 14px;
-            margin-bottom: 25px;
-        }
-
-        .feature-list {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 17px;
-            margin: 30px 0;
-        }
-
-        .feature {
-            border-left: 2px solid var(--red);
-            padding-left: 12px;
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        /* FEATURES */
-
-        .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(3,1fr);
-            gap: 20px;
-        }
-
-        .feature-card {
-            background: #121212;
-            padding: 35px 28px;
-            border: 1px solid #ffffff12;
-            transition: .3s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-8px);
-            border-color: var(--red);
-        }
-
-        .feature-icon {
-            width: 53px;
-            height: 53px;
-            display: grid;
-            place-items: center;
-            background: #ed20291c;
-            color: var(--red);
-            font-size: 25px;
-            margin-bottom: 24px;
-        }
-
-        .feature-card h3 {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 28px;
-            text-transform: uppercase;
-            margin-bottom: 12px;
-        }
-
-        .feature-card p {
-            font-size: 13px;
-            line-height: 1.8;
-            color: var(--gray);
-        }
-
-        /* BANNER */
-
-        .banner {
-            padding: 85px 0;
-            text-align: center;
-            background:
-                linear-gradient(#000000b8,#000000df),
-                url('https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1800&q=85') center/cover;
-        }
-
-        .banner h2 {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: clamp(55px, 8vw, 95px);
-            line-height: .95;
-            text-transform: uppercase;
-        }
-
-        .banner h2 span {
-            color: var(--red);
-        }
-
-        .banner p {
-            color: #ccc;
-            margin: 23px auto 30px;
-            max-width: 540px;
-            font-size: 14px;
-            line-height: 1.8;
-        }
-
-        /* PLANS */
-
-        .plans {
-            background: #101010;
-        }
-
-        .plan-grid {
-            display: grid;
-            grid-template-columns: repeat(3,1fr);
-            gap: 22px;
-        }
-
-        .plan-card {
-            background: #171717;
-            padding: 35px 28px;
-            border: 1px solid #ffffff15;
-        }
-
-        .plan-card.popular {
-            border: 1px solid var(--red);
-            transform: translateY(-10px);
-        }
-
-        .plan-card small {
-            color: var(--red);
-            font-weight: 800;
-            letter-spacing: 2px;
-        }
-
-        .plan-card h3 {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 35px;
-            margin: 18px 0;
-        }
-
-        .plan-card h2 {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 55px;
-        }
-
-        .plan-card h2 span {
-            font-size: 15px;
-            color: var(--gray);
-        }
-
-        .plan-card ul {
-            list-style: none;
-            margin: 25px 0;
-        }
-
-        .plan-card li {
-            padding: 12px 0;
-            color: #bbb;
-            font-size: 12px;
-            border-bottom: 1px solid #ffffff10;
-        }
-
-        /* FOOTER */
-
-        footer {
-            padding: 60px 0 25px;
-            background: #050505;
-            border-top: 1px solid #ffffff15;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr;
-            gap: 50px;
-            margin-bottom: 40px;
-        }
-
-        .footer-grid p {
-            color: var(--gray);
-            font-size: 13px;
-            line-height: 1.9;
-            max-width: 350px;
-            margin-top: 18px;
-        }
-
-        .footer-grid h3 {
-            font-size: 13px;
-            margin-bottom: 20px;
-            color: white;
-        }
-
-        .footer-grid a {
-            display: block;
-            color: var(--gray);
-            font-size: 12px;
-            margin: 13px 0;
-        }
-
-        .footer-grid a:hover {
-            color: var(--red);
-        }
-
-        .copyright {
-            border-top: 1px solid #ffffff15;
-            padding-top: 22px;
-            color: #777;
-            font-size: 11px;
-            text-align: center;
-        }
-
-        /* RESPONSIVE */
-
-        @media(max-width:900px) {
-            .nav-links {
-                gap: 15px;
-            }
-
-            .nav-links a {
-                font-size: 10px;
-            }
-
-            .about-grid {
-                gap: 35px;
-            }
-
-            .image-label {
-                right: 0;
-            }
-        }
-
-        @media(max-width:700px) {
-            .navbar {
-                height: 70px;
-            }
-
-            .menu-btn {
-                display: block;
-            }
-
-            .nav-links {
-                position: absolute;
-                top: 70px;
-                left: 0;
-                width: 100%;
-                background: #101010;
-                padding: 20px 5%;
-                display: none;
-                flex-direction: column;
-                align-items: stretch;
-                gap: 0;
-                border-bottom: 1px solid #ffffff20;
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
-            .nav-links a {
-                padding: 15px 0;
-                font-size: 12px;
-            }
-
-            .nav-btn {
-                text-align: center;
-            }
-
-            .hero {
-                min-height: 720px;
-                background-position: 60% center;
-            }
-
-            .hero h1 {
-                font-size: 82px;
-            }
-
-            .hero-tag {
-                display: none;
-            }
-
-            .stats-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 25px 0;
-            }
-
-            .stat:nth-child(2) {
-                border: 0;
-            }
-
-            section {
-                padding: 75px 0;
-            }
-
-            .workout-grid,
-            .feature-grid,
-            .plan-grid,
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .workout-card {
-                height: 350px;
-            }
-
-            .about-image img {
-                height: 380px;
-            }
-
-            .about-text h2 {
-                font-size: 55px;
-            }
-
-            .plan-card.popular {
-                transform: none;
-            }
-
-            .footer-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 30px;
-            }
-
-            .footer-grid > div:first-child {
-                grid-column: span 2;
-            }
-        }
-
-        @media(max-width:400px) {
-            .hero h1 {
-                font-size: 68px;
-            }
-
-            .hero-buttons .btn {
-                width: 100%;
-            }
-
-            .feature-list {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GYMTRACK | Built Not Born</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --red: #ed2029;
+    --dark: #080808;
+    --card: #141414;
+    --white: #fff;
+    --gray: #999;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.container {
+    width: min(1180px, 90%);
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8,8,8,.91);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #ffffff15;
+}
+
+.navbar {
+    height: 78px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #ccc;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--red);
+}
+
+.nav-links .nav-cta {
+    background: var(--red);
+    padding: 14px 20px;
+    color: white;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 27px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 780px;
+    height: 100vh;
+    max-height: 950px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg,
+            #080808 0%,
+            rgba(8,8,8,.96) 28%,
+            rgba(8,8,8,.63) 52%,
+            rgba(8,8,8,.12) 100%),
+        linear-gradient(0deg, #080808 0%, transparent 35%),
+        url('https://ul.postcrest.com/411as6qdpwrh6sr0gqbcmwqcbxoa.png?format=webp&width=800')
+        center 35% / cover no-repeat;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding-top: 65px;
+    max-width: 700px;
+}
+
+.eyebrow {
+    color: var(--red);
+    font-size: 12px;
+    letter-spacing: 5px;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(80px, 10vw, 135px);
+    line-height: .79;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--red);
+}
+
+.hero p {
+    max-width: 440px;
+    color: #c3c3c3;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 30px 0;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 17px 25px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    transition: .3s;
+}
+
+.btn-red {
+    background: var(--red);
+    color: white;
+}
+
+.btn-red:hover {
+    background: white;
+    color: black;
+    transform: translateY(-4px);
+}
+
+.btn-outline {
+    border: 1px solid #ffffff60;
+    color: white;
+}
+
+.btn-outline:hover {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.hero-label {
+    position: absolute;
+    right: 5%;
+    bottom: 15%;
+    border-left: 3px solid var(--red);
+    padding-left: 17px;
+}
+
+.hero-label strong {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 30px;
+    display: block;
+}
+
+.hero-label small {
+    color: #aaa;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* STATS */
+
+.stats {
+    background: var(--red);
+    padding: 28px 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    text-align: center;
+}
+
+.stat {
+    border-right: 1px solid #ffffff55;
+}
+
+.stat:last-child {
+    border: 0;
+}
+
+.stat h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 43px;
+}
+
+.stat p {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 100px 0;
+}
+
+.section-heading {
+    margin-bottom: 42px;
+}
+
+.section-heading small {
+    color: var(--red);
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 800;
+}
+
+.section-heading h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(45px,6vw,70px);
+    line-height: 1;
+    margin-top: 13px;
+}
+
+.section-heading h2 span {
+    color: var(--red);
+}
+
+.section-heading p {
+    color: var(--gray);
+    font-size: 13px;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+/* WORKOUTS */
+
+.workout-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.workout-card {
+    height: 380px;
+    position: relative;
+    overflow: hidden;
+    background: var(--card);
+}
+
+.workout-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .6s;
+    filter: brightness(.65);
+}
+
+.workout-card:hover img {
+    transform: scale(1.1);
+    filter: brightness(.9);
+}
+
+.workout-info {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 25px;
+    background: linear-gradient(transparent,#000000ee);
+}
+
+.workout-info small {
+    color: var(--red);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.workout-info h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 34px;
+    margin: 8px 0 15px;
+}
+
+.workout-info a {
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.workout-info a:hover {
+    color: var(--red);
+}
+
+/* ABOUT */
+
+.about {
+    background: #101010;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.about-image {
+    position: relative;
+}
+
+.about-image img {
+    width: 100%;
+    height: 510px;
+    object-fit: cover;
+    filter: brightness(.8);
+}
+
+.image-label {
+    position: absolute;
+    bottom: 25px;
+    right: -15px;
+    background: var(--red);
+    padding: 20px 26px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    font-weight: 900;
+}
+
+.about-text h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 65px;
+    line-height: .95;
+    margin: 18px 0;
+}
+
+.about-text h2 span {
+    color: var(--red);
+}
+
+.about-text p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.feature-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.feature-list div {
+    border-left: 2px solid var(--red);
+    padding-left: 12px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* FEATURES */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    padding: 32px 25px;
+    background: var(--card);
+    border: 1px solid #ffffff13;
+    transition: .3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--red);
+}
+
+.feature-icon {
+    width: 53px;
+    height: 53px;
+    display: grid;
+    place-items: center;
+    background: #ed20291c;
+    color: var(--red);
+    font-size: 25px;
+    margin-bottom: 23px;
+}
+
+.feature-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--gray);
+}
+
+/* MOTIVATION */
+
+.banner {
+    text-align: center;
+    background:
+        linear-gradient(#000000bb,#000000e8),
+        url('https://i.etsystatic.com/8920806/r/il/5da4fe/7570234401/il_fullxfull.7570234401_gs7j.jpg')
+        center 35% / cover no-repeat;
+}
+
+.banner h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(55px,8vw,95px);
+    line-height: .95;
+}
+
+.banner h2 span {
+    color: var(--red);
+}
+
+.banner p {
+    color: #ccc;
+    max-width: 500px;
+    line-height: 1.8;
+    font-size: 13px;
+    margin: 23px auto 30px;
+}
+
+/* ACCESS PLANS */
+
+.plans {
+    background: #101010;
+}
+
+.plan-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.plan-card {
+    background: #181818;
+    border: 1px solid #ffffff15;
+    padding: 33px 27px;
+}
+
+.plan-card.popular {
+    border: 1px solid var(--red);
+    transform: translateY(-9px);
+}
+
+.plan-card small {
+    color: var(--red);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.plan-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 35px;
+    margin: 18px 0;
+}
+
+.plan-card h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 55px;
+}
+
+.plan-card ul {
+    list-style: none;
+    margin: 25px 0;
+}
+
+.plan-card li {
+    border-bottom: 1px solid #ffffff12;
+    padding: 12px 0;
+    font-size: 12px;
+    color: #bbb;
+}
+
+/* FOOTER */
+
+footer {
+    background: #050505;
+    padding: 60px 0 25px;
+    border-top: 1px solid #ffffff15;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 45px;
+    margin-bottom: 40px;
+}
+
+.footer-grid p {
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.9;
+    max-width: 350px;
+    margin-top: 17px;
+}
+
+.footer-grid h3 {
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.footer-grid a:not(.logo) {
+    display: block;
+    color: var(--gray);
+    font-size: 12px;
+    margin: 13px 0;
+}
+
+.footer-grid a:hover {
+    color: var(--red);
+}
+
+.copyright {
+    border-top: 1px solid #ffffff15;
+    padding-top: 22px;
+    text-align: center;
+    color: #777;
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+    }
+
+    .about-grid {
+        gap: 35px;
+    }
+}
+
+@media(max-width:700px) {
+    .navbar {
+        height: 70px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #101010;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px 5%;
+        gap: 0;
+        border-bottom: 1px solid #333;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 14px 0;
+        font-size: 12px;
+    }
+
+    .nav-links .nav-cta {
+        text-align: center;
+    }
+
+    .hero {
+        min-height: 730px;
+        background-position: 62% center;
+    }
+
+    .hero h1 {
+        font-size: 85px;
+    }
+
+    .hero-label {
+        display: none;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px 0;
+    }
+
+    .stat:nth-child(2) {
+        border: none;
+    }
+
+    section {
+        padding: 75px 0;
+    }
+
+    .workout-grid,
+    .feature-grid,
+    .plan-grid,
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .workout-card {
+        height: 350px;
+    }
+
+    .about-image img {
+        height: 380px;
+    }
+
+    .about-text h2 {
+        font-size: 55px;
+    }
+
+    .plan-card.popular {
+        transform: none;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .footer-grid > div:first-child {
+        grid-column: span 2;
+    }
+}
+
+@media(max-width:400px) {
+    .hero h1 {
+        font-size: 70px;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .feature-list {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<!-- NAVBAR -->
+<!-- NAVIGATION -->
 
 <header>
     <div class="container navbar">
@@ -748,11 +729,13 @@
             GYM<span>TRACK.</span>
         </a>
 
-        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">
+        <button class="menu-btn" id="menuBtn"
+        aria-label="Toggle menu" aria-expanded="false">
             ☰
         </button>
 
         <nav class="nav-links" id="navLinks">
+
             <a href="index.html">Home</a>
             <a href="dashboard.html">Dashboard</a>
             <a href="workout.html">Workouts</a>
@@ -760,16 +743,15 @@
             <a href="progress.html">Progress</a>
             <a href="diet.html">Nutrition</a>
             <a href="profile.html">Profile</a>
-            <a href="dashboard.html" class="nav-btn">GET STARTED ↗</a>
-        </nav>
+            <a href="dashboard.html" class="nav-cta">GET STARTED ↗</a>
 
+        </nav>
     </div>
 </header>
 
-
-<!-- HERO SECTION -->
-
 <main>
+
+<!-- HERO -->
 
 <section class="hero">
 
@@ -785,10 +767,10 @@
             BORN.
         </h1>
 
-        <p class="hero-description">
+        <p>
             Your fitness journey deserves more than motivation.
-            Get the tools, discipline and tracking system to
-            transform your training into a lifestyle.
+            Organize your workouts, track your progress and
+            build a disciplined lifestyle with GYMTRACK.
         </p>
 
         <div class="hero-buttons">
@@ -805,15 +787,14 @@
 
     </div>
 
-    <div class="hero-tag">
+    <div class="hero-label">
         <strong>NO EXCUSES.</strong>
         <small>ONLY PROGRESS.</small>
     </div>
 
 </section>
 
-
-<!-- STATISTICS -->
+<!-- STATS -->
 
 <div class="stats">
 
@@ -821,7 +802,7 @@
 
         <div class="stat">
             <h2>24/7</h2>
-            <p>YOUR FITNESS ACCESS</p>
+            <p>FITNESS ACCESS</p>
         </div>
 
         <div class="stat">
@@ -843,8 +824,7 @@
 
 </div>
 
-
-<!-- WORKOUT SECTION -->
+<!-- WORKOUT CATEGORIES -->
 
 <section id="workouts">
 
@@ -853,17 +833,14 @@
         <div class="section-heading">
             <small>TRAIN WITH PURPOSE</small>
             <h2>CHOOSE YOUR <span>BATTLE.</span></h2>
-            <p>Explore training categories and build a workout routine
-            that fits your fitness goals.</p>
+            <p>Explore your training categories and build your routine.</p>
         </div>
 
         <div class="workout-grid">
 
             <div class="workout-card">
-                <img
-                    src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=85"
-                    alt="Strength training"
-                    loading="lazy">
+                <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=85"
+                alt="Male strength training" loading="lazy">
 
                 <div class="workout-info">
                     <small>01 / STRENGTH</small>
@@ -873,23 +850,19 @@
             </div>
 
             <div class="workout-card">
-                <img
-                    src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=900&q=85"
-                    alt="Cardio training"
-                    loading="lazy">
+                <img src="https://ul.postcrest.com/411as6qdpwrh6sr0gqbcmwqcbxoa.png?format=webp&width=800"
+                alt="Male bodybuilder strength workout" loading="lazy">
 
                 <div class="workout-info">
-                    <small>02 / CARDIO</small>
-                    <h3>BUILD ENDURANCE</h3>
+                    <small>02 / BODYBUILDING</small>
+                    <h3>BUILD STRENGTH</h3>
                     <a href="workout.html">EXPLORE TRAINING →</a>
                 </div>
             </div>
 
             <div class="workout-card">
-                <img
-                    src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
-                    alt="Fitness training"
-                    loading="lazy">
+                <img src="https://assets.promptbase.com/DALLE_IMAGES/3w6fffxqlZUtIBclqtvIYnsa5Po2/resized/1680145055546_800x800.webp?alt=media"
+                alt="Male athlete in gym" loading="lazy">
 
                 <div class="workout-info">
                     <small>03 / FITNESS</small>
@@ -904,8 +877,7 @@
 
 </section>
 
-
-<!-- ABOUT SECTION -->
+<!-- ABOUT -->
 
 <section class="about">
 
@@ -914,9 +886,9 @@
         <div class="about-image">
 
             <img
-                src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=85"
-                alt="Modern gym interior"
-                loading="lazy">
+            src="https://i.etsystatic.com/8920806/r/il/5da4fe/7570234401/il_fullxfull.7570234401_gs7j.jpg"
+            alt="Male athlete training with a barbell"
+            loading="lazy">
 
             <div class="image-label">
                 DISCIPLINE<br>OVER EVERYTHING.
@@ -926,7 +898,7 @@
 
         <div class="about-text">
 
-            <small class="eyebrow">WHY GYMTRACK?</small>
+            <div class="eyebrow">WHY GYMTRACK?</div>
 
             <h2>
                 YOUR GOALS.
@@ -935,18 +907,16 @@
 
             <p>
                 GYMTRACK is your personal fitness companion.
-                Organize your workouts, plan your training,
-                track your progress and manage your nutrition
+                Manage your workouts, organize your training,
+                track your progress and manage nutrition
                 from one powerful platform.
             </p>
 
             <div class="feature-list">
-
-                <div class="feature">✓ SMART WORKOUT TRACKING</div>
-                <div class="feature">✓ PERSONALIZED PLANNING</div>
-                <div class="feature">✓ PROGRESS ANALYTICS</div>
-                <div class="feature">✓ NUTRITION MANAGEMENT</div>
-
+                <div>✓ SMART WORKOUT TRACKING</div>
+                <div>✓ PERSONALIZED PLANNING</div>
+                <div>✓ PROGRESS ANALYTICS</div>
+                <div>✓ NUTRITION MANAGEMENT</div>
             </div>
 
             <a href="dashboard.html" class="btn btn-red">
@@ -958,7 +928,6 @@
     </div>
 
 </section>
-
 
 <!-- FEATURES -->
 
@@ -977,7 +946,7 @@
             <div class="feature-card">
                 <div class="feature-icon">⚡</div>
                 <h3>SMART DASHBOARD</h3>
-                <p>View your workout activity, fitness statistics
+                <p>View your fitness statistics, workout activity
                 and daily training information in one place.</p>
             </div>
 
@@ -991,22 +960,22 @@
             <div class="feature-card">
                 <div class="feature-icon">📅</div>
                 <h3>WORKOUT PLANNER</h3>
-                <p>Organize your weekly workout schedule
-                and stay consistent with your routine.</p>
+                <p>Organize your weekly schedule and
+                stay consistent with your training routine.</p>
             </div>
 
             <div class="feature-card">
                 <div class="feature-icon">📈</div>
                 <h3>PROGRESS ANALYTICS</h3>
-                <p>Monitor your fitness journey with
-                progress charts and workout statistics.</p>
+                <p>Monitor your journey with progress charts
+                and workout statistics.</p>
             </div>
 
             <div class="feature-card">
                 <div class="feature-icon">🥗</div>
                 <h3>DIET MANAGEMENT</h3>
-                <p>Organize meals and track your daily
-                nutrition information.</p>
+                <p>Organize meals and keep track of
+                your daily nutrition information.</p>
             </div>
 
             <div class="feature-card">
@@ -1022,14 +991,13 @@
 
 </section>
 
-
-<!-- MOTIVATION BANNER -->
+<!-- MOTIVATION -->
 
 <section class="banner">
 
     <div class="container">
 
-        <small class="eyebrow">THE ONLY COMPETITION IS YOU</small>
+        <div class="eyebrow">THE ONLY COMPETITION IS YOU</div>
 
         <h2>
             STOP WISHING.
@@ -1050,17 +1018,16 @@
 
 </section>
 
+<!-- ACCESS PLANS -->
 
-<!-- MEMBERSHIP / ACCESS CARDS -->
-
-<section class="plans" id="access">
+<section class="plans">
 
     <div class="container">
 
         <div class="section-heading">
             <small>YOUR FITNESS. YOUR WAY.</small>
             <h2>CHOOSE YOUR <span>MODE.</span></h2>
-            <p>Choose how you want to use GYMTRACK.</p>
+            <p>Explore the tools available in GYMTRACK.</p>
         </div>
 
         <div class="plan-grid">
@@ -1107,8 +1074,8 @@
                 <ul>
                     <li>✓ Complete fitness toolkit</li>
                     <li>✓ Weekly workout planner</li>
-                    <li>✓ Detailed progress tracking</li>
-                    <li>✓ Complete fitness management</li>
+                    <li>✓ Progress tracking</li>
+                    <li>✓ Fitness management</li>
                 </ul>
 
                 <a href="dashboard.html" class="btn btn-outline">
@@ -1123,7 +1090,6 @@
 </section>
 
 </main>
-
 
 <!-- FOOTER -->
 
@@ -1173,33 +1139,31 @@
 
 </footer>
 
-
 <!-- JAVASCRIPT -->
 
-<script src="app.js"></script>
-
 <script>
-    const menuBtn = document.getElementById("menuBtn");
-    const navLinks = document.getElementById("navLinks");
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
 
-    menuBtn.addEventListener("click", () => {
-        navLinks.classList.toggle("active");
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
 
-        const isOpen = navLinks.classList.contains("active");
-        menuBtn.setAttribute("aria-expanded", isOpen);
-        menuBtn.innerHTML = isOpen ? "✕" : "☰";
+    const opened = navLinks.classList.contains("active");
+
+    menuBtn.innerHTML = opened ? "✕" : "☰";
+    menuBtn.setAttribute("aria-expanded", opened);
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuBtn.innerHTML = "☰";
+        menuBtn.setAttribute("aria-expanded", "false");
     });
+});
 
-    document.querySelectorAll(".nav-links a").forEach(link => {
-        link.addEventListener("click", () => {
-            navLinks.classList.remove("active");
-            menuBtn.setAttribute("aria-expanded", "false");
-            menuBtn.innerHTML = "☰";
-        });
-    });
-
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
+document.getElementById("year").textContent =
+    new Date().getFullYear();
 </script>
 
 </body>
