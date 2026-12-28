@@ -1,251 +1,1223 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GYMTRACK | Progress</title>
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+<style>
+:root {
+    --red: #ff3030;
+    --bg: #080808;
+    --panel: #121212;
+    --panel2: #191919;
+    --border: #292929;
+    --muted: #999;
+    --white: #fff;
+    --green: #42d392;
+}
 
-    <title>GymTrack | Progress</title>
-<title>Fitness Progress Tracker | GymTrack</title>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-<meta name="description"
-content="Monitor your workout and fitness progress with GymTrack and stay motivated toward your goals.">
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+}
 
-<meta name="robots" content="index, follow">
+button, input {
+    font: inherit;
+}
 
-<link rel="canonical"
-href="https://siddiquifahamuddin.github.io/gymtrack/progress.html">
+button {
+    cursor: pointer;
+}
 
-<link rel="stylesheet" href="style.css">
-    <!-- CSS -->
-    <link rel="stylesheet" href="style.css">
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    inset: 0 auto 0 0;
+    background: #101010;
+    border-right: 1px solid var(--border);
+    padding: 28px 18px;
+    z-index: 20;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin: 5px 10px 40px;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+.nav-label {
+    color: #666;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 25px 12px 12px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    margin: 5px 0;
+    color: #aaa;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: white;
+    background: rgba(255,48,48,.13);
+}
+
+.nav-link.active {
+    border-left: 3px solid var(--red);
+}
+
+.nav-icon {
+    width: 23px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.sidebar-bottom {
+    position: absolute;
+    bottom: 25px;
+    left: 18px;
+    right: 18px;
+    padding: 16px;
+    background: #191919;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.sidebar-bottom strong {
+    color: var(--red);
+    font-size: 13px;
+}
+
+.sidebar-bottom p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 7px;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 250px;
+    padding: 30px 38px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 38px;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.breadcrumb span {
+    color: var(--red);
+}
+
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.date {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--red);
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.menu-btn {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 25px;
+}
+
+.heading {
+    margin-bottom: 27px;
+}
+
+.heading h1 {
+    font-size: clamp(28px, 4vw, 39px);
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.heading h1 span {
+    color: var(--red);
+}
+
+.heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 190px;
+    padding: 27px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    margin-bottom: 25px;
+    background:
+        linear-gradient(90deg, #090909 0%, rgba(9,9,9,.9) 48%, rgba(9,9,9,.2)),
+        url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1300&q=85")
+        center 45% / cover no-repeat;
+}
+
+.hero-tag {
+    color: var(--red);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-bottom: 13px;
+}
+
+.hero h2 {
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #ccc;
+    font-size: 13px;
+    line-height: 1.6;
+    max-width: 450px;
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 19px;
+    border-radius: 12px;
+}
+
+.stat-icon {
+    font-size: 20px;
+    margin-bottom: 14px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+    margin-top: 9px;
+}
+
+.stat-card small {
+    display: block;
+    color: var(--red);
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+/* GRID */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.panel-header h2 {
+    font-size: 18px;
+}
+
+.panel-header p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+select {
+    background: #1c1c1c;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 9px;
+    outline: none;
+}
+
+/* WEEKLY CHART */
+
+.chart {
+    height: 215px;
+    display: flex;
+    align-items: end;
+    justify-content: space-around;
+    gap: 12px;
+    padding: 15px 5px 0;
+    border-bottom: 1px solid var(--border);
+    background-image: linear-gradient(
+        to bottom,
+        transparent 24%,
+        #252525 25%,
+        transparent 25.5%,
+        transparent 49%,
+        #252525 50%,
+        transparent 50.5%,
+        transparent 74%,
+        #252525 75%,
+        transparent 75.5%
+    );
+}
+
+.bar-column {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.bar-value {
+    color: #aaa;
+    font-size: 10px;
+}
+
+.bar {
+    width: min(35px, 75%);
+    min-height: 3px;
+    background: linear-gradient(to top, #a90000, var(--red));
+    border-radius: 5px 5px 0 0;
+    transition: height .3s;
+}
+
+.bar-day {
+    color: var(--muted);
+    font-size: 10px;
+    padding-bottom: 9px;
+}
+
+.chart-empty {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+    padding: 20px;
+}
+
+/* CONSISTENCY */
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 7px;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    border-radius: 5px;
+    background: #222;
+    display: grid;
+    place-items: center;
+    color: #888;
+    font-size: 11px;
+}
+
+.calendar-day.active {
+    background: var(--red);
+    color: white;
+}
+
+.calendar-day.today {
+    outline: 1px solid white;
+    outline-offset: 2px;
+}
+
+.calendar-weekday {
+    text-align: center;
+    color: #777;
+    font-size: 10px;
+    padding-bottom: 5px;
+}
+
+.calendar-legend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 17px;
+}
+
+.legend-box {
+    height: 12px;
+    width: 12px;
+    background: var(--red);
+    border-radius: 3px;
+}
+
+/* HISTORY */
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 13px;
+}
+
+.history-name {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.history-date {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.history-tag {
+    color: var(--green);
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.empty {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+    padding: 25px 10px;
+    line-height: 1.6;
+}
+
+/* MILESTONE */
+
+.milestone {
+    background: rgba(255,48,48,.08);
+    border: 1px solid rgba(255,48,48,.2);
+    border-radius: 10px;
+    padding: 17px;
+    margin-bottom: 12px;
+}
+
+.milestone h3 {
+    color: var(--red);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.milestone p {
+    color: #bbb;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.milestone-track {
+    background: #292929;
+    height: 7px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.milestone-fill {
+    height: 100%;
+    background: var(--red);
+    width: 0;
+}
+
+/* ACTION */
+
+.action-btn {
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 11px 15px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.action-btn:hover {
+    background: #d90000;
+}
+
+.footer {
+    text-align: center;
+    padding: 30px 10px 15px;
+    color: #666;
+    font-size: 11px;
+}
+
+/* MOBILE */
+
+.overlay {
+    display: none;
+}
+
+@media(max-width: 1100px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 750px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: .25s;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .overlay.show {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,.7);
+        z-index: 15;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px 15px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .date {
+        display: none;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .stat-card h2 {
+        font-size: 23px;
+    }
+
+    .hero {
+        padding: 21px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+}
+
+@media(max-width: 380px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- ================= NAVBAR ================= -->
+<div class="overlay" id="overlay"></div>
 
-    <header class="navbar">
+<!-- SIDEBAR -->
 
-        <div class="container nav-inner">
+<aside class="sidebar" id="sidebar">
 
-            <!-- Logo -->
-            <a class="logo" href="index.html">
-                GYM<span>TRACK</span>
-            </a>
+    <div class="logo">GYM<span>TRACK</span></div>
 
-            <!-- Mobile Menu Button -->
-            <button id="menuBtn" class="menu-btn">
-                ☰
-            </button>
+    <div class="nav-label">MAIN MENU</div>
 
-            <!-- Navigation -->
-            <nav id="navLinks" class="nav-links">
+    <a href="index.html" class="nav-link">
+        <span class="nav-icon">⌂</span> Home
+    </a>
 
-                <a href="index.html">
-                    Home
-                </a>
+    <a href="dashboard.html" class="nav-link">
+        <span class="nav-icon">▦</span> Dashboard
+    </a>
 
-                <a href="dashboard.html">
-                    Dashboard
-                </a>
+    <a href="planner.html" class="nav-link">
+        <span class="nav-icon">▣</span> Workout Planner
+    </a>
 
-                <a href="workouts.html">
-                    Workouts
-                </a>
+    <a href="workout.html" class="nav-link">
+        <span class="nav-icon">🏋</span> Workouts
+    </a>
 
-                <a href="progress.html">
-                    Progress
-                </a>
+    <a href="progress.html" class="nav-link active">
+        <span class="nav-icon">↗</span> Progress
+    </a>
 
-                <a href="planner.html">
-                    Planner
-                </a>
+    <div class="nav-label">PERSONAL</div>
 
-                <a href="history.html">
-                    History
-                </a>
+    <a href="diet.html" class="nav-link">
+        <span class="nav-icon">◈</span> Nutrition
+    </a>
 
-                <a href="exercise.html">
-                    Exercise
-                </a>
+    <a href="profile.html" class="nav-link">
+        <span class="nav-icon">◎</span> My Profile
+    </a>
 
-                <a href="profile.html">
-                    Profile
-                </a>
-                
-                <a href="diet.html">
-                    diet
-                </a>
-                 <a href="quotes.html">
-            quotes
-         </a>
+    <a href="quotes.html" class="nav-link">
+        <span class="nav-icon">❝</span> Motivation
+    </a>
 
-            </nav>
+    <div class="sidebar-bottom">
+        <strong>PROGRESS OVER PERFECTION</strong>
+        <p>Every consistent effort contributes to your journey.</p>
+    </div>
 
+</aside>
+
+<!-- MAIN -->
+
+<main class="main">
+
+    <header class="topbar">
+
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+        <div class="breadcrumb">
+            GYMTRACK / <span>PROGRESS</span>
+        </div>
+
+        <div class="top-right">
+            <div class="date" id="currentDate"></div>
+            <div class="avatar" id="avatar">G</div>
         </div>
 
     </header>
 
+    <section class="heading">
+        <h1>YOUR <span>PROGRESS</span></h1>
+        <p>Review your activity, celebrate milestones and monitor your consistency.</p>
+    </section>
 
-    <!-- ================= MAIN ================= -->
+    <!-- HERO -->
 
-    <main class="container">
+    <section class="hero">
+        <div class="hero-tag">YOUR FITNESS JOURNEY</div>
+        <h2>SMALL STEPS. BIG RESULTS.</h2>
+        <p>Track your training history and recognise the consistency behind your progress.</p>
+    </section>
 
-        <!-- Page Header -->
+    <!-- STATS -->
 
-        <div class="section-head">
+    <section class="stats">
 
-            <div>
+        <div class="stat-card">
+            <div class="stat-icon">🏋</div>
+            <p>TOTAL WORKOUTS</p>
+            <h2 id="totalWorkouts">0</h2>
+            <small>Recorded sessions</small>
+        </div>
 
-                <span class="badge">
-                    PROGRESS
-                </span>
+        <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <p>ACTIVE DAYS</p>
+            <h2 id="activeDays">0</h2>
+            <small>Days with recorded activity</small>
+        </div>
 
-                <h2>
-                    Track Your Progress
-                </h2>
+        <div class="stat-card">
+            <div class="stat-icon">🔥</div>
+            <p>CURRENT STREAK</p>
+            <h2 id="currentStreak">0</h2>
+            <small>Consecutive active days</small>
+        </div>
 
-                <p class="muted">
-                    Record your bodyweight and monitor your progress over time.
-                </p>
+        <div class="stat-card">
+            <div class="stat-icon">⏱</div>
+            <p>TRAINING TIME</p>
+            <h2 id="trainingTime">0h</h2>
+            <small>Recorded workout duration</small>
+        </div>
+
+    </section>
+
+    <div class="content-grid">
+
+        <!-- LEFT -->
+
+        <section>
+
+            <!-- WEEKLY CHART -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Weekly Activity</h2>
+                        <p>Completed workout sessions by day.</p>
+                    </div>
+
+                    <select id="chartPeriod" aria-label="Chart period">
+                        <option value="current">This Week</option>
+                        <option value="previous">Last Week</option>
+                    </select>
+                </div>
+
+                <div class="chart" id="weeklyChart"></div>
 
             </div>
 
-        </div>
+            <!-- HISTORY -->
 
+            <div class="panel">
 
-        <!-- ================= PROGRESS TOP SECTION ================= -->
+                <div class="panel-header">
+                    <div>
+                        <h2>Workout History</h2>
+                        <p>Your recently completed workouts.</p>
+                    </div>
 
-        <div class="grid grid-2">
-
-
-            <!-- Add Progress -->
-
-            <form
-                id="progressForm"
-                class="card form-grid"
-            >
-
-                <div class="form-group full">
-
-                    <label for="progressWeight">
-                        Current Weight (kg)
-                    </label>
-
-                    <input
-                        type="number"
-                        id="progressWeight"
-                        placeholder="Example: 55"
-                        min="1"
-                        step="0.1"
-                        required
-                    >
-
-                </div>
-
-
-                <div class="form-group full">
-
-                    <button
-                        type="submit"
-                        class="btn btn-primary"
-                    >
-                        + Save Progress
+                    <button class="action-btn" id="refreshBtn">
+                        Refresh
                     </button>
-
                 </div>
 
-            </form>
-
-
-            <!-- Progress Indicator -->
-
-            <div class="card">
-
-                <h3>
-                    Progress Indicator
-                </h3>
-
-                <p class="muted">
-                    Your latest recorded weight.
-                </p>
-
-
-                <div class="progress-wrap">
-
-                    <div
-                        id="progressFill"
-                        class="progress-fill"
-                    ></div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- ================= WEIGHT HISTORY ================= -->
-
-        <section style="margin-top: 35px;">
-
-            <div class="section-head">
-
-                <div>
-
-                    <h2>
-                        Weight History
-                    </h2>
-
-                    <p class="muted">
-                        Your previous progress entries.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div
-                id="progressList"
-                class="list"
-            >
-
-                <!-- JavaScript will insert
-                     progress entries here -->
+                <div class="history-list" id="historyList"></div>
 
             </div>
 
         </section>
 
-    </main>
+        <!-- RIGHT -->
 
+        <section>
 
-    <!-- ================= FOOTER ================= -->
+            <!-- CONSISTENCY -->
 
-    <footer>
+            <div class="panel">
 
-        <div class="container">
+                <div class="panel-header">
+                    <div>
+                        <h2>Monthly Consistency</h2>
+                        <p id="calendarMonth"></p>
+                    </div>
+                </div>
 
-            GYMTRACK • Train smart. Track progress.
+                <div class="calendar-grid" id="calendarGrid"></div>
 
-        </div>
+                <div class="calendar-legend">
+                    <span class="legend-box"></span>
+                    Workout recorded
+                </div>
 
+            </div>
+
+            <!-- MILESTONES -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Milestones</h2>
+                        <p>Keep moving towards your next goal.</p>
+                    </div>
+                </div>
+
+                <div id="milestones"></div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <footer class="footer">
+        © <span id="year"></span> GYMTRACK. EVERY SESSION COUNTS.
     </footer>
 
+</main>
 
-    <!-- Toast Notification -->
+<script>
 
-    <div id="toast" class="toast"></div>
+/*
+    Reads workout records saved by workout.html.
 
+    Expected format:
+    {
+        name: "Bench Press",
+        date: "ISO date",
+        duration: 45
+    }
+*/
 
-    <!-- JavaScript -->
+function getWorkoutHistory() {
+    try {
+        const data = JSON.parse(
+            localStorage.getItem("gymtrackWorkouts") || "[]"
+        );
 
-    <script src="app.js"></script>
+        return Array.isArray(data) ? data.filter(item =>
+            item &&
+            typeof item.name === "string" &&
+            !Number.isNaN(new Date(item.date).getTime())
+        ) : [];
+
+    } catch {
+        return [];
+    }
+}
+
+function getValidDuration(item) {
+    const duration = Number(item.duration);
+
+    return Number.isFinite(duration) && duration > 0
+        ? duration
+        : 0;
+}
+
+function dateKey(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+function sameDay(date1, date2) {
+    return dateKey(date1) === dateKey(date2);
+}
+
+function getWeekStart(date) {
+    const result = new Date(date);
+    result.setHours(0, 0, 0, 0);
+
+    const day = result.getDay();
+    const difference = day === 0 ? -6 : 1 - day;
+
+    result.setDate(result.getDate() + difference);
+
+    return result;
+}
+
+function formatDate(date) {
+    return new Date(date).toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    });
+}
+
+/* STATS */
+
+function renderStats() {
+    const history = getWorkoutHistory();
+
+    const total = history.length;
+
+    const activeDateSet = new Set(
+        history.map(item => dateKey(new Date(item.date)))
+    );
+
+    const activeDays = activeDateSet.size;
+
+    const today = new Date();
+    const activeDate = new Set(activeDateSet);
+
+    let streak = 0;
+    const cursor = new Date(today);
+    cursor.setHours(0, 0, 0, 0);
+
+    if (!activeDate.has(dateKey(cursor))) {
+        cursor.setDate(cursor.getDate() - 1);
+    }
+
+    while (activeDate.has(dateKey(cursor))) {
+        streak++;
+        cursor.setDate(cursor.getDate() - 1);
+    }
+
+    const totalMinutes = history.reduce(
+        (sum, item) => sum + getValidDuration(item),
+        0
+    );
+
+    document.getElementById("totalWorkouts").textContent = total;
+    document.getElementById("activeDays").textContent = activeDays;
+    document.getElementById("currentStreak").textContent = streak;
+
+    document.getElementById("trainingTime").textContent =
+        totalMinutes >= 60
+            ? `${Math.floor(totalMinutes / 60)}h ${totalMinutes % 60}m`
+            : `${totalMinutes}m`;
+}
+
+/* WEEKLY CHART */
+
+function renderChart() {
+    const history = getWorkoutHistory();
+    const chart = document.getElementById("weeklyChart");
+
+    chart.innerHTML = "";
+
+    const period = document.getElementById("chartPeriod").value;
+
+    const today = new Date();
+    const currentWeek = getWeekStart(today);
+
+    if (period === "previous") {
+        currentWeek.setDate(currentWeek.getDate() - 7);
+    }
+
+    const counts = Array(7).fill(0);
+
+    history.forEach(item => {
+        const date = new Date(item.date);
+        const difference = Math.floor(
+            (new Date(
+                date.getFullYear(),
+                date.getMonth(),
+                date.getDate()
+            ) - currentWeek) / 86400000
+        );
+
+        if (difference >= 0 && difference < 7) {
+            counts[difference]++;
+        }
+    });
+
+    const max = Math.max(...counts, 1);
+    const labels = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
+
+    counts.forEach((count, index) => {
+        const column = document.createElement("div");
+        column.className = "bar-column";
+
+        const value = document.createElement("div");
+        value.className = "bar-value";
+        value.textContent = count;
+
+        const bar = document.createElement("div");
+        bar.className = "bar";
+        bar.style.height = Math.max(
+            count ? (count / max) * 150 : 3,
+            3
+        ) + "px";
+
+        bar.title = `${labels[index]}: ${count} workouts`;
+
+        const day = document.createElement("div");
+        day.className = "bar-day";
+        day.textContent = labels[index];
+
+        column.append(value, bar, day);
+        chart.appendChild(column);
+    });
+}
+
+/* MONTHLY CALENDAR */
+
+function renderCalendar() {
+    const grid = document.getElementById("calendarGrid");
+    const history = getWorkoutHistory();
+
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth();
+
+    const firstDay = new Date(year, month, 1);
+    const totalDays = new Date(year, month + 1, 0).getDate();
+
+    const activeDates = new Set(
+        history.map(item => dateKey(new Date(item.date)))
+    );
+
+    document.getElementById("calendarMonth").textContent =
+        now.toLocaleDateString("en-IN", {
+            month: "long",
+            year: "numeric"
+        });
+
+    grid.innerHTML = "";
+
+    ["M", "T", "W", "T", "F", "S", "S"].forEach(label => {
+        const item = document.createElement("div");
+        item.className = "calendar-weekday";
+        item.textContent = label;
+        grid.appendChild(item);
+    });
+
+    const offset = (firstDay.getDay() + 6) % 7;
+
+    for (let i = 0; i < offset; i++) {
+        const blank = document.createElement("div");
+        grid.appendChild(blank);
+    }
+
+    for (let day = 1; day <= totalDays; day++) {
+        const date = new Date(year, month, day);
+        const key = dateKey(date);
+
+        const cell = document.createElement("div");
+        cell.className = "calendar-day";
+        cell.textContent = day;
+
+        if (activeDates.has(key)) {
+            cell.classList.add("active");
+            cell.title = "Workout recorded";
+        }
+
+        if (sameDay(date, now)) {
+            cell.classList.add("today");
+        }
+
+        grid.appendChild(cell);
+    }
+}
+
+/* WORKOUT HISTORY */
+
+function renderHistory() {
+    const list = document.getElementById("historyList");
+    const history = getWorkoutHistory()
+        .slice()
+        .sort((a, b) => new Date(b.date) - new Date(a.date))
+        .slice(0, 10);
+
+    list.innerHTML = "";
+
+    if (!history.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent =
+            "No workout records yet. Complete a workout in the Workouts page to see it here.";
+
+        list.appendChild(empty);
+        return;
+    }
+
+    history.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "history-item";
+
+        const info = document.createElement("div");
+
+        const name = document.createElement("div");
+        name.className = "history-name";
+        name.textContent = item.name;
+
+        const date = document.createElement("div");
+        date.className = "history-date";
+        date.textContent = formatDate(item.date);
+
+        info.append(name, date);
+
+        const duration = document.createElement("div");
+        duration.className = "history-tag";
+
+        duration.textContent = getValidDuration(item)
+            ? `${getValidDuration(item)} min`
+            : "Completed";
+
+        row.append(info, duration);
+        list.appendChild(row);
+    });
+}
+
+/* MILESTONES */
+
+function renderMilestones() {
+    const container = document.getElementById("milestones");
+    const total = getWorkoutHistory().length;
+
+    const goals = [
+        {
+            title: "10 Workouts",
+            target: 10,
+            description: "Complete your first 10 recorded workouts."
+        },
+        {
+            title: "25 Workouts",
+            target: 25,
+            description: "Build a consistent training habit."
+        },
+        {
+            title: "50 Workouts",
+            target: 50,
+            description: "Keep progressing towards your milestone."
+        },
+        {
+            title: "100 Workouts",
+            target: 100,
+            description: "Reach your century workout milestone."
+        }
+    ];
+
+    container.innerHTML = "";
+
+    goals.forEach(goal => {
+        const percentage = Math.min(
+            100,
+            Math.round((total / goal.target) * 100)
+        );
+
+        const card = document.createElement("div");
+        card.className = "milestone";
+
+        const title = document.createElement("h3");
+        title.textContent =
+            (total >= goal.target ? "✓ " : "★ ") + goal.title;
+
+        const description = document.createElement("p");
+        description.textContent =
+            `${goal.description} ${Math.min(total, goal.target)} / ${goal.target}`;
+
+        const track = document.createElement("div");
+        track.className = "milestone-track";
+
+        const fill = document.createElement("div");
+        fill.className = "milestone-fill";
+        fill.style.width = percentage + "%";
+
+        track.appendChild(fill);
+        card.append(title, description, track);
+        container.appendChild(card);
+    });
+}
+
+/* REFRESH */
+
+function renderAll() {
+    renderStats();
+    renderChart();
+    renderCalendar();
+    renderHistory();
+    renderMilestones();
+}
+
+document.getElementById("chartPeriod")
+    .addEventListener("change", renderChart);
+
+document.getElementById("refreshBtn")
+    .addEventListener("click", renderAll);
+
+/* MOBILE MENU */
+
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+
+document.getElementById("menuBtn").addEventListener("click", () => {
+    sidebar.classList.add("open");
+    overlay.classList.add("show");
+});
+
+overlay.addEventListener("click", () => {
+    sidebar.classList.remove("open");
+    overlay.classList.remove("show");
+});
+
+/* PROFILE AND DATE */
+
+document.getElementById("currentDate").textContent =
+    new Date().toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    });
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+const savedName = localStorage.getItem("gymtrackUserName");
+
+if (savedName && savedName.trim()) {
+    document.getElementById("avatar").textContent =
+        savedName.trim().charAt(0).toUpperCase();
+}
+
+/* INITIALISE */
+
+renderAll();
+
+</script>
 
 </body>
-
 </html>
