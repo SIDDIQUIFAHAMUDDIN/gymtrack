@@ -1,751 +1,624 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>GymTrack | Gym Quotes</title>
-    <title>Diet & Nutrition Plan | GymTrack</title>
-
-<meta name="description"
-content="Explore nutrition information and diet planning features with GymTrack to support your fitness routine.">
-
-<meta name="robots" content="index, follow">
-
-<link rel="canonical"
-href="https://siddiquifahamuddin.github.io/gymtrack/diet.html">
-
-<link rel="stylesheet" href="style.css">
-
-    <link rel="stylesheet" href="style.css">
+    <title>GymTrack | Motivation</title>
 
     <style>
-
-        /* ===============================
-           QUOTES PAGE
-        =============================== */
-
-        .quotes-page {
-            width: 90%;
-            max-width: 1200px;
-            margin: auto;
-            padding: 50px 0;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
         }
 
-        .quotes-hero {
-            text-align: center;
-            padding: 45px 20px;
-            margin-bottom: 40px;
-
-            background:
-                radial-gradient(
-                    circle at center,
-                    rgba(255,138,61,0.13),
-                    transparent 65%
-                ),
-                #181818;
-
-            border: 1px solid #333;
-            border-radius: 18px;
+        body {
+            background: #090909;
+            color: #fff;
         }
 
-        .quotes-hero span {
-            color: #ff8a3d;
-            font-size: 12px;
-            font-weight: bold;
-            letter-spacing: 3px;
+        header {
+            background: #111;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #e50914;
+            position: sticky;
+            top: 0;
+            z-index: 10;
         }
 
-        .quotes-hero h1 {
-            margin: 12px 0;
-            font-size: 48px;
-        }
-
-        .quotes-hero h1 strong {
-            color: #ff8a3d;
-        }
-
-        .quotes-hero p {
-            max-width: 600px;
-            margin: auto;
-        }
-
-
-        /* ===============================
-           RANDOM QUOTE
-        =============================== */
-
-        .random-quote {
-            text-align: center;
-            background: #1b1b1b;
-
-            border: 1px solid #333;
-            border-radius: 16px;
-
-            padding: 35px;
-            margin-bottom: 40px;
-        }
-
-        .quote-symbol {
-            color: #ff8a3d;
-            font-size: 65px;
-            font-family: Georgia, serif;
-            height: 55px;
-        }
-
-        #randomQuote {
-            max-width: 800px;
-            margin: 15px auto 25px;
-
+        .logo {
             font-size: 25px;
-            line-height: 1.5;
-
-            color: white;
+            font-weight: bold;
         }
 
-        .quote-author {
-            color: #777;
-            margin-bottom: 22px;
+        .logo span {
+            color: #e50914;
         }
 
-        .quote-actions {
+        nav {
             display: flex;
-            justify-content: center;
-            gap: 10px;
+            gap: 20px;
             flex-wrap: wrap;
         }
 
+        nav a {
+            color: #ddd;
+            text-decoration: none;
+            font-size: 13px;
+        }
 
-        /* ===============================
-           CATEGORY BUTTONS
-        =============================== */
+        nav a:hover,
+        nav a.active {
+            color: #e50914;
+        }
 
-        .quote-categories {
+        .hero {
+            min-height: 390px;
+            padding: 80px 7%;
             display: flex;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
+            align-items: center;
+            background:
+                linear-gradient(90deg, #090909 20%, rgba(80,0,0,.75)),
+                url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600")
+                center/cover;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 6vw, 65px);
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #e50914;
+        }
+
+        .hero p {
+            color: #ccc;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .section {
+            padding: 45px 7%;
+        }
+
+        .section-title {
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .section-title span {
+            color: #e50914;
+        }
+
+        .subtitle {
+            color: #999;
+            margin-bottom: 25px;
+        }
+
+        .daily-card {
+            background: linear-gradient(135deg, #1a1a1a, #350609);
+            border: 1px solid #4a171b;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
             margin-bottom: 30px;
         }
 
-        .quote-category {
-            background: #222;
-            color: #bbb;
-
-            border: 1px solid #444;
-
-            padding: 10px 17px;
-
-            border-radius: 20px;
-
-            cursor: pointer;
-
-            transition: .25s;
+        .daily-card .label {
+            color: #ff4545;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
         }
 
-        .quote-category:hover,
-        .quote-category.active {
-            background: #ff8a3d;
+        .daily-card h2 {
+            font-size: clamp(23px, 4vw, 35px);
+            line-height: 1.5;
+            margin: 25px auto;
+            max-width: 800px;
+        }
+
+        .daily-card p {
+            color: #aaa;
+            margin-bottom: 25px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #e50914;
             color: white;
-            border-color: #ff8a3d;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
         }
 
+        button:hover {
+            background: #b80710;
+        }
 
-        /* ===============================
-           QUOTE GRID
-        =============================== */
+        .secondary {
+            background: #292929;
+        }
 
-        .quotes-grid {
+        .secondary:hover {
+            background: #444;
+        }
+
+        .quote-grid {
             display: grid;
-
-            grid-template-columns:
-                repeat(3, 1fr);
-
+            grid-template-columns: repeat(3, 1fr);
             gap: 18px;
         }
 
         .quote-card {
-            position: relative;
-
-            background: #1b1b1b;
-
-            border: 1px solid #333;
-
-            border-radius: 14px;
-
+            background: #151515;
+            border: 1px solid #292929;
             padding: 25px;
-
-            min-height: 210px;
-
-            transition: .25s;
+            border-radius: 12px;
+            transition: .3s;
         }
 
         .quote-card:hover {
-            transform: translateY(-5px);
-
-            border-color: #ff8a3d;
-
-            box-shadow:
-                0 12px 30px rgba(0,0,0,.3);
+            border-color: #e50914;
+            transform: translateY(-4px);
         }
 
-        .quote-card-symbol {
-            color: #ff8a3d;
+        .quote-card .symbol {
+            font-size: 30px;
+            color: #e50914;
+        }
 
-            font-size: 45px;
-
-            font-family: Georgia, serif;
+        .quote-card h3 {
+            font-size: 17px;
+            line-height: 1.6;
+            margin: 15px 0;
         }
 
         .quote-card p {
-            color: #eee;
-
-            font-size: 15px;
-
-            line-height: 1.7;
-
-            margin: 5px 0 20px;
+            color: #999;
+            font-size: 12px;
+            margin-bottom: 18px;
         }
 
-        .quote-card-bottom {
+        .quote-actions {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
-        .quote-type {
-            color: #777;
+        .quote-actions button {
             font-size: 11px;
-            font-weight: bold;
-            letter-spacing: 1px;
+            padding: 9px 12px;
         }
 
-        .favorite-btn {
-            background: transparent;
-            border: none;
-
-            color: #777;
-
-            font-size: 20px;
-
-            cursor: pointer;
-
-            padding: 4px;
+        .favorite {
+            background: #292929;
         }
 
-        .favorite-btn:hover {
-            color: #ff8a3d;
-            transform: scale(1.15);
+        .favorite.saved {
+            background: #e50914;
         }
 
+        .favorites-section {
+            background: #111;
+        }
 
-        /* ===============================
-           MOBILE
-        =============================== */
+        .empty {
+            color: #888;
+            padding: 25px;
+            background: #191919;
+            border-radius: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #111;
+            color: #888;
+        }
 
         @media(max-width: 900px) {
-
-            .quotes-grid {
+            .quote-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
-
         }
 
         @media(max-width: 600px) {
-
-            .quotes-page {
-                width: 94%;
-                padding: 30px 0;
+            header {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 15px;
             }
 
-            .quotes-hero h1 {
-                font-size: 38px;
+            nav {
+                gap: 12px;
             }
 
-            #randomQuote {
-                font-size: 20px;
-            }
-
-            .quotes-grid {
+            .quote-grid {
                 grid-template-columns: 1fr;
             }
 
+            .daily-card {
+                padding: 25px 15px;
+            }
         }
-
     </style>
 </head>
 
-
 <body>
 
+<header>
 
-<!-- ===============================
-     NAVBAR
-=============================== -->
+    <div class="logo">GYM<span>TRACK</span></div>
 
-<header class="navbar">
-
-    <div class="nav-inner">
-
-        <a href="index.html" class="logo">
-            GYM<span>TRACK</span>
-        </a>
-
-        <nav class="nav-links">
-
-            <a href="index.html">
-                Home
-            </a>
-
-            <a href="dashboard.html">
-                Dashboard
-            </a>
-
-            <a href="workout.html">
-                Workouts
-            </a>
-
-            <a href="exercise.html">
-                Exercises
-            </a>
-
-            <a href="diet.html">
-                Diet
-            </a>
-
-            <a href="progress.html">
-                Progress
-            </a>
-
-            <a href="planner.html">
-                Planner
-            </a>
-
-            <a href="history.html">
-                History
-            </a>
-
-            <a href="quotes.html" class="active">
-                Quotes
-            </a>
-
-            <a href="profile.html">
-                Profile
-            </a>
-
-        </nav>
-
-    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="workouts.html">Workouts</a>
+        <a href="exercise.html">Exercises</a>
+        <a href="planner.html">Planner</a>
+        <a href="progress.html">Progress</a>
+        <a href="history.html">History</a>
+        <a href="profile.html">Profile</a>
+        <a href="quotes.html" class="active">Motivation</a>
+    </nav>
 
 </header>
 
+<section class="hero">
 
-<!-- ===============================
-     MAIN
-=============================== -->
-
-<main class="quotes-page">
-
-
-    <!-- HERO -->
-
-    <section class="quotes-hero">
-
-        <span>
-            DAILY MOTIVATION
-        </span>
+    <div class="hero-content">
 
         <h1>
-            TRAIN YOUR
-            <strong>MIND.</strong>
+            MINDSET IS<br>
+            <span>EVERYTHING.</span>
         </h1>
 
         <p>
-            Stay focused, stay disciplined and keep
-            moving forward. Your journey starts with
-            one decision.
+            Build discipline. Stay focused. Keep improving.
+            Every training session is another opportunity
+            to learn, grow and become more consistent.
         </p>
-
-    </section>
-
-
-    <!-- RANDOM QUOTE -->
-
-    <section class="random-quote">
-
-        <div class="quote-symbol">
-            “
-        </div>
-
-        <h2 id="randomQuote">
-            Discipline will take you where
-            motivation can't.
-        </h2>
-
-        <div class="quote-author">
-            — GymTrack
-        </div>
-
-        <div class="quote-actions">
-
-            <button onclick="newQuote()">
-                ⚡ New Quote
-            </button>
-
-            <button
-                class="home-secondary"
-                onclick="copyQuote()"
-            >
-                📋 Copy
-            </button>
-
-        </div>
-
-    </section>
-
-
-    <!-- CATEGORIES -->
-
-    <div class="quote-categories">
-
-        <button
-            class="quote-category active"
-            onclick="filterQuotes('all', this)"
-        >
-            All
-        </button>
-
-        <button
-            class="quote-category"
-            onclick="filterQuotes('discipline', this)"
-        >
-            Discipline
-        </button>
-
-        <button
-            class="quote-category"
-            onclick="filterQuotes('motivation', this)"
-        >
-            Motivation
-        </button>
-
-        <button
-            class="quote-category"
-            onclick="filterQuotes('strength', this)"
-        >
-            Strength
-        </button>
-
-        <button
-            class="quote-category"
-            onclick="filterQuotes('consistency', this)"
-        >
-            Consistency
-        </button>
 
     </div>
 
+</section>
 
-    <!-- QUOTES -->
+<section class="section">
 
-    <section class="quotes-grid" id="quotesGrid">
+    <h2 class="section-title">
+        DAILY <span>MOTIVATION</span>
+    </h2>
 
-    </section>
+    <p class="subtitle">
+        A fresh reminder to keep moving forward.
+    </p>
 
+    <div class="daily-card">
 
-</main>
+        <span class="label">QUOTE OF THE DAY</span>
 
+        <h2 id="dailyQuote">
+            "Consistency creates progress."
+        </h2>
 
-<!-- ===============================
-     FOOTER
-=============================== -->
+        <p id="dailyAuthor">— GymTrack Motivation</p>
+
+        <div class="actions">
+
+            <button id="newQuote">
+                New Quote
+            </button>
+
+            <button class="secondary" id="copyDaily">
+                Copy Quote
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <h2 class="section-title">
+        MOTIVATION <span>COLLECTION</span>
+    </h2>
+
+    <p class="subtitle">
+        Find the words that keep you moving.
+    </p>
+
+    <div class="quote-grid" id="quoteGrid">
+
+        <article class="quote-card">
+            <div class="symbol">"</div>
+            <h3>Discipline takes you further than temporary motivation.</h3>
+            <p>DISCIPLINE</p>
+            <div class="quote-actions">
+                <button class="copy-btn">Copy</button>
+                <button class="favorite">♡ Favourite</button>
+            </div>
+        </article>
+
+        <article class="quote-card">
+            <div class="symbol">"</div>
+            <h3>Progress is built one consistent session at a time.</h3>
+            <p>CONSISTENCY</p>
+            <div class="quote-actions">
+                <button class="copy-btn">Copy</button>
+                <button class="favorite">♡ Favourite</button>
+            </div>
+        </article>
+
+        <article class="quote-card">
+            <div class="symbol">"</div>
+            <h3>Focus on learning, improving and showing up.</h3>
+            <p>FOCUS</p>
+            <div class="quote-actions">
+                <button class="copy-btn">Copy</button>
+                <button class="favorite">♡ Favourite</button>
+            </div>
+        </article>
+
+        <article class="quote-card">
+            <div class="symbol">"</div>
+            <h3>Your journey is yours. Make every step meaningful.</h3>
+            <p>JOURNEY</p>
+            <div class="quote-actions">
+                <button class="copy-btn">Copy</button>
+                <button class="favorite">♡ Favourite</button>
+            </div>
+        </article>
+
+        <article class="quote-card">
+            <div class="symbol">"</div>
+            <h3>Small improvements can create remarkable progress.</h3>
+            <p>GROWTH</p>
+            <div class="quote-actions">
+                <button class="copy-btn">Copy</button>
+                <button class="favorite">♡ Favourite</button>
+            </div>
+        </article>
+
+        <article class="quote-card">
+            <div class="symbol">"</div>
+            <h3>Train with purpose. Recover with patience. Repeat.</h3>
+            <p>TRAINING</p>
+            <div class="quote-actions">
+                <button class="copy-btn">Copy</button>
+                <button class="favorite">♡ Favourite</button>
+            </div>
+        </article>
+
+    </div>
+
+</section>
+
+<section class="section favorites-section">
+
+    <h2 class="section-title">
+        YOUR <span>FAVOURITES</span>
+    </h2>
+
+    <p class="subtitle">
+        Your personally saved motivational quotes.
+    </p>
+
+    <div class="quote-grid" id="favoritesGrid">
+
+        <p class="empty">No favourite quotes saved yet.</p>
+
+    </div>
+
+</section>
 
 <footer>
 
-    <p>
-        © 2026
-        <span>GYMTRACK</span>
-        — Train. Track. Transform.
-    </p>
+    © 2026 GYMTRACK | TRAIN SMART. STAY CONSISTENT.
 
 </footer>
 
-
-<!-- ===============================
-     JAVASCRIPT
-=============================== -->
-
 <script>
 
-const quotes = [
+document.addEventListener("DOMContentLoaded", () => {
 
-    {
-        text:
-        "Discipline will take you where motivation can't.",
-        category: "discipline"
-    },
+    const quotes = [
+        "Consistency creates progress.",
+        "Discipline takes you further than temporary motivation.",
+        "Progress begins with showing up.",
+        "Stay focused on what you can improve today.",
+        "Small steps lead to meaningful progress.",
+        "Your journey is yours. Keep moving forward.",
+        "Train with purpose and recover with patience.",
+        "Make consistency your daily commitment.",
+        "A strong mindset starts with a clear purpose.",
+        "Learn from every session and keep improving.",
+        "Patience and persistence build lasting habits.",
+        "Your best investment is the effort you put into learning."
+    ];
 
-    {
-        text:
-        "Consistency beats perfection.",
-        category: "consistency"
-    },
+    const dailyQuote = document.getElementById("dailyQuote");
+    const newQuote = document.getElementById("newQuote");
+    const copyDaily = document.getElementById("copyDaily");
 
-    {
-        text:
-        "Your only competition is who you were yesterday.",
-        category: "motivation"
-    },
+    const quoteGrid = document.getElementById("quoteGrid");
+    const favoritesGrid = document.getElementById("favoritesGrid");
 
-    {
-        text:
-        "Every rep is another step forward.",
-        category: "strength"
-    },
+    let favorites = [];
 
-    {
-        text:
-        "Small progress every day becomes massive progress.",
-        category: "consistency"
-    },
-
-    {
-        text:
-        "Don't wait for motivation. Build discipline.",
-        category: "discipline"
-    },
-
-    {
-        text:
-        "Strong body. Strong mind.",
-        category: "strength"
-    },
-
-    {
-        text:
-        "Keep showing up. Results take time.",
-        category: "consistency"
-    },
-
-    {
-        text:
-        "The hardest part is starting. Start anyway.",
-        category: "motivation"
-    },
-
-    {
-        text:
-        "Train hard. Recover well. Repeat.",
-        category: "strength"
-    },
-
-    {
-        text:
-        "Your future self will thank you.",
-        category: "motivation"
-    },
-
-    {
-        text:
-        "No shortcuts. Just consistent work.",
-        category: "discipline"
-    },
-
-    {
-        text:
-        "One workout won't change everything. Consistency will.",
-        category: "consistency"
-    },
-
-    {
-        text:
-        "Make today's workout count.",
-        category: "motivation"
-    },
-
-    {
-        text:
-        "Strength is built one session at a time.",
-        category: "strength"
-    },
-
-    {
-        text:
-        "Stay focused on the process.",
-        category: "discipline"
+    try {
+        favorites = JSON.parse(
+            localStorage.getItem("gymtrack_favorite_quotes")
+        ) || [];
+    } catch {
+        favorites = [];
     }
 
-];
+    function saveFavorites() {
+        localStorage.setItem(
+            "gymtrack_favorite_quotes",
+            JSON.stringify(favorites)
+        );
+    }
 
+    function showRandomQuote() {
 
-let currentQuotes = quotes;
+        const index = Math.floor(Math.random() * quotes.length);
 
+        dailyQuote.textContent = '"' + quotes[index] + '"';
 
-/* ===============================
-   DISPLAY QUOTES
-=============================== */
+    }
 
-function displayQuotes(list) {
+    newQuote.addEventListener("click", showRandomQuote);
 
-    const grid =
-        document.getElementById("quotesGrid");
+    async function copyText(text) {
 
-    grid.innerHTML = "";
+        try {
 
-    list.forEach(function(quote, index) {
+            await navigator.clipboard.writeText(text);
+            alert("Quote copied successfully!");
 
-        const card =
-            document.createElement("div");
+        } catch {
 
-        card.className = "quote-card";
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
 
-        card.innerHTML = `
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand("copy");
+            textarea.remove();
 
-            <div class="quote-card-symbol">
-                “
-            </div>
+            alert("Quote copied!");
 
-            <p>
-                ${quote.text}
-            </p>
+        }
 
-            <div class="quote-card-bottom">
+    }
 
-                <span class="quote-type">
-                    ${quote.category.toUpperCase()}
-                </span>
-
-                <button
-                    class="favorite-btn"
-                    onclick="favoriteQuote('${quote.text}')"
-                >
-                    ♡
-                </button>
-
-            </div>
-        `;
-
-        grid.appendChild(card);
-
+    copyDaily.addEventListener("click", () => {
+        copyText(dailyQuote.textContent);
     });
 
-}
+    function renderFavorites() {
 
+        favoritesGrid.innerHTML = "";
 
-/* ===============================
-   RANDOM QUOTE
-=============================== */
+        if (favorites.length === 0) {
 
-function newQuote() {
+            const empty = document.createElement("p");
+            empty.className = "empty";
+            empty.textContent = "No favourite quotes saved yet.";
 
-    const randomIndex =
-        Math.floor(
-            Math.random() *
-            currentQuotes.length
-        );
+            favoritesGrid.appendChild(empty);
+            return;
 
-    const selected =
-        currentQuotes[randomIndex];
+        }
 
-    document.getElementById("randomQuote")
-        .textContent = selected.text;
+        favorites.forEach(quote => {
 
-}
+            const card = document.createElement("article");
+            card.className = "quote-card";
 
+            const symbol = document.createElement("div");
+            symbol.className = "symbol";
+            symbol.textContent = '"';
 
-/* ===============================
-   FILTER
-=============================== */
+            const heading = document.createElement("h3");
+            heading.textContent = quote;
 
-function filterQuotes(category, button) {
+            const button = document.createElement("button");
+            button.textContent = "Remove";
+            button.className = "favorite";
 
-    document
-        .querySelectorAll(".quote-category")
-        .forEach(function(btn) {
+            button.addEventListener("click", () => {
 
-            btn.classList.remove("active");
+                favorites = favorites.filter(item => item !== quote);
 
-        });
-
-    button.classList.add("active");
-
-
-    if(category === "all") {
-
-        currentQuotes = quotes;
-
-    } else {
-
-        currentQuotes =
-            quotes.filter(function(quote) {
-
-                return quote.category === category;
+                saveFavorites();
+                renderFavorites();
+                renderQuoteButtons();
 
             });
 
-    }
+            card.append(symbol, heading, button);
+            favoritesGrid.appendChild(card);
 
-    displayQuotes(currentQuotes);
-
-    newQuote();
-
-}
-
-
-/* ===============================
-   COPY
-=============================== */
-
-function copyQuote() {
-
-    const text =
-        document.getElementById("randomQuote")
-        .textContent;
-
-    navigator.clipboard.writeText(text);
-
-}
-
-
-/* ===============================
-   FAVORITE
-=============================== */
-
-function favoriteQuote(text) {
-
-    let favorites =
-        JSON.parse(
-            localStorage.getItem("gymQuotes")
-        ) || [];
-
-    if(!favorites.includes(text)) {
-
-        favorites.push(text);
-
-        localStorage.setItem(
-            "gymQuotes",
-            JSON.stringify(favorites)
-        );
-
-        alert("Quote saved to favorites ❤️");
-
-    } else {
-
-        alert("Already in your favorites.");
+        });
 
     }
 
-}
+    function renderQuoteButtons() {
 
+        quoteGrid.querySelectorAll(".quote-card").forEach(card => {
 
-/* ===============================
-   INITIAL LOAD
-=============================== */
+            const quote = card.querySelector("h3").textContent;
+            const button = card.querySelector(".favorite");
 
-displayQuotes(quotes);
+            const saved = favorites.includes(quote);
+
+            button.textContent = saved ? "♥ Saved" : "♡ Favourite";
+            button.classList.toggle("saved", saved);
+
+        });
+
+    }
+
+    quoteGrid.querySelectorAll(".quote-card").forEach(card => {
+
+        const quote = card.querySelector("h3").textContent;
+
+        card.querySelector(".copy-btn").addEventListener("click", () => {
+            copyText(quote);
+        });
+
+        card.querySelector(".favorite").addEventListener("click", () => {
+
+            if (favorites.includes(quote)) {
+
+                favorites = favorites.filter(item => item !== quote);
+
+            } else {
+
+                favorites.push(quote);
+
+            }
+
+            saveFavorites();
+            renderFavorites();
+            renderQuoteButtons();
+
+        });
+
+    });
+
+    renderFavorites();
+    renderQuoteButtons();
+
+});
 
 </script>
-
 
 </body>
 </html>
