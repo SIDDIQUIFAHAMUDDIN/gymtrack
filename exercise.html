@@ -1,223 +1,278 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>GymTrack | Exercise Library</title>
-    <title>Exercises & Tutorials | GymTrack</title>
-
-<meta name="description"
-content="Explore exercises with GymTrack and learn about different movements for your workout routine.">
-
-<meta name="robots" content="index, follow">
-
-<link rel="canonical"
-href="https://siddiquifahamuddin.github.io/gymtrack/exercises.html">
-
-<link rel="stylesheet" href="style.css">
-
-    <link rel="stylesheet" href="style.css">
+    <title>GymTrack | Exercise Tutorials</title>
 
     <style>
-        .exercise-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-            margin-top: 30px;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
         }
 
-        .exercise-item {
-            background: #1b1b1b;
-            border: 1px solid #333;
-            border-radius: 14px;
-            padding: 22px;
-            cursor: pointer;
-            transition: .25s;
+        body {
+            background: #090909;
+            color: white;
         }
 
-        .exercise-item:hover {
-            transform: translateY(-4px);
-            border-color: #ff8a3d;
-        }
-
-        .exercise-icon {
-            width: 50px;
-            height: 50px;
+        header {
+            background: #111;
+            padding: 20px 7%;
             display: flex;
+            justify-content: space-between;
             align-items: center;
-            justify-content: center;
-            background: rgba(255,138,61,.12);
-            border-radius: 12px;
-            font-size: 23px;
+            border-bottom: 2px solid #e50914;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #e50914;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #e50914;
+        }
+
+        .hero {
+            padding: 65px 7%;
+            background: linear-gradient(90deg,
+                #090909 20%, #260507 100%);
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 52px);
             margin-bottom: 15px;
         }
 
-        .exercise-item h3 {
-            color: white;
-            margin-bottom: 6px;
+        .hero h1 span {
+            color: #e50914;
         }
 
-        .exercise-item p {
-            font-size: 13px;
+        .hero p {
+            color: #aaa;
+            max-width: 600px;
+            line-height: 1.7;
         }
 
-        .click-text {
-            display: block;
-            margin-top: 15px;
-            color: #ff8a3d;
-            font-size: 12px;
-            font-weight: bold;
+        .section {
+            padding: 40px 7%;
         }
 
-        /* POPUP */
-
-        .exercise-modal {
-            position: fixed;
-            inset: 0;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            background: rgba(0,0,0,.88);
-            z-index: 9999;
+        .section-title {
+            font-size: 27px;
+            margin-bottom: 10px;
         }
 
-        .exercise-modal.show {
+        .section-title span {
+            color: #e50914;
+        }
+
+        .subtitle {
+            color: #999;
+            margin-bottom: 25px;
+        }
+
+        .search-box {
             display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            max-width: 550px;
         }
 
-        .modal-box {
-            width: min(900px,100%);
-            max-height: 92vh;
-            overflow-y: auto;
-            background: #181818;
-            border: 1px solid #444;
-            border-radius: 16px;
-            padding: 25px;
-            position: relative;
-        }
-
-        .modal-close {
-            position: absolute;
-            right: 15px;
-            top: 15px;
-
-            width: 38px;
-            height: 38px;
-
-            border-radius: 50%;
-            background: #292929;
+        .search-box input {
+            flex: 1;
+            padding: 14px;
+            background: #171717;
             color: white;
-            border: none;
+            border: 1px solid #333;
+            border-radius: 8px;
+            outline: none;
+        }
 
-            font-size: 22px;
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .filters button {
+            padding: 10px 18px;
+            border: 1px solid #444;
+            background: #171717;
+            color: white;
+            border-radius: 25px;
             cursor: pointer;
         }
 
-        .modal-close:hover {
-            background: #ff8a3d;
+        .filters button.active,
+        .filters button:hover {
+            background: #e50914;
+            border-color: #e50914;
         }
 
-        .modal-title {
-            color: white;
-            padding-right: 50px;
-            margin-bottom: 5px;
-        }
-
-        .modal-muscle {
-            color: #ff8a3d;
-            font-weight: bold;
-            margin-bottom: 20px;
-        }
-
-        .media-grid {
+        .tutorial-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
         }
 
-        .media-box {
-            background: #0f0f0f;
-            border: 1px solid #333;
+        .tutorial-card {
+            background: #151515;
+            border: 1px solid #292929;
             border-radius: 12px;
             overflow: hidden;
+            transition: .3s;
         }
 
-        .media-box img,
-        .media-box video {
+        .tutorial-card:hover {
+            transform: translateY(-5px);
+            border-color: #e50914;
+        }
+
+        .tutorial-card img {
             width: 100%;
-            height: 280px;
+            height: 190px;
             object-fit: cover;
             display: block;
-            background: #000;
         }
 
-        .media-label {
-            padding: 10px;
-            color: #aaa;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        .modal-info {
-            display: grid;
-            grid-template-columns: repeat(3,1fr);
-            gap: 10px;
-            margin: 20px 0;
-        }
-
-        .info {
-            background: #222;
-            border: 1px solid #333;
-            padding: 13px;
-            border-radius: 9px;
-        }
-
-        .info small {
-            display: block;
-            color: #777;
-            margin-bottom: 4px;
-        }
-
-        .info strong {
-            color: white;
-        }
-
-        .instructions {
-            background: #111;
-            border: 1px solid #333;
-            border-radius: 10px;
+        .card-content {
             padding: 18px;
         }
 
-        .instructions h3 {
-            color: #ff8a3d;
-            margin-bottom: 8px;
+        .tag {
+            color: #ff4545;
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: bold;
         }
 
-        @media(max-width:800px) {
-            .exercise-grid {
-                grid-template-columns: repeat(2,1fr);
-            }
+        .card-content h3 {
+            margin: 10px 0;
+            font-size: 19px;
+        }
 
-            .media-grid {
-                grid-template-columns: 1fr;
+        .card-content p {
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .details {
+            margin: 15px 0;
+            color: #ddd;
+            font-size: 13px;
+        }
+
+        .video-btn {
+            display: inline-block;
+            width: 100%;
+            padding: 12px;
+            background: #e50914;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .video-btn:hover {
+            background: #b80710;
+        }
+
+        .image-guide {
+            background: #111;
+            padding: 35px 7%;
+        }
+
+        .image-guide img {
+            width: 100%;
+            max-width: 650px;
+            border-radius: 10px;
+            display: block;
+            margin: 20px auto;
+        }
+
+        .steps {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .steps p {
+            color: #bbb;
+            line-height: 1.8;
+            margin: 12px 0;
+        }
+
+        .no-results {
+            color: #aaa;
+            grid-column: 1 / -1;
+            padding: 30px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #111;
+            color: #888;
+            border-top: 1px solid #333;
+        }
+
+        @media(max-width: 900px) {
+            .tutorial-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
-        @media(max-width:550px) {
-            .exercise-grid {
+        @media(max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            nav {
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+
+            nav a {
+                font-size: 11px;
+            }
+
+            .tutorial-grid {
                 grid-template-columns: 1fr;
             }
 
-            .modal-info {
-                grid-template-columns: 1fr;
-            }
-
-            .media-box img,
-            .media-box video {
-                height: 220px;
+            .hero,
+            .section {
+                padding-left: 5%;
+                padding-right: 5%;
             }
         }
     </style>
@@ -225,499 +280,422 @@ href="https://siddiquifahamuddin.github.io/gymtrack/exercises.html">
 
 <body>
 
-<header class="navbar">
+<header>
 
-    <div class="nav-inner">
+    <div class="logo">GYM<span>TRACK</span></div>
 
-        <a href="index.html" class="logo">
-            GYM<span>TRACK</span>
-        </a>
-
-        <nav class="nav-links">
-
-            <a href="index.html">Home</a>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="workout.html">Workouts</a>
-            <a href="exercise.html" class="active">Exercises</a>
-            <a href="diet.html">Diet</a>
-            <a href="progress.html">Progress</a>
-            <a href="planner.html">Planner</a>
-            <a href="history.html">History</a>
-            <a href="profile.html">Profile</a>
-            <a href="quotes.html"></a>
-
-        </nav>
-
-    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="workouts.html">Workouts</a>
+        <a href="exercise.html" class="active">Exercises</a>
+        <a href="planner.html">Planner</a>
+        <a href="progress.html">Progress</a>
+    </nav>
 
 </header>
 
+<section class="hero">
 
-<main>
-
-    <h1>
-        Exercise <span style="color:#ff8a3d;">Library</span>
-    </h1>
+    <h1>MASTER YOUR <span>EXERCISES.</span></h1>
 
     <p>
-        Click an exercise to see its image, tutorial video,
-        target muscle and instructions.
+        Learn correct exercise techniques through video tutorials
+        and visual guides. Explore exercises for every major
+        muscle group and build your training knowledge.
     </p>
 
+</section>
 
-    <div class="exercise-grid">
+<section class="section">
 
+    <h2 class="section-title">EXPLORE <span>EXERCISES</span></h2>
 
-        <!-- BENCH PRESS -->
+    <p class="subtitle">
+        Find exercises and learn how to perform them.
+    </p>
 
-        <div class="exercise-item"
-             onclick="openExercise(
-             'Bench Press',
-             'Chest',
-             'https://commons.wikimedia.org/wiki/Special:Redirect/file/Bench_press.webp',
-             'https://commons.wikimedia.org/wiki/Special:Redirect/file/Bench_press_-_exercise_demonstration_video.webm',
-             '3',
-             '8–12',
-             'Lie on the bench with a stable position. Lower the bar with control and press it upward while maintaining good form.'
-             )">
+    <div class="search-box">
 
-            <div class="exercise-icon">🏋️</div>
-
-            <h3>Bench Press</h3>
-
-            <p>Chest • Compound</p>
-
-            <span class="click-text">
-                VIEW TUTORIAL →
-            </span>
-
-        </div>
-
-
-        <!-- SQUAT -->
-
-        <div class="exercise-item"
-             onclick="openExercise(
-             'Squat',
-             'Legs',
-             'https://commons.wikimedia.org/wiki/Special:Redirect/file/Squat_exercise.jpg',
-             'https://commons.wikimedia.org/wiki/Special:Redirect/file/Squat_-_exercise_demonstration_video.webm',
-             '3',
-             '8–12',
-             'Keep your feet stable and lower your body under control. Maintain a comfortable posture and return to standing.'
-             )">
-
-            <div class="exercise-icon">🦵</div>
-
-            <h3>Squat</h3>
-
-            <p>Legs • Compound</p>
-
-            <span class="click-text">
-                VIEW TUTORIAL →
-            </span>
-
-        </div>
-
-
-        <!-- SHOULDER PRESS -->
-
-        <div class="exercise-item"
-             onclick="openExercise(
-             'Shoulder Press',
-             'Shoulders',
-             'https://commons.wikimedia.org/wiki/Special:Redirect/file/Shoulder_press.jpg',
-             'https://commons.wikimedia.org/wiki/Special:Redirect/file/Shoulder_press_-_exercise_demonstration_video.webm',
-             '3',
-             '8–12',
-             'Press the weight upward in a controlled motion and lower it slowly.'
-             )">
-
-            <div class="exercise-icon">🔥</div>
-
-            <h3>Shoulder Press</h3>
-
-            <p>Shoulders • Push</p>
-
-            <span class="click-text">
-                VIEW TUTORIAL →
-            </span>
-
-        </div>
-
-
-        <!-- DEADLIFT -->
-
-        <div class="exercise-item"
-             onclick="openExercise(
-             'Deadlift',
-             'Back & Legs',
-             'https://commons.wikimedia.org/wiki/Special:Redirect/file/Deadlift.jpg',
-             'https://commons.wikimedia.org/wiki/Special:Redirect/file/Deadlift_-_exercise_demonstration_video.webm',
-             '3',
-             '6–10',
-             'Keep the weight close to your body and maintain a stable back position while lifting with controlled movement.'
-             )">
-
-            <div class="exercise-icon">💪</div>
-
-            <h3>Deadlift</h3>
-
-            <p>Back & Legs • Compound</p>
-
-            <span class="click-text">
-                VIEW TUTORIAL →
-            </span>
-
-        </div>
-
-
-        <!-- LAT PULLDOWN -->
-
-        <div class="exercise-item"
-             onclick="openExercise(
-             'Lat Pulldown',
-             'Back',
-             'https://commons.wikimedia.org/wiki/Special:Redirect/file/Back_Pull_down.jpg',
-             'https://commons.wikimedia.org/wiki/Special:Redirect/file/Common_Lat_Pulldown_Mistakes.webm',
-             '3',
-             '10–12',
-             'Pull the bar toward your upper chest while keeping your shoulders controlled. Return slowly to the starting position.'
-             )">
-
-            <div class="exercise-icon">🔻</div>
-
-            <h3>Lat Pulldown</h3>
-
-            <p>Back • Pull</p>
-
-            <span class="click-text">
-                VIEW TUTORIAL →
-            </span>
-
-        </div>
-
-
-        <!-- PULL UP -->
-
-        <div class="exercise-item"
-             onclick="openExercise(
-             'Pull-Up',
-             'Back & Biceps',
-             'https://commons.wikimedia.org/wiki/Special:Redirect/file/Pull-up.jpg',
-             'https://commons.wikimedia.org/wiki/Special:Redirect/file/Pull-ups_-_exercise_demonstration_video.webm',
-             '3',
-             '6–12',
-             'Grip the bar securely and pull your body upward with controlled movement. Lower yourself slowly.'
-             )">
-
-            <div class="exercise-icon">⬆️</div>
-
-            <h3>Pull-Up</h3>
-
-            <p>Back & Biceps</p>
-
-            <span class="click-text">
-                VIEW TUTORIAL →
-            </span>
-
-        </div>
-
-
-        <!-- HANGING CRUNCH -->
-
-        <div class="exercise-item"
-             onclick="openExercise(
-             'Hanging Crunch',
-             'Abs',
-             'https://commons.wikimedia.org/wiki/Special:Redirect/file/Hanging_leg_raise.jpg',
-             'https://commons.wikimedia.org/wiki/Special:Redirect/file/Hanging_crunches_-_exercise_demonstration_video.webm',
-             '3',
-             '10–15',
-             'Keep your movement controlled and focus on your core throughout the exercise.'
-             )">
-
-            <div class="exercise-icon">🔥</div>
-
-            <h3>Hanging Crunch</h3>
-
-            <p>Abs • Core</p>
-
-            <span class="click-text">
-                VIEW TUTORIAL →
-            </span>
-
-        </div>
-
-
-        <!-- LEG PRESS -->
-
-        <div class="exercise-item"
-             onclick="openExercise(
-             'Leg Press',
-             'Legs',
-             'https://commons.wikimedia.org/wiki/Special:Redirect/file/Leg_press.jpg',
-             'https://commons.wikimedia.org/wiki/Special:Redirect/file/Hip_Sled_-_How_to_perform_a_45_degree_leg_press.webm',
-             '3',
-             '10–15',
-             'Keep your feet stable on the platform and perform the movement with controlled depth and speed.'
-             )">
-
-            <div class="exercise-icon">🦵</div>
-
-            <h3>Leg Press</h3>
-
-            <p>Legs • Compound</p>
-
-            <span class="click-text">
-                VIEW TUTORIAL →
-            </span>
-
-        </div>
-
-
-        <!-- BICEP CURL -->
-
-        <div class="exercise-item"
-             onclick="openExercise(
-             'EZ-Bar Curl',
-             'Biceps',
-             'https://commons.wikimedia.org/wiki/Special:Redirect/file/Barbell_curl.jpg',
-             'https://commons.wikimedia.org/wiki/Special:Redirect/file/Video_of_EZ_Bar_Curl_and_Straight_Bar_Curl.webm',
-             '3',
-             '10–15',
-             'Keep your elbows controlled and curl the bar without swinging your body.'
-             )">
-
-            <div class="exercise-icon">💪</div>
-
-            <h3>EZ-Bar Curl</h3>
-
-            <p>Biceps • Isolation</p>
-
-            <span class="click-text">
-                VIEW TUTORIAL →
-            </span>
-
-        </div>
+        <input
+            type="text"
+            id="exerciseSearch"
+            placeholder="Search exercise..."
+        >
 
     </div>
 
-</main>
+    <div class="filters">
 
-
-<!-- ================= MODAL ================= -->
-
-<div
-    class="exercise-modal"
-    id="exerciseModal"
-    onclick="closeOutside(event)"
->
-
-    <div class="modal-box">
-
-        <button
-            class="modal-close"
-            onclick="closeExercise()"
-        >
-            ×
-        </button>
-
-
-        <h2
-            class="modal-title"
-            id="modalTitle"
-        >
-            Exercise
-        </h2>
-
-        <div
-            class="modal-muscle"
-            id="modalMuscle"
-        >
-            Target Muscle
-        </div>
-
-
-        <div class="media-grid">
-
-            <div class="media-box">
-
-                <img
-                    id="modalImage"
-                    src=""
-                    alt="Exercise demonstration"
-                >
-
-                <div class="media-label">
-                    🖼️ EXERCISE IMAGE
-                </div>
-
-            </div>
-
-
-            <div class="media-box">
-
-                <video
-                    id="modalVideo"
-                    controls
-                    playsinline
-                >
-
-                    <source
-                        id="modalVideoSource"
-                        src=""
-                    >
-
-                    Your browser does not support video.
-
-                </video>
-
-                <div class="media-label">
-                    ▶️ TUTORIAL VIDEO
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <div class="modal-info">
-
-            <div class="info">
-
-                <small>SETS</small>
-
-                <strong id="modalSets">
-                    3
-                </strong>
-
-            </div>
-
-
-            <div class="info">
-
-                <small>REPS</small>
-
-                <strong id="modalReps">
-                    10–12
-                </strong>
-
-            </div>
-
-
-            <div class="info">
-
-                <small>TARGET</small>
-
-                <strong id="modalTarget">
-                    Chest
-                </strong>
-
-            </div>
-
-        </div>
-
-
-        <div class="instructions">
-
-            <h3>
-                How to Perform
-            </h3>
-
-            <p id="modalInstructions"></p>
-
-        </div>
+        <button class="active" data-filter="all">All</button>
+        <button data-filter="chest">Chest</button>
+        <button data-filter="back">Back</button>
+        <button data-filter="shoulders">Shoulders</button>
+        <button data-filter="biceps">Biceps</button>
+        <button data-filter="triceps">Triceps</button>
+        <button data-filter="legs">Legs</button>
+        <button data-filter="abs">Abs</button>
 
     </div>
 
-</div>
+    <div class="tutorial-grid" id="tutorialGrid">
 
+        <!-- CHEST -->
+
+        <article class="tutorial-card" data-muscle="chest">
+
+            <img
+                src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800"
+                alt="Gym workout equipment"
+            >
+
+            <div class="card-content">
+
+                <span class="tag">CHEST</span>
+
+                <h3>Bench Press</h3>
+
+                <p>
+                    Learn the basic technique for performing
+                    a bench press with controlled movement.
+                </p>
+
+                <div class="details">3 sets × 8-12 reps</div>
+
+                <a class="video-btn"
+                   href="https://www.youtube.com/results?search_query=bench+press+proper+form+tutorial"
+                   target="_blank" rel="noopener">
+                    ▶ Watch Video Tutorial
+                </a>
+
+            </div>
+
+        </article>
+
+        <article class="tutorial-card" data-muscle="chest">
+
+            <img
+                src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800"
+                alt="Strength training"
+            >
+
+            <div class="card-content">
+
+                <span class="tag">CHEST</span>
+
+                <h3>Push Ups</h3>
+
+                <p>
+                    Learn proper body alignment and controlled
+                    push-up technique.
+                </p>
+
+                <div class="details">3 sets × 8-15 reps</div>
+
+                <a class="video-btn"
+                   href="https://www.youtube.com/results?search_query=push+up+proper+form+tutorial"
+                   target="_blank" rel="noopener">
+                    ▶ Watch Video Tutorial
+                </a>
+
+            </div>
+
+        </article>
+
+        <!-- BACK -->
+
+        <article class="tutorial-card" data-muscle="back">
+
+            <img
+                src="https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?w=800"
+                alt="Back workout"
+            >
+
+            <div class="card-content">
+
+                <span class="tag">BACK</span>
+
+                <h3>Lat Pulldown</h3>
+
+                <p>
+                    Learn proper grip, posture and controlled
+                    pulling technique.
+                </p>
+
+                <div class="details">3 sets × 10-12 reps</div>
+
+                <a class="video-btn"
+                   href="https://www.youtube.com/results?search_query=lat+pulldown+proper+form"
+                   target="_blank" rel="noopener">
+                    ▶ Watch Video Tutorial
+                </a>
+
+            </div>
+
+        </article>
+
+        <!-- SHOULDERS -->
+
+        <article class="tutorial-card" data-muscle="shoulders">
+
+            <img
+                src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=800"
+                alt="Shoulder strength training"
+            >
+
+            <div class="card-content">
+
+                <span class="tag">SHOULDERS</span>
+
+                <h3>Shoulder Press</h3>
+
+                <p>
+                    Understand the movement and learn
+                    controlled overhead pressing.
+                </p>
+
+                <div class="details">3 sets × 8-12 reps</div>
+
+                <a class="video-btn"
+                   href="https://www.youtube.com/results?search_query=dumbbell+shoulder+press+proper+form"
+                   target="_blank" rel="noopener">
+                    ▶ Watch Video Tutorial
+                </a>
+
+            </div>
+
+        </article>
+
+        <!-- BICEPS -->
+
+        <article class="tutorial-card" data-muscle="biceps">
+
+            <img
+                src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800"
+                alt="Arm workout"
+            >
+
+            <div class="card-content">
+
+                <span class="tag">BICEPS</span>
+
+                <h3>Dumbbell Curl</h3>
+
+                <p>
+                    Learn how to perform controlled dumbbell
+                    curls without swinging your body.
+                </p>
+
+                <div class="details">3 sets × 10-12 reps</div>
+
+                <a class="video-btn"
+                   href="https://www.youtube.com/results?search_query=dumbbell+bicep+curl+proper+form"
+                   target="_blank" rel="noopener">
+                    ▶ Watch Video Tutorial
+                </a>
+
+            </div>
+
+        </article>
+
+        <!-- TRICEPS -->
+
+        <article class="tutorial-card" data-muscle="triceps">
+
+            <img
+                src="https://images.unsplash.com/photo-1532029837206-abbe2b7620e3?w=800"
+                alt="Gym training"
+            >
+
+            <div class="card-content">
+
+                <span class="tag">TRICEPS</span>
+
+                <h3>Triceps Pushdown</h3>
+
+                <p>
+                    Understand elbow positioning and
+                    controlled cable movement.
+                </p>
+
+                <div class="details">3 sets × 10-12 reps</div>
+
+                <a class="video-btn"
+                   href="https://www.youtube.com/results?search_query=triceps+pushdown+proper+form"
+                   target="_blank" rel="noopener">
+                    ▶ Watch Video Tutorial
+                </a>
+
+            </div>
+
+        </article>
+
+        <!-- LEGS -->
+
+        <article class="tutorial-card" data-muscle="legs">
+
+            <img
+                src="https://images.unsplash.com/photo-1579758629938-03607ccdbaba?w=800"
+                alt="Leg workout"
+            >
+
+            <div class="card-content">
+
+                <span class="tag">LEGS</span>
+
+                <h3>Squats</h3>
+
+                <p>
+                    Learn basic squat positioning, balance
+                    and movement control.
+                </p>
+
+                <div class="details">3 sets × 8-12 reps</div>
+
+                <a class="video-btn"
+                   href="https://www.youtube.com/results?search_query=bodyweight+squat+proper+form"
+                   target="_blank" rel="noopener">
+                    ▶ Watch Video Tutorial
+                </a>
+
+            </div>
+
+        </article>
+
+        <!-- ABS -->
+
+        <article class="tutorial-card" data-muscle="abs">
+
+            <img
+                src="https://images.unsplash.com/photo-1599058917212-d750089bc07c?w=800"
+                alt="Core exercise"
+            >
+
+            <div class="card-content">
+
+                <span class="tag">ABS</span>
+
+                <h3>Plank</h3>
+
+                <p>
+                    Learn neutral body positioning and
+                    proper core engagement.
+                </p>
+
+                <div class="details">3 sets × 20-30 seconds</div>
+
+                <a class="video-btn"
+                   href="https://www.youtube.com/results?search_query=plank+exercise+proper+form"
+                   target="_blank" rel="noopener">
+                    ▶ Watch Video Tutorial
+                </a>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- IMAGE TUTORIAL SECTION -->
+
+<section class="image-guide">
+
+    <h2 class="section-title">
+        VISUAL <span>EXERCISE GUIDE</span>
+    </h2>
+
+    <p class="subtitle">
+        Follow these basic steps before starting an exercise.
+    </p>
+
+    <img
+        src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1200"
+        alt="Person training in a gym"
+    >
+
+    <div class="steps">
+
+        <p><strong>01. Preparation:</strong>
+        Choose a suitable exercise and understand its movement.</p>
+
+        <p><strong>02. Position:</strong>
+        Start with a stable posture and comfortable range of motion.</p>
+
+        <p><strong>03. Execution:</strong>
+        Move slowly and maintain control throughout the exercise.</p>
+
+        <p><strong>04. Breathing:</strong>
+        Breathe naturally and avoid holding your breath.</p>
+
+        <p><strong>05. Recovery:</strong>
+        Rest between sets and stop if you experience pain.</p>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <p>© 2026 GYMTRACK | TRAIN SMART. STAY CONSISTENT.</p>
+
+</footer>
 
 <script>
 
-function openExercise(
-    name,
-    muscle,
-    image,
-    video,
-    sets,
-    reps,
-    instructions
-) {
+    // EXERCISE SEARCH AND FILTER
 
-    document.getElementById("modalTitle")
-        .textContent = name;
+    const searchInput = document.getElementById("exerciseSearch");
 
-    document.getElementById("modalMuscle")
-        .textContent = "Target: " + muscle;
+    const filterButtons = document.querySelectorAll("[data-filter]");
 
-    document.getElementById("modalImage")
-        .src = image;
+    const cards = document.querySelectorAll(".tutorial-card");
 
-    document.getElementById("modalVideoSource")
-        .src = video;
+    let activeFilter = "all";
 
-    document.getElementById("modalSets")
-        .textContent = sets;
+    function filterExercises() {
 
-    document.getElementById("modalReps")
-        .textContent = reps;
+        const search = searchInput.value.toLowerCase();
 
-    document.getElementById("modalTarget")
-        .textContent = muscle;
+        cards.forEach(card => {
 
-    document.getElementById("modalInstructions")
-        .textContent = instructions;
+            const muscle = card.dataset.muscle;
 
-    const videoElement =
-        document.getElementById("modalVideo");
+            const text = card.textContent.toLowerCase();
 
-    videoElement.load();
+            const matchesSearch = text.includes(search);
 
-    document
-        .getElementById("exerciseModal")
-        .classList.add("show");
+            const matchesFilter =
+                activeFilter === "all" ||
+                muscle === activeFilter;
 
-    document.body.style.overflow = "hidden";
-}
+            card.style.display =
+                matchesSearch && matchesFilter ? "" : "none";
 
-
-function closeExercise() {
-
-    const modal =
-        document.getElementById("exerciseModal");
-
-    const video =
-        document.getElementById("modalVideo");
-
-    video.pause();
-
-    modal.classList.remove("show");
-
-    document.body.style.overflow = "";
-}
-
-
-function closeOutside(event) {
-
-    if (event.target.id === "exerciseModal") {
-        closeExercise();
-    }
-
-}
-
-
-document.addEventListener(
-    "keydown",
-    function(event) {
-
-        if (event.key === "Escape") {
-            closeExercise();
-        }
+        });
 
     }
-);
+
+    searchInput.addEventListener("input", filterExercises);
+
+    filterButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            filterButtons.forEach(btn =>
+                btn.classList.remove("active")
+            );
+
+            button.classList.add("active");
+
+            activeFilter = button.dataset.filter;
+
+            filterExercises();
+
+        });
+
+    });
 
 </script>
 
