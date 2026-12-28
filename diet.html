@@ -2,976 +2,969 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GYMTRACK | Diet & Nutrition</title>
-
-<style>
-:root {
-    --red:#ff303b;
-    --bg:#090909;
-    --panel:#141414;
-    --panel2:#1d1d1d;
-    --border:#2a2a2a;
-    --text:#fff;
-    --muted:#999;
-}
-
-* {
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial,Helvetica,sans-serif;
-}
-
-body {
-    background:var(--bg);
-    color:var(--text);
-}
-
-button,input,select {
-    font:inherit;
-}
-
-.sidebar {
-    position:fixed;
-    top:0;
-    left:0;
-    width:245px;
-    height:100vh;
-    padding:28px 18px;
-    background:#101010;
-    border-right:1px solid var(--border);
-    z-index:20;
-    display:flex;
-    flex-direction:column;
-    transition:.25s;
-}
-
-.logo {
-    font-size:25px;
-    font-weight:900;
-    letter-spacing:1px;
-    margin:0 0 42px 10px;
-}
-
-.logo span {
-    color:var(--red);
-}
-
-.nav-title {
-    color:#666;
-    font-size:11px;
-    letter-spacing:2px;
-    margin:0 0 14px 12px;
-}
-
-.nav a {
-    display:block;
-    color:#aaa;
-    text-decoration:none;
-    padding:13px 14px;
-    border-radius:9px;
-    margin-bottom:6px;
-    font-size:14px;
-    transition:.2s;
-}
-
-.nav a:hover,.nav a.active {
-    background:rgba(255,48,59,.12);
-    color:var(--red);
-}
-
-.sidebar-bottom {
-    margin-top:auto;
-    padding:15px;
-    background:#191919;
-    border:1px solid var(--border);
-    border-radius:12px;
-}
-
-.sidebar-bottom strong {
-    font-size:12px;
-}
-
-.sidebar-bottom p {
-    color:var(--muted);
-    font-size:11px;
-    line-height:1.5;
-    margin-top:6px;
-}
-
-.main {
-    margin-left:245px;
-    padding:32px 38px;
-    max-width:1500px;
-}
-
-.topbar {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:30px;
-    gap:15px;
-}
-
-.topbar h1 {
-    font-size:27px;
-}
-
-.topbar p {
-    color:var(--muted);
-    font-size:13px;
-    margin-top:7px;
-}
-
-.top-right {
-    display:flex;
-    align-items:center;
-    gap:15px;
-}
-
-.date {
-    color:#aaa;
-    font-size:12px;
-}
-
-.avatar {
-    width:39px;
-    height:39px;
-    display:grid;
-    place-items:center;
-    border-radius:50%;
-    background:var(--red);
-    font-weight:bold;
-}
-
-.menu-btn {
-    display:none;
-    background:#202020;
-    color:white;
-    border:1px solid #333;
-    padding:9px 12px;
-    border-radius:7px;
-    cursor:pointer;
-}
-
-.hero {
-    background:
-      radial-gradient(circle at 90% 20%,rgba(255,48,59,.2),transparent 32%),
-      linear-gradient(120deg,#1b1b1b,#101010);
-    border:1px solid var(--border);
-    border-radius:17px;
-    padding:30px;
-    margin-bottom:24px;
-}
-
-.hero-tag {
-    color:var(--red);
-    font-size:11px;
-    letter-spacing:2px;
-    font-weight:bold;
-}
-
-.hero h2 {
-    font-size:27px;
-    margin:12px 0;
-}
-
-.hero p {
-    color:#aaa;
-    max-width:580px;
-    line-height:1.7;
-    font-size:13px;
-}
-
-.section-title {
-    font-size:18px;
-    margin-bottom:17px;
-}
-
-.nutrition-grid {
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:15px;
-    margin-bottom:28px;
-}
-
-.nutrition-card {
-    background:var(--panel);
-    border:1px solid var(--border);
-    border-radius:13px;
-    padding:20px;
-}
-
-.nutrition-card small {
-    color:var(--muted);
-    font-size:11px;
-}
-
-.nutrition-card h2 {
-    font-size:25px;
-    margin:12px 0 8px;
-}
-
-.nutrition-card span {
-    color:var(--red);
-    font-size:11px;
-}
-
-.layout {
-    display:grid;
-    grid-template-columns:1.2fr .8fr;
-    gap:22px;
-}
-
-.card {
-    background:var(--panel);
-    border:1px solid var(--border);
-    border-radius:15px;
-    padding:23px;
-    margin-bottom:22px;
-}
-
-.card-head {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    margin-bottom:20px;
-}
-
-.card-head h3 {
-    font-size:16px;
-}
-
-.card-head span {
-    color:var(--red);
-    font-size:11px;
-}
-
-.meal-list {
-    display:flex;
-    flex-direction:column;
-    gap:12px;
-}
-
-.meal {
-    display:flex;
-    align-items:center;
-    gap:13px;
-    padding:15px;
-    background:var(--panel2);
-    border:1px solid #292929;
-    border-radius:11px;
-}
-
-.meal-icon {
-    width:43px;
-    height:43px;
-    flex-shrink:0;
-    border-radius:10px;
-    background:rgba(255,48,59,.13);
-    display:grid;
-    place-items:center;
-    font-size:21px;
-}
-
-.meal-info {
-    flex:1;
-    min-width:0;
-}
-
-.meal-info h4 {
-    font-size:13px;
-    margin-bottom:5px;
-}
-
-.meal-info p {
-    font-size:11px;
-    color:var(--muted);
-    line-height:1.5;
-}
-
-.meal-calories {
-    color:#ff6871;
-    font-size:12px;
-    white-space:nowrap;
-}
-
-.delete-meal {
-    background:transparent;
-    color:#888;
-    border:0;
-    cursor:pointer;
-    padding:5px;
-    font-size:17px;
-}
-
-.delete-meal:hover {
-    color:var(--red);
-}
-
-.add-form {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:12px;
-    margin-top:18px;
-}
-
-.field label {
-    display:block;
-    color:#aaa;
-    font-size:11px;
-    margin-bottom:8px;
-}
-
-.field input,.field select {
-    width:100%;
-    padding:12px;
-    background:#202020;
-    color:white;
-    border:1px solid #333;
-    border-radius:8px;
-    outline:none;
-}
-
-.field input:focus,.field select:focus {
-    border-color:var(--red);
-}
-
-.full {
-    grid-column:1/-1;
-}
-
-.primary-btn {
-    border:none;
-    border-radius:8px;
-    padding:12px 18px;
-    background:var(--red);
-    color:white;
-    font-weight:bold;
-    cursor:pointer;
-}
-
-.primary-btn:hover {
-    background:#c91825;
-}
-
-.water-box {
-    text-align:center;
-}
-
-.water-number {
-    font-size:35px;
-    font-weight:bold;
-    margin:15px 0 5px;
-}
-
-.water-number span {
-    color:var(--red);
-}
-
-.water-sub {
-    color:var(--muted);
-    font-size:11px;
-}
-
-.water-progress {
-    height:9px;
-    background:#292929;
-    border-radius:20px;
-    overflow:hidden;
-    margin:20px 0;
-}
-
-.water-fill {
-    height:100%;
-    width:0;
-    background:var(--red);
-    border-radius:20px;
-    transition:.3s;
-}
-
-.water-actions {
-    display:flex;
-    justify-content:center;
-    gap:10px;
-}
-
-.water-actions button {
-    width:43px;
-    height:40px;
-    border-radius:8px;
-    border:1px solid #383838;
-    background:#222;
-    color:white;
-    cursor:pointer;
-}
-
-.water-actions button:hover {
-    border-color:var(--red);
-    color:var(--red);
-}
-
-.water-actions .reset-water {
-    width:auto;
-    padding:0 12px;
-    font-size:11px;
-}
-
-.tips {
-    display:flex;
-    flex-direction:column;
-    gap:14px;
-}
-
-.tip {
-    display:flex;
-    gap:12px;
-    align-items:flex-start;
-}
-
-.tip-icon {
-    color:var(--red);
-    font-size:18px;
-}
-
-.tip strong {
-    font-size:12px;
-}
-
-.tip p {
-    font-size:11px;
-    color:var(--muted);
-    margin-top:5px;
-    line-height:1.6;
-}
-
-.empty {
-    color:var(--muted);
-    font-size:12px;
-    padding:20px 5px;
-    text-align:center;
-}
-
-.footer {
-    text-align:center;
-    color:#555;
-    font-size:11px;
-    padding:18px;
-}
-
-@media(max-width:1050px) {
-    .nutrition-grid {
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .layout {
-        grid-template-columns:1fr;
-    }
-}
-
-@media(max-width:700px) {
-    .sidebar {
-        transform:translateX(-100%);
-    }
-
-    .sidebar.open {
-        transform:translateX(0);
-    }
-
-    .main {
-        margin-left:0;
-        padding:22px 16px;
-    }
-
-    .menu-btn {
-        display:block;
-    }
-
-    .topbar h1 {
-        font-size:22px;
-    }
-
-    .date {
-        display:none;
-    }
-
-    .hero {
-        padding:23px;
-    }
-
-    .hero h2 {
-        font-size:23px;
-    }
-
-    .nutrition-grid {
-        gap:10px;
-    }
-
-    .nutrition-card {
-        padding:15px;
-    }
-
-    .nutrition-card h2 {
-        font-size:21px;
-    }
-
-    .card {
-        padding:17px;
-    }
-}
-
-@media(max-width:420px) {
-    .add-form {
-        grid-template-columns:1fr;
-    }
-
-    .full {
-        grid-column:auto;
-    }
-
-    .meal {
-        flex-wrap:wrap;
-    }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+
+    <title>GymTrack | Diet Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        .diet-page {
+            padding: 30px;
+            max-width: 1400px;
+            margin: auto;
+            color: white;
+        }
+
+        .diet-hero {
+            background: linear-gradient(120deg, #260707, #111 65%, #390808);
+            border: 1px solid #421313;
+            padding: 35px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .diet-hero h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            font-weight: 900;
+            margin: 12px 0;
+        }
+
+        .diet-hero h1 span {
+            color: #ff3030;
+        }
+
+        .diet-hero p {
+            color: #aaa;
+            max-width: 550px;
+            line-height: 1.7;
+        }
+
+        .diet-tag {
+            color: #ff5555;
+            font-weight: 800;
+            letter-spacing: 2px;
+            font-size: 12px;
+        }
+
+        .diet-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .nutrition-card {
+            background: #151515;
+            border: 1px solid #292929;
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .nutrition-card small {
+            color: #999;
+            font-size: 13px;
+        }
+
+        .nutrition-card h2 {
+            margin: 12px 0 5px;
+            font-size: 27px;
+        }
+
+        .nutrition-card span {
+            color: #ff4141;
+            font-size: 12px;
+        }
+
+        .diet-section {
+            margin: 30px 0;
+        }
+
+        .diet-section h2 {
+            font-size: 23px;
+            margin-bottom: 7px;
+        }
+
+        .section-subtitle {
+            color: #888;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .meal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .meal-card {
+            background: #151515;
+            border: 1px solid #292929;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: .25s;
+        }
+
+        .meal-card:hover {
+            border-color: #e52b2b;
+            transform: translateY(-4px);
+        }
+
+        .meal-card img {
+            width: 100%;
+            height: 185px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .meal-content {
+            padding: 17px;
+        }
+
+        .meal-type {
+            color: #ff4545;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .meal-content h3 {
+            margin: 9px 0;
+            font-size: 19px;
+        }
+
+        .meal-content p {
+            color: #999;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .meal-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            border-top: 1px solid #292929;
+            padding-top: 13px;
+            margin-top: 15px;
+            font-size: 12px;
+            color: #ccc;
+        }
+
+        .meal-info strong {
+            color: #ff4b4b;
+        }
+
+        .meal-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .diet-btn {
+            background: #ed3030;
+            color: white;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 7px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .diet-btn:hover {
+            background: #b91e1e;
+        }
+
+        .diet-btn.secondary {
+            background: #292929;
+        }
+
+        .meal-card.completed {
+            border-color: #288b50;
+        }
+
+        .meal-card.completed .meal-type::after {
+            content: " • COMPLETED";
+            color: #50d88a;
+        }
+
+        .diet-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .diet-tools input,
+        .diet-tools select {
+            background: #171717;
+            border: 1px solid #333;
+            color: white;
+            padding: 13px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .water-card {
+            background: linear-gradient(120deg, #151515, #1e1010);
+            border: 1px solid #392020;
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .water-progress {
+            height: 12px;
+            background: #303030;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .water-fill {
+            height: 100%;
+            width: 0%;
+            background: #e83232;
+            transition: .3s;
+        }
+
+        .water-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .water-buttons button {
+            background: #292929;
+            color: white;
+            border: 1px solid #444;
+            padding: 11px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .water-buttons button:hover {
+            background: #a82020;
+        }
+
+        .add-meal-panel {
+            background: #151515;
+            border: 1px solid #333;
+            padding: 22px;
+            border-radius: 15px;
+        }
+
+        .add-meal-panel input,
+        .add-meal-panel select {
+            width: 100%;
+            padding: 13px;
+            margin: 7px 0 14px;
+            border: 1px solid #383838;
+            background: #0d0d0d;
+            color: white;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        .add-meal-panel label {
+            color: #aaa;
+            font-size: 13px;
+        }
+
+        .empty-meals {
+            color: #999;
+            padding: 20px;
+        }
+
+        @media(max-width: 900px) {
+            .diet-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .meal-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .diet-page {
+                padding: 15px;
+            }
+
+            .diet-hero {
+                padding: 24px;
+            }
+
+            .meal-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<aside class="sidebar" id="sidebar">
+<!-- NAVIGATION -->
+<header class="navbar">
     <div class="logo">GYM<span>TRACK</span></div>
 
-    <div class="nav-title">MAIN MENU</div>
-
-    <nav class="nav">
-        <a href="index.html">⌂ &nbsp; Home</a>
-        <a href="dashboard.html">▦ &nbsp; Dashboard</a>
-        <a href="workout.html">♧ &nbsp; Workouts</a>
-        <a href="planner.html">▤ &nbsp; Planner</a>
-        <a href="progress.html">◷ &nbsp; Progress</a>
-        <a href="diet.html" class="active">♧ &nbsp; Diet & Nutrition</a>
-        <a href="quotes.html">✦ &nbsp; Motivation</a>
-        <a href="profile.html">◎ &nbsp; My Profile</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="workout.html">Workouts</a>
+        <a href="planner.html">Planner</a>
+        <a href="progress.html">Progress</a>
+        <a href="diet.html" class="active">Diet</a>
+        <a href="profile.html">Profile</a>
     </nav>
-
-    <div class="sidebar-bottom">
-        <strong>FUEL YOUR DAY.</strong>
-        <p>Build healthy habits with balanced meals and hydration.</p>
-    </div>
-</aside>
-
-<main class="main">
-
-<header class="topbar">
-    <div style="display:flex;align-items:center;gap:13px;">
-        <button class="menu-btn" id="menuBtn">☰</button>
-        <div>
-            <h1>Diet & Nutrition</h1>
-            <p>Plan your meals and keep track of daily nutrition.</p>
-        </div>
-    </div>
-
-    <div class="top-right">
-        <span class="date" id="todayDate"></span>
-        <div class="avatar" id="avatar">U</div>
-    </div>
 </header>
 
-<section class="hero">
-    <div class="hero-tag">GYMTRACK NUTRITION</div>
-    <h2>Eat Well. Train Well. Live Well.</h2>
-    <p>
-        Create balanced meal habits, keep track of your food,
-        and remember that good nutrition supports your everyday
-        energy, recovery, and overall health.
-    </p>
-</section>
+<main class="diet-page">
 
-<h3 class="section-title">Today's Nutrition Overview</h3>
+    <!-- HERO -->
+    <section class="diet-hero">
+        <div class="diet-tag">NUTRITION • PERFORMANCE • RECOVERY</div>
 
-<section class="nutrition-grid">
-    <div class="nutrition-card">
-        <small>Meals Logged</small>
-        <h2 id="mealCount">0</h2>
-        <span>Today's entries</span>
-    </div>
+        <h1>FUEL YOUR <span>AMBITION.</span></h1>
 
-    <div class="nutrition-card">
-        <small>Recorded Energy</small>
-        <h2 id="calorieTotal">0</h2>
-        <span>kcal entered</span>
-    </div>
+        <p>
+            Your fitness journey isn't built only in the gym.
+            Fuel your body with balanced meals, stay hydrated
+            and build healthy nutrition habits.
+        </p>
 
-    <div class="nutrition-card">
-        <small>Protein Recorded</small>
-        <h2 id="proteinTotal">0g</h2>
-        <span>From logged meals</span>
-    </div>
+        <button class="diet-btn"
+            onclick="document.getElementById('mealPlans').scrollIntoView({behavior:'smooth'})">
+            Explore Meal Plans →
+        </button>
+    </section>
 
-    <div class="nutrition-card">
-        <small>Water Intake</small>
-        <h2 id="waterSummary">0</h2>
-        <span>Glasses today</span>
-    </div>
-</section>
+    <!-- NUTRITION SUMMARY -->
+    <section class="diet-grid">
 
-<div class="layout">
+        <div class="nutrition-card">
+            <small>Meals Completed</small>
+            <h2 id="completedMeals">0</h2>
+            <span>Today's progress</span>
+        </div>
 
-<div>
+        <div class="nutrition-card">
+            <small>Food Energy Logged</small>
+            <h2 id="totalCalories">0</h2>
+            <span>kcal recorded</span>
+        </div>
 
-<section class="card">
-    <div class="card-head">
-        <h3>Daily Meal Planner</h3>
-        <span>MY MEALS</span>
-    </div>
+        <div class="nutrition-card">
+            <small>Protein Logged</small>
+            <h2 id="totalProtein">0g</h2>
+            <span>From completed meals</span>
+        </div>
 
-    <div class="meal-list" id="mealList"></div>
+        <div class="nutrition-card">
+            <small>Water Intake</small>
+            <h2 id="waterCount">0 ml</h2>
+            <span>Daily hydration tracker</span>
+        </div>
 
-    <form id="mealForm">
-        <div class="add-form">
+    </section>
 
-            <div class="field">
-                <label for="mealName">Food / Meal Name</label>
-                <input id="mealName" type="text" placeholder="e.g. Vegetable sandwich" maxlength="70" required>
+    <!-- MEAL PLANS -->
+    <section class="diet-section" id="mealPlans">
+
+        <h2>Today's Meal Plan</h2>
+
+        <p class="section-subtitle">
+            Balanced meal ideas to support your everyday training.
+        </p>
+
+        <div class="diet-tools">
+
+            <input
+                type="search"
+                id="mealSearch"
+                placeholder="Search meals..."
+            >
+
+            <select id="mealFilter">
+                <option value="all">All Meals</option>
+                <option value="Breakfast">Breakfast</option>
+                <option value="Lunch">Lunch</option>
+                <option value="Snacks">Snacks</option>
+                <option value="Dinner">Dinner</option>
+            </select>
+
+        </div>
+
+        <div class="meal-grid" id="mealContainer">
+
+            <!-- BREAKFAST -->
+            <article class="meal-card" data-category="Breakfast"
+                data-calories="350" data-protein="15">
+
+                <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800"
+                    alt="Healthy breakfast bowl">
+
+                <div class="meal-content">
+
+                    <span class="meal-type">Breakfast</span>
+
+                    <h3>Power Breakfast Bowl</h3>
+
+                    <p>
+                        Oats, milk, banana, nuts and seasonal fruits.
+                        A nutritious way to start your day.
+                    </p>
+
+                    <div class="meal-info">
+                        <span><strong>350</strong> kcal</span>
+                        <span><strong>15g</strong> Protein</span>
+                    </div>
+
+                    <div class="meal-actions">
+                        <button class="diet-btn complete-btn">Complete</button>
+                    </div>
+
+                </div>
+            </article>
+
+            <article class="meal-card" data-category="Breakfast"
+                data-calories="320" data-protein="18">
+
+                <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=800"
+                    alt="Egg toast breakfast">
+
+                <div class="meal-content">
+                    <span class="meal-type">Breakfast</span>
+                    <h3>Egg & Toast</h3>
+
+                    <p>
+                        Eggs with whole-grain toast and fresh vegetables.
+                    </p>
+
+                    <div class="meal-info">
+                        <span><strong>320</strong> kcal</span>
+                        <span><strong>18g</strong> Protein</span>
+                    </div>
+
+                    <div class="meal-actions">
+                        <button class="diet-btn complete-btn">Complete</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- LUNCH -->
+            <article class="meal-card" data-category="Lunch"
+                data-calories="500" data-protein="20">
+
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=800"
+                    alt="Rice and vegetables meal">
+
+                <div class="meal-content">
+                    <span class="meal-type">Lunch</span>
+                    <h3>Balanced Rice Plate</h3>
+
+                    <p>
+                        Rice, dal, vegetables, curd and salad.
+                        A balanced everyday Indian meal.
+                    </p>
+
+                    <div class="meal-info">
+                        <span><strong>500</strong> kcal</span>
+                        <span><strong>20g</strong> Protein</span>
+                    </div>
+
+                    <div class="meal-actions">
+                        <button class="diet-btn complete-btn">Complete</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal-card" data-category="Lunch"
+                data-calories="450" data-protein="25">
+
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800"
+                    alt="Fresh healthy salad">
+
+                <div class="meal-content">
+                    <span class="meal-type">Lunch</span>
+                    <h3>Protein Salad Bowl</h3>
+
+                    <p>
+                        Chickpeas, paneer, vegetables and a
+                        refreshing homemade dressing.
+                    </p>
+
+                    <div class="meal-info">
+                        <span><strong>450</strong> kcal</span>
+                        <span><strong>25g</strong> Protein</span>
+                    </div>
+
+                    <div class="meal-actions">
+                        <button class="diet-btn complete-btn">Complete</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- SNACKS -->
+            <article class="meal-card" data-category="Snacks"
+                data-calories="220" data-protein="8">
+
+                <img src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71?w=800"
+                    alt="Banana and nuts">
+
+                <div class="meal-content">
+                    <span class="meal-type">Snacks</span>
+                    <h3>Banana & Nuts</h3>
+
+                    <p>
+                        Banana, almonds and walnuts for a convenient
+                        snack between meals.
+                    </p>
+
+                    <div class="meal-info">
+                        <span><strong>220</strong> kcal</span>
+                        <span><strong>8g</strong> Protein</span>
+                    </div>
+
+                    <div class="meal-actions">
+                        <button class="diet-btn complete-btn">Complete</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal-card" data-category="Snacks"
+                data-calories="180" data-protein="12">
+
+                <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800"
+                    alt="Yogurt fruit bowl">
+
+                <div class="meal-content">
+                    <span class="meal-type">Snacks</span>
+                    <h3>Curd & Fruit Bowl</h3>
+
+                    <p>
+                        Fresh curd with seasonal fruit and seeds.
+                    </p>
+
+                    <div class="meal-info">
+                        <span><strong>180</strong> kcal</span>
+                        <span><strong>12g</strong> Protein</span>
+                    </div>
+
+                    <div class="meal-actions">
+                        <button class="diet-btn complete-btn">Complete</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- DINNER -->
+            <article class="meal-card" data-category="Dinner"
+                data-calories="480" data-protein="24">
+
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=800"
+                    alt="Healthy dinner plate">
+
+                <div class="meal-content">
+                    <span class="meal-type">Dinner</span>
+                    <h3>Roti & Dal Combo</h3>
+
+                    <p>
+                        Whole-wheat roti, dal, vegetables and curd.
+                    </p>
+
+                    <div class="meal-info">
+                        <span><strong>480</strong> kcal</span>
+                        <span><strong>24g</strong> Protein</span>
+                    </div>
+
+                    <div class="meal-actions">
+                        <button class="diet-btn complete-btn">Complete</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="meal-card" data-category="Dinner"
+                data-calories="420" data-protein="28">
+
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800"
+                    alt="Vegetable and paneer dinner">
+
+                <div class="meal-content">
+                    <span class="meal-type">Dinner</span>
+                    <h3>Paneer Vegetable Bowl</h3>
+
+                    <p>
+                        Paneer with cooked vegetables and a
+                        serving of your favourite grains.
+                    </p>
+
+                    <div class="meal-info">
+                        <span><strong>420</strong> kcal</span>
+                        <span><strong>28g</strong> Protein</span>
+                    </div>
+
+                    <div class="meal-actions">
+                        <button class="diet-btn complete-btn">Complete</button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- WATER TRACKER -->
+    <section class="diet-section">
+
+        <h2>Hydration Tracker</h2>
+
+        <p class="section-subtitle">
+            Keep track of your daily water intake.
+        </p>
+
+        <div class="water-card">
+
+            <h3>Daily Water Intake</h3>
+
+            <h2 id="waterDisplay">0 / 2000 ml</h2>
+
+            <div class="water-progress">
+                <div class="water-fill" id="waterFill"></div>
             </div>
 
-            <div class="field">
-                <label for="mealType">Meal Type</label>
-                <select id="mealType" required>
-                    <option value="Breakfast">Breakfast</option>
-                    <option value="Lunch">Lunch</option>
-                    <option value="Snack">Snack</option>
-                    <option value="Dinner">Dinner</option>
+            <div class="water-buttons">
+                <button onclick="addWater(250)">+250 ml</button>
+                <button onclick="addWater(500)">+500 ml</button>
+                <button onclick="resetWater()">Reset</button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CUSTOM MEAL -->
+    <section class="diet-section">
+
+        <h2>Create Your Own Meal</h2>
+
+        <p class="section-subtitle">
+            Add your meals to your personal nutrition tracker.
+        </p>
+
+        <div class="add-meal-panel">
+
+            <form id="customMealForm">
+
+                <label>Meal Name</label>
+                <input type="text" id="customMealName"
+                    placeholder="Enter meal name" required>
+
+                <label>Meal Category</label>
+                <select id="customMealCategory">
+                    <option>Breakfast</option>
+                    <option>Lunch</option>
+                    <option>Snacks</option>
+                    <option>Dinner</option>
                 </select>
-            </div>
 
-            <div class="field">
-                <label for="calories">Energy (kcal, optional)</label>
-                <input id="calories" type="number" min="0" max="10000" placeholder="Optional">
-            </div>
+                <label>Calories (kcal)</label>
+                <input type="number" id="customCalories"
+                    min="0" max="10000" placeholder="Enter calories" required>
 
-            <div class="field">
-                <label for="protein">Protein (grams, optional)</label>
-                <input id="protein" type="number" min="0" max="500" step="0.1" placeholder="Optional">
-            </div>
+                <label>Protein (grams)</label>
+                <input type="number" id="customProtein"
+                    min="0" max="500" placeholder="Enter protein" required>
 
-            <div class="field full">
-                <button class="primary-btn" type="submit">+ ADD MEAL</button>
-            </div>
+                <label>Image URL (optional)</label>
+                <input type="url" id="customImage"
+                    placeholder="https://example.com/food.jpg">
+
+                <button class="diet-btn" type="submit">
+                    + Add Meal
+                </button>
+
+            </form>
 
         </div>
-    </form>
-</section>
 
-<section class="card">
-    <div class="card-head">
-        <h3>Healthy Eating Habits</h3>
-        <span>DAILY BASICS</span>
-    </div>
+    </section>
 
-    <div class="tips">
-        <div class="tip">
-            <div class="tip-icon">✦</div>
-            <div>
-                <strong>Eat a variety of foods</strong>
-                <p>Include fruits, vegetables, grains, protein foods and healthy fats across your meals.</p>
-            </div>
+    <!-- NUTRITION NOTE -->
+    <section class="diet-section">
+
+        <div class="water-card">
+            <span class="diet-tag">GYMTRACK NUTRITION TIP</span>
+
+            <h2>Consistency Builds Results.</h2>
+
+            <p style="color:#aaa;line-height:1.8">
+                Eat a variety of foods, include protein sources,
+                enjoy fruits and vegetables, stay hydrated and
+                allow your body enough recovery time.
+                Nutrition needs vary from person to person.
+            </p>
         </div>
 
-        <div class="tip">
-            <div class="tip-icon">✦</div>
-            <div>
-                <strong>Keep meals balanced</strong>
-                <p>Combine different food groups rather than relying on one type of food.</p>
-            </div>
-        </div>
-
-        <div class="tip">
-            <div class="tip-icon">✦</div>
-            <div>
-                <strong>Eat regularly</strong>
-                <p>Choose satisfying meals and snacks that support your energy throughout the day.</p>
-            </div>
-        </div>
-
-        <div class="tip">
-            <div class="tip-icon">✦</div>
-            <div>
-                <strong>Stay hydrated</strong>
-                <p>Drink water regularly, especially when you are active or the weather is hot.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-</div>
-
-<div>
-
-<section class="card water-box">
-    <div class="card-head">
-        <h3>Water Tracker</h3>
-        <span>HYDRATION</span>
-    </div>
-
-    <div style="font-size:34px;">💧</div>
-
-    <div class="water-number">
-        <span id="waterCount">0</span> <span style="font-size:15px;color:#999;">glasses</span>
-    </div>
-
-    <p class="water-sub">Track the water you drink today.</p>
-
-    <div class="water-progress">
-        <div class="water-fill" id="waterFill"></div>
-    </div>
-
-    <div class="water-actions">
-        <button type="button" id="minusWater" aria-label="Remove one glass">−</button>
-        <button type="button" id="addWater" aria-label="Add one glass">+</button>
-        <button type="button" class="reset-water" id="resetWater">Reset</button>
-    </div>
-</section>
-
-<section class="card">
-    <div class="card-head">
-        <h3>Nutrition Notes</h3>
-        <span>REMEMBER</span>
-    </div>
-
-    <div class="tips">
-        <div class="tip">
-            <div class="tip-icon">01</div>
-            <div>
-                <strong>Protein variety</strong>
-                <p>Dal, beans, milk, curd, paneer, eggs and other protein foods can all contribute to a varied diet.</p>
-            </div>
-        </div>
-
-        <div class="tip">
-            <div class="tip-icon">02</div>
-            <div>
-                <strong>Carbohydrates matter</strong>
-                <p>Rice, roti, oats, potatoes and fruits provide energy for everyday activities.</p>
-            </div>
-        </div>
-
-        <div class="tip">
-            <div class="tip-icon">03</div>
-            <div>
-                <strong>Recovery matters</strong>
-                <p>Rest, regular meals and adequate sleep are all important parts of a healthy routine.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-</div>
-</div>
-
-<footer class="footer">
-    © <span id="year"></span> GYMTRACK. FUEL YOUR POTENTIAL.
-</footer>
+    </section>
 
 </main>
 
 <script>
-const $ = id => document.getElementById(id);
+(function () {
 
-const MEAL_KEY = "gymtrackDietMeals";
-const WATER_KEY = "gymtrackDietWater";
+    const STORAGE_KEY = "gymtrack_diet";
+    const WATER_KEY = "gymtrack_water";
 
-let meals = [];
-let water = 0;
+    let water = Number(localStorage.getItem(WATER_KEY)) || 0;
 
-function todayKey() {
-    const d = new Date();
-    const year = d.getFullYear();
-    const month = String(d.getMonth()+1).padStart(2,"0");
-    const day = String(d.getDate()).padStart(2,"0");
-    return `${year}-${month}-${day}`;
-}
-
-function loadData() {
-    try {
-        const saved = JSON.parse(localStorage.getItem(MEAL_KEY)) || [];
-        meals = Array.isArray(saved) ? saved : [];
-    } catch {
-        meals = [];
+    function getToday() {
+        const d = new Date();
+        return d.getFullYear() + "-" +
+            String(d.getMonth() + 1).padStart(2, "0") + "-" +
+            String(d.getDate()).padStart(2, "0");
     }
 
-    meals = meals.filter(meal => meal.date === todayKey());
-
-    try {
-        const savedWater = JSON.parse(localStorage.getItem(WATER_KEY)) || {};
-        water = savedWater.date === todayKey()
-            ? Math.max(0, Math.min(100, Number(savedWater.count) || 0))
-            : 0;
-    } catch {
-        water = 0;
-    }
-}
-
-function saveMeals() {
-    localStorage.setItem(MEAL_KEY, JSON.stringify(meals));
-}
-
-function saveWater() {
-    localStorage.setItem(WATER_KEY, JSON.stringify({
-        date: todayKey(),
-        count: water
-    }));
-}
-
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-        "&":"&amp;",
-        "<":"&lt;",
-        ">":"&gt;",
-        '"':"&quot;",
-        "'":"&#039;"
-    })[char]);
-}
-
-function renderMeals() {
-    const list = $("mealList");
-
-    if (!meals.length) {
-        list.innerHTML = `
-            <div class="empty">
-                No meals added yet. Add your first meal below.
-            </div>
-        `;
-    } else {
-        list.innerHTML = meals.map(meal => `
-            <div class="meal">
-                <div class="meal-icon">${meal.type === "Breakfast" ? "☀" : meal.type === "Lunch" ? "🍲" : meal.type === "Snack" ? "🍎" : "🌙"}</div>
-                <div class="meal-info">
-                    <h4>${escapeHTML(meal.name)}</h4>
-                    <p>${escapeHTML(meal.type)} · ${meal.protein ? escapeHTML(meal.protein) + "g protein" : "Protein not entered"}</p>
-                </div>
-                <div class="meal-calories">${meal.calories ? escapeHTML(meal.calories) + " kcal" : "—"}</div>
-                <button type="button" class="delete-meal" data-id="${escapeHTML(meal.id)}" aria-label="Delete meal">×</button>
-            </div>
-        `).join("");
+    function getData() {
+        try {
+            const data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+            if (data.date !== getToday()) {
+                return { date: getToday(), completed: [], custom: [] };
+            }
+            return {
+                date: getToday(),
+                completed: data.completed || [],
+                custom: data.custom || []
+            };
+        } catch {
+            return { date: getToday(), completed: [], custom: [] };
+        }
     }
 
-    const totalCalories = meals.reduce((sum,m) => sum + (Number(m.calories) || 0),0);
-    const totalProtein = meals.reduce((sum,m) => sum + (Number(m.protein) || 0),0);
+    let diet = getData();
 
-    $("mealCount").textContent = meals.length;
-    $("calorieTotal").textContent = totalCalories.toLocaleString("en-IN");
-    $("proteinTotal").textContent = totalProtein.toFixed(1).replace(/\.0$/,"") + "g";
-}
-
-function updateWater() {
-    $("waterCount").textContent = water;
-    $("waterSummary").textContent = water;
-    $("waterFill").style.width = Math.min(water / 8 * 100,100) + "%";
-}
-
-$("mealForm").addEventListener("submit", event => {
-    event.preventDefault();
-
-    const name = $("mealName").value.trim();
-    const calories = $("calories").value;
-    const protein = $("protein").value;
-
-    if (!name) return;
-
-    if (calories !== "" && (!Number.isFinite(Number(calories)) || Number(calories) < 0 || Number(calories) > 10000)) {
-        alert("Enter a valid energy value.");
-        return;
+    function save() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(diet));
     }
 
-    if (protein !== "" && (!Number.isFinite(Number(protein)) || Number(protein) < 0 || Number(protein) > 500)) {
-        alert("Enter a valid protein value.");
-        return;
+    const container = document.getElementById("mealContainer");
+
+    function getCards() {
+        return [...container.querySelectorAll(".meal-card")];
     }
 
-    meals.push({
-        id: Date.now().toString() + Math.random().toString(16).slice(2),
-        name,
-        type: $("mealType").value,
-        calories: calories === "" ? 0 : Number(calories),
-        protein: protein === "" ? 0 : Number(protein),
-        date: todayKey()
+    function updateSummary() {
+        let calories = 0;
+        let protein = 0;
+        let completed = 0;
+
+        getCards().forEach(card => {
+            const id = card.dataset.id;
+            if (id && diet.completed.includes(id)) {
+                completed++;
+                calories += Number(card.dataset.calories) || 0;
+                protein += Number(card.dataset.protein) || 0;
+                card.classList.add("completed");
+                card.querySelector(".complete-btn").textContent = "Completed ✓";
+            }
+        });
+
+        document.getElementById("completedMeals").textContent = completed;
+        document.getElementById("totalCalories").textContent = calories;
+        document.getElementById("totalProtein").textContent = protein + "g";
+
+        document.getElementById("waterCount").textContent = water + " ml";
+        document.getElementById("waterDisplay").textContent =
+            water + " / 2000 ml";
+
+        document.getElementById("waterFill").style.width =
+            Math.min(water / 2000 * 100, 100) + "%";
+    }
+
+    function addCardId() {
+        getCards().forEach((card, index) => {
+            if (!card.dataset.id) {
+                card.dataset.id = "default-" + index;
+            }
+        });
+    }
+
+    function createCustomCard(meal, index) {
+        const card = document.createElement("article");
+        card.className = "meal-card";
+        card.dataset.id = meal.id;
+        card.dataset.category = meal.category;
+        card.dataset.calories = meal.calories;
+        card.dataset.protein = meal.protein;
+
+        const img = document.createElement("img");
+        img.src = meal.image || "https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800";
+        img.alt = meal.name;
+        img.onerror = () => {
+            img.src = "https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800";
+        };
+
+        const content = document.createElement("div");
+        content.className = "meal-content";
+
+        const type = document.createElement("span");
+        type.className = "meal-type";
+        type.textContent = meal.category;
+
+        const title = document.createElement("h3");
+        title.textContent = meal.name;
+
+        const info = document.createElement("div");
+        info.className = "meal-info";
+
+        const cal = document.createElement("span");
+        cal.innerHTML = "<strong>" + meal.calories + "</strong> kcal";
+
+        const pro = document.createElement("span");
+        pro.innerHTML = "<strong>" + meal.protein + "g</strong> Protein";
+
+        info.append(cal, pro);
+
+        const actions = document.createElement("div");
+        actions.className = "meal-actions";
+
+        const button = document.createElement("button");
+        button.className = "diet-btn complete-btn";
+        button.textContent = "Complete";
+
+        actions.appendChild(button);
+        content.append(type, title, info, actions);
+        card.append(img, content);
+
+        container.appendChild(card);
+    }
+
+    function renderCustomMeals() {
+        container.querySelectorAll("[data-custom='true']")
+            .forEach(card => card.remove());
+
+        diet.custom.forEach(meal => {
+            createCustomCard(meal);
+            const card = container.lastElementChild;
+            card.dataset.custom = "true";
+        });
+
+        addCardId();
+
+        diet.completed.forEach(id => {
+            const card = getCards().find(c => c.dataset.id === id);
+            if (card) {
+                card.classList.add("completed");
+                card.querySelector(".complete-btn").textContent = "Completed ✓";
+            }
+        });
+
+        updateSummary();
+        filterMeals();
+    }
+
+    container.addEventListener("click", event => {
+        const button = event.target.closest(".complete-btn");
+        if (!button) return;
+
+        const card = button.closest(".meal-card");
+        const id = card.dataset.id;
+
+        if (diet.completed.includes(id)) {
+            diet.completed = diet.completed.filter(x => x !== id);
+        } else {
+            diet.completed.push(id);
+        }
+
+        save();
+        updateSummary();
     });
 
-    saveMeals();
-    renderMeals();
-    $("mealForm").reset();
-});
+    window.addWater = function(amount) {
+        water += amount;
+        localStorage.setItem(WATER_KEY, water);
+        updateSummary();
+    };
 
-$("mealList").addEventListener("click", event => {
-    const button = event.target.closest(".delete-meal");
-    if (!button) return;
+    window.resetWater = function() {
+        water = 0;
+        localStorage.setItem(WATER_KEY, water);
+        updateSummary();
+    };
 
-    meals = meals.filter(meal => meal.id !== button.dataset.id);
-    saveMeals();
-    renderMeals();
-});
+    function filterMeals() {
+        const search = document.getElementById("mealSearch")
+            .value.toLowerCase();
 
-$("addWater").addEventListener("click", () => {
-    water = Math.min(100,water + 1);
-    saveWater();
-    updateWater();
-});
+        const category = document.getElementById("mealFilter").value;
 
-$("minusWater").addEventListener("click", () => {
-    water = Math.max(0,water - 1);
-    saveWater();
-    updateWater();
-});
+        getCards().forEach(card => {
+            const name = card.querySelector("h3").textContent.toLowerCase();
 
-$("resetWater").addEventListener("click", () => {
-    if (!confirm("Reset today's water count?")) return;
-    water = 0;
-    saveWater();
-    updateWater();
-});
+            const matchesSearch = name.includes(search);
+            const matchesCategory =
+                category === "all" || card.dataset.category === category;
 
-$("menuBtn").addEventListener("click", () => {
-    $("sidebar").classList.toggle("open");
-});
-
-document.addEventListener("click", event => {
-    if (
-        window.innerWidth <= 700 &&
-        !$("sidebar").contains(event.target) &&
-        !$("menuBtn").contains(event.target)
-    ) {
-        $("sidebar").classList.remove("open");
+            card.style.display =
+                matchesSearch && matchesCategory ? "" : "none";
+        });
     }
-});
 
-function updateDate() {
-    $("todayDate").textContent = new Date().toLocaleDateString(
-        "en-IN",
-        {day:"numeric",month:"short",year:"numeric"}
-    );
-}
+    document.getElementById("mealSearch")
+        .addEventListener("input", filterMeals);
 
-function updateAvatar() {
-    try {
-        const profile = JSON.parse(localStorage.getItem("gymtrack_profile")) || {};
-        const name = profile.name || localStorage.getItem("gymtrackUserName") || "";
-        $("avatar").textContent = name.trim() ? name.trim()[0].toUpperCase() : "U";
-    } catch {
-        $("avatar").textContent = "U";
-    }
-}
+    document.getElementById("mealFilter")
+        .addEventListener("change", filterMeals);
 
-loadData();
-renderMeals();
-updateWater();
-updateDate();
-updateAvatar();
+    document.getElementById("customMealForm")
+        .addEventListener("submit", event => {
 
-$("year").textContent = new Date().getFullYear();
+        event.preventDefault();
+
+        const name = document.getElementById("customMealName").value.trim();
+        const category = document.getElementById("customMealCategory").value;
+        const calories = Number(document.getElementById("customCalories").value);
+        const protein = Number(document.getElementById("customProtein").value);
+        const image = document.getElementById("customImage").value.trim();
+
+        if (!name || !Number.isFinite(calories) || calories < 0 ||
+            !Number.isFinite(protein) || protein < 0) {
+            alert("Please enter valid meal details.");
+            return;
+        }
+
+        const meal = {
+            id: "custom-" + Date.now(),
+            name,
+            category,
+            calories,
+            protein,
+            image
+        };
+
+        diet.custom.push(meal);
+        save();
+
+        renderCustomMeals();
+        event.target.reset();
+
+        alert("Your meal has been added!");
+    });
+
+    addCardId();
+    renderCustomMeals();
+    updateSummary();
+
+})();
 </script>
 
 </body>
