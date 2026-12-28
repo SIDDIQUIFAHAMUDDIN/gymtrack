@@ -1,301 +1,864 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GYMTRACK | My Profile</title>
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+<style>
+:root {
+    --red: #ff303b;
+    --red-dark: #c91825;
+    --bg: #090909;
+    --panel: #141414;
+    --panel2: #1b1b1b;
+    --text: #ffffff;
+    --muted: #929292;
+    --border: #292929;
+}
 
-    <title>GymTrack | Profile</title>
-    <title>Profile | GymTrack</title>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
 
-<meta name="description"
-content="Manage your GymTrack fitness profile and keep your personal workout information organized.">
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
 
-<meta name="robots" content="index, follow">
+button, input, select {
+    font: inherit;
+}
 
-<link rel="canonical"
-href="https://siddiquifahamuddin.github.io/gymtrack/profile.html">
+.sidebar {
+    position: fixed;
+    width: 245px;
+    height: 100vh;
+    background: #101010;
+    border-right: 1px solid var(--border);
+    padding: 28px 18px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+}
 
-<link rel="stylesheet" href="style.css">
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin: 0 0 42px 10px;
+}
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="style.css">
+.logo span {
+    color: var(--red);
+}
+
+.nav-title {
+    color: #666;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 0 0 14px 12px;
+}
+
+.nav a {
+    display: block;
+    color: #aaa;
+    text-decoration: none;
+    padding: 13px 14px;
+    border-radius: 9px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.nav a:hover, .nav a.active {
+    background: rgba(255,48,59,.12);
+    color: var(--red);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 15px;
+    background: #191919;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.sidebar-bottom p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.sidebar-bottom strong {
+    color: white;
+}
+
+.main {
+    margin-left: 245px;
+    padding: 32px 38px;
+    max-width: 1500px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 32px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.date {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.avatar-small {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    background: var(--red);
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.profile-hero {
+    background:
+      radial-gradient(circle at 90% 20%, rgba(255,48,59,.18), transparent 30%),
+      linear-gradient(120deg,#191919,#101010);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 25px;
+}
+
+.avatar-large {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg,var(--red),#761018);
+    display: grid;
+    place-items: center;
+    font-size: 36px;
+    font-weight: 900;
+    border: 4px solid #333;
+}
+
+.profile-info {
+    flex: 1;
+}
+
+.profile-info h2 {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.profile-info p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.member-tag {
+    display: inline-block;
+    color: #ff7078;
+    background: rgba(255,48,59,.12);
+    border: 1px solid rgba(255,48,59,.25);
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+.edit-btn, .save-btn {
+    border: none;
+    background: var(--red);
+    color: white;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.edit-btn:hover, .save-btn:hover {
+    background: var(--red-dark);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1.25fr .75fr;
+    gap: 22px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.card-heading h3 {
+    font-size: 17px;
+}
+
+.card-heading span {
+    font-size: 11px;
+    color: var(--red);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.field label {
+    display: block;
+    color: #aaa;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.field input, .field select {
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    border: 1px solid #303030;
+    background: #202020;
+    color: white;
+    outline: none;
+}
+
+.field input:focus, .field select:focus {
+    border-color: var(--red);
+}
+
+.field input:disabled, .field select:disabled {
+    opacity: .7;
+    cursor: not-allowed;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.secondary-btn {
+    background: #252525;
+    color: white;
+    border: 1px solid #383838;
+    padding: 11px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.stat {
+    background: var(--panel2);
+    border: 1px solid #292929;
+    border-radius: 11px;
+    padding: 18px;
+}
+
+.stat small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.stat h2 {
+    font-size: 25px;
+    margin-top: 9px;
+}
+
+.stat h2 span {
+    font-size: 12px;
+    color: var(--red);
+}
+
+.preference {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.preference:last-child {
+    border-bottom: none;
+}
+
+.preference strong {
+    font-size: 13px;
+}
+
+.preference p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.preference select {
+    background: #222;
+    color: white;
+    border: 1px solid #333;
+    border-radius: 7px;
+    padding: 8px;
+    max-width: 125px;
+}
+
+.danger-btn {
+    width: 100%;
+    background: transparent;
+    border: 1px solid #8e242b;
+    color: #ff646d;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.danger-btn:hover {
+    background: rgba(255,48,59,.1);
+}
+
+.footer {
+    text-align: center;
+    color: #555;
+    font-size: 11px;
+    padding: 15px;
+}
+
+.menu-btn {
+    display: none;
+    background: #202020;
+    color: white;
+    border: 1px solid #333;
+    padding: 9px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+@media(max-width: 950px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: .25s;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 22px 16px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .topbar h1 {
+        font-size: 22px;
+    }
+
+    .date {
+        display: none;
+    }
+
+    .profile-hero {
+        flex-wrap: wrap;
+        padding: 22px;
+    }
+
+    .profile-info {
+        min-width: 160px;
+    }
+
+    .edit-btn {
+        width: 100%;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .card {
+        padding: 18px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- ================= NAVBAR ================= -->
+<aside class="sidebar" id="sidebar">
+    <div class="logo">GYM<span>TRACK</span></div>
 
-    <header class="navbar">
+    <div class="nav-title">MAIN MENU</div>
 
-        <div class="container nav-inner">
+    <nav class="nav">
+        <a href="index.html">⌂ &nbsp; Home</a>
+        <a href="dashboard.html">▦ &nbsp; Dashboard</a>
+        <a href="workout.html">♧ &nbsp; Workouts</a>
+        <a href="planner.html">▤ &nbsp; Planner</a>
+        <a href="progress.html">◷ &nbsp; Progress</a>
+        <a href="diet.html">♧ &nbsp; Diet & Nutrition</a>
+        <a href="quotes.html">✦ &nbsp; Motivation</a>
+        <a href="profile.html" class="active">◎ &nbsp; My Profile</a>
+    </nav>
 
-            <!-- Logo -->
-            <a class="logo" href="index.html">
-                GYM<span>TRACK</span>
-            </a>
+    <div class="sidebar-bottom">
+        <strong>STAY CONSISTENT.</strong>
+        <p>Your progress is built one session at a time.</p>
+    </div>
+</aside>
 
-            <!-- Mobile Menu -->
-            <button id="menuBtn" class="menu-btn">
-                ☰
-            </button>
+<main class="main">
 
-            <!-- Navigation -->
-            <nav id="navLinks" class="nav-links">
-
-                <a href="index.html">
-                    Home
-                </a>
-
-                <a href="dashboard.html">
-                    Dashboard
-                </a>
-
-                <a href="workouts.html">
-                    Workouts
-                </a>
-
-                <a href="progress.html">
-                    Progress
-                </a>
-
-                <a href="planner.html">
-                    Planner
-                </a>
-
-                <a href="history.html">
-                    History
-                </a>
-
-                <a href="exercise.html">
-                    Exercises
-                </a>
-
-                <a href="profile.html">
-                    Profile
-                </a>
-                
-                <a href="diet.html">
-                    diet
-                </a>
-                 <a href="quotes.html">
-            quotes
-         </a>
-
-            </nav>
-
+    <header class="topbar">
+        <div style="display:flex;align-items:center;gap:13px;">
+            <button class="menu-btn" id="menuBtn">☰</button>
+            <div>
+                <h1>My Profile</h1>
+                <p>Manage your personal information and preferences.</p>
+            </div>
         </div>
 
+        <div class="top-actions">
+            <span class="date" id="todayDate"></span>
+            <div class="avatar-small" id="topInitial">U</div>
+        </div>
     </header>
 
+    <section class="profile-hero">
+        <div class="avatar-large" id="largeInitial">U</div>
 
-    <!-- ================= MAIN ================= -->
+        <div class="profile-info">
+            <h2 id="heroName">Your Name</h2>
+            <p id="heroEmail">Add your email address</p>
+            <p id="heroGoal">Fitness enthusiast · GYMTRACK member</p>
+            <span class="member-tag">GYMTRACK MEMBER</span>
+        </div>
 
-    <main class="container">
+        <button class="edit-btn" id="editBtn">EDIT PROFILE</button>
+    </section>
 
-        <!-- Page Heading -->
+    <div class="grid">
 
-        <div class="section-head">
+        <div>
 
-            <div>
+            <section class="card">
+                <div class="card-heading">
+                    <h3>Personal Information</h3>
+                    <span>YOUR DETAILS</span>
+                </div>
 
-                <span class="badge">
-                    PROFILE
-                </span>
+                <form id="profileForm">
+                    <div class="form-grid">
 
-                <h2>
-                    Your Profile
-                </h2>
+                        <div class="field">
+                            <label for="name">Full Name</label>
+                            <input id="name" type="text" placeholder="Enter your name" maxlength="60" required disabled>
+                        </div>
 
-                <p class="muted">
-                    Keep your personal training information updated.
+                        <div class="field">
+                            <label for="email">Email Address</label>
+                            <input id="email" type="email" placeholder="Enter your email" maxlength="100" disabled>
+                        </div>
+
+                        <div class="field">
+                            <label for="age">Age</label>
+                            <input id="age" type="number" placeholder="Enter age" min="13" max="100" disabled>
+                        </div>
+
+                        <div class="field">
+                            <label for="experience">Fitness Experience</label>
+                            <select id="experience" disabled>
+                                <option value="">Select experience</option>
+                                <option>Beginner</option>
+                                <option>Intermediate</option>
+                                <option>Advanced</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="goal">Primary Fitness Goal</label>
+                            <select id="goal" disabled>
+                                <option value="">Select your goal</option>
+                                <option>Build strength</option>
+                                <option>Improve fitness</option>
+                                <option>Build endurance</option>
+                                <option>Improve sports performance</option>
+                                <option>Stay active and healthy</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="frequency">Workout Frequency</label>
+                            <select id="frequency" disabled>
+                                <option value="">Select frequency</option>
+                                <option>2 days per week</option>
+                                <option>3 days per week</option>
+                                <option>4 days per week</option>
+                                <option>5 days per week</option>
+                                <option>6 days per week</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions" id="formActions" hidden>
+                        <button type="submit" class="save-btn">SAVE CHANGES</button>
+                        <button type="button" class="secondary-btn" id="cancelBtn">CANCEL</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="card">
+                <div class="card-heading">
+                    <h3>Fitness Overview</h3>
+                    <span>YOUR ACTIVITY</span>
+                </div>
+
+                <div class="stats">
+                    <div class="stat">
+                        <small>Total Workouts</small>
+                        <h2 id="totalWorkouts">0</h2>
+                    </div>
+
+                    <div class="stat">
+                        <small>Active Days</small>
+                        <h2 id="activeDays">0</h2>
+                    </div>
+
+                    <div class="stat">
+                        <small>Training Time</small>
+                        <h2 id="trainingTime">0 <span>min</span></h2>
+                    </div>
+
+                    <div class="stat">
+                        <small>Completed Plans</small>
+                        <h2 id="completedPlans">0</h2>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <div>
+
+            <section class="card">
+                <div class="card-heading">
+                    <h3>Preferences</h3>
+                    <span>CUSTOMIZE</span>
+                </div>
+
+                <div class="preference">
+                    <div>
+                        <strong>Measurement Unit</strong>
+                        <p>Choose your preferred unit.</p>
+                    </div>
+                    <select id="unit">
+                        <option value="kg">Kilograms</option>
+                        <option value="lbs">Pounds</option>
+                    </select>
+                </div>
+
+                <div class="preference">
+                    <div>
+                        <strong>Workout Reminder</strong>
+                        <p>Choose your reminder preference.</p>
+                    </div>
+                    <select id="reminder">
+                        <option value="on">Enabled</option>
+                        <option value="off">Disabled</option>
+                    </select>
+                </div>
+
+                <div class="preference">
+                    <div>
+                        <strong>Dashboard View</strong>
+                        <p>Choose your default view.</p>
+                    </div>
+                    <select id="view">
+                        <option value="overview">Overview</option>
+                        <option value="workouts">Workouts</option>
+                        <option value="progress">Progress</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-heading">
+                    <h3>Account Settings</h3>
+                    <span>ACCOUNT</span>
+                </div>
+
+                <p style="color:#999;font-size:12px;line-height:1.7;">
+                    Your profile information and preferences are saved locally in this browser.
+                    No account password is stored on this page.
                 </p>
 
-            </div>
-
-        </div>
-
-
-        <!-- ================= PROFILE FORM ================= -->
-
-        <form id="profileForm" class="card form-grid">
-
-
-            <!-- Name -->
-
-            <div class="form-group">
-
-                <label for="profileName">
-                    Name
-                </label>
-
-                <input
-                    type="text"
-                    id="profileName"
-                    placeholder="Enter your name"
-                    required
-                >
-
-            </div>
-
-
-            <!-- Age -->
-
-            <div class="form-group">
-
-                <label for="profileAge">
-                    Age
-                </label>
-
-                <input
-                    type="number"
-                    id="profileAge"
-                    placeholder="Enter your age"
-                    min="1"
-                >
-
-            </div>
-
-
-            <!-- Weight -->
-
-            <div class="form-group">
-
-                <label for="profileWeight">
-                    Weight (kg)
-                </label>
-
-                <input
-                    type="number"
-                    id="profileWeight"
-                    placeholder="Enter your weight"
-                    min="1"
-                    step="0.1"
-                >
-
-            </div>
-
-
-            <!-- Height -->
-
-            <div class="form-group">
-
-                <label for="profileHeight">
-                    Height (cm)
-                </label>
-
-                <input
-                    type="number"
-                    id="profileHeight"
-                    placeholder="Enter your height"
-                    min="1"
-                >
-
-            </div>
-
-
-            <!-- Goal -->
-
-            <div class="form-group">
-
-                <label for="profileGoal">
-                    Fitness Goal
-                </label>
-
-                <select id="profileGoal">
-
-                    <option value="Build Muscle">
-                        Build Muscle
-                    </option>
-
-                    <option value="Improve Strength">
-                        Improve Strength
-                    </option>
-
-                    <option value="General Fitness">
-                        General Fitness
-                    </option>
-
-                    <option value="Improve Endurance">
-                        Improve Endurance
-                    </option>
-
-                </select>
-
-            </div>
-
-
-            <!-- Save Button -->
-
-            <div
-                class="form-group"
-                style="justify-content: end;"
-            >
-
-                <button
-                    type="submit"
-                    class="btn btn-primary"
-                >
-                    Save Profile
+                <button class="danger-btn" id="resetBtn">
+                    RESET PROFILE DETAILS
                 </button>
-
-            </div>
-
-        </form>
-
-
-        <!-- ================= DANGER ZONE ================= -->
-
-        <div
-            class="card"
-            style="margin-top: 20px;"
-        >
-
-            <h3>
-                Danger Zone
-            </h3>
-
-            <p class="muted">
-                Reset all saved GymTrack data from this browser.
-            </p>
-
-            <button
-                id="resetData"
-                class="btn btn-danger"
-                style="margin-top: 12px;"
-            >
-                Reset All Data
-            </button>
+            </section>
 
         </div>
 
-    </main>
+    </div>
 
-
-    <!-- ================= FOOTER ================= -->
-
-    <footer>
-
-        <div class="container">
-
-            GYMTRACK • Train smart. Track progress.
-
-        </div>
-
+    <footer class="footer">
+        © <span id="year"></span> GYMTRACK. BUILT FOR CONSISTENCY.
     </footer>
 
+</main>
 
-    <!-- Toast Notification -->
+<script>
+const $ = id => document.getElementById(id);
 
-    <div id="toast" class="toast"></div>
+const fields = [
+    "name", "email", "age", "experience",
+    "goal", "frequency"
+];
 
+const profileKey = "gymtrack_profile";
+const workoutKey = "gymtrackWorkouts";
+const plannerKey = "gymtrackPlanner";
 
-    <!-- JavaScript -->
+let originalProfile = {};
 
-    <script src="app.js"></script>
+function getProfile() {
+    try {
+        return JSON.parse(localStorage.getItem(profileKey)) || {};
+    } catch {
+        return {};
+    }
+}
+
+function saveProfile() {
+    const profile = {};
+
+    fields.forEach(id => {
+        profile[id] = $(id).value.trim();
+    });
+
+    profile.unit = $("unit").value;
+    profile.reminder = $("reminder").value;
+    profile.view = $("view").value;
+
+    localStorage.setItem(profileKey, JSON.stringify(profile));
+    originalProfile = {...profile};
+
+    updateHero();
+}
+
+function loadProfile() {
+    const profile = getProfile();
+
+    fields.forEach(id => {
+        $(id).value = profile[id] || "";
+    });
+
+    $("unit").value = profile.unit || "kg";
+    $("reminder").value = profile.reminder || "on";
+    $("view").value = profile.view || "overview";
+
+    originalProfile = {...profile};
+    updateHero();
+}
+
+function updateHero() {
+    const name = $("name").value.trim() || "Your Name";
+    const email = $("email").value.trim() || "Add your email address";
+    const goal = $("goal").value || "Fitness enthusiast";
+
+    const initial = name === "Your Name"
+        ? "U"
+        : name.charAt(0).toUpperCase();
+
+    $("heroName").textContent = name;
+    $("heroEmail").textContent = email;
+    $("heroGoal").textContent = goal + " · GYMTRACK member";
+    $("largeInitial").textContent = initial;
+    $("topInitial").textContent = initial;
+}
+
+function setEditing(editing) {
+    fields.forEach(id => {
+        $(id).disabled = !editing;
+    });
+
+    $("formActions").hidden = !editing;
+    $("editBtn").hidden = editing;
+}
+
+$("editBtn").addEventListener("click", () => {
+    setEditing(true);
+    $("name").focus();
+});
+
+$("cancelBtn").addEventListener("click", () => {
+    fields.forEach(id => {
+        $(id).value = originalProfile[id] || "";
+    });
+
+    updateHero();
+    setEditing(false);
+});
+
+$("profileForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const age = $("age").value;
+
+    if (age && (+age < 13 || +age > 100)) {
+        alert("Please enter a valid age.");
+        return;
+    }
+
+    saveProfile();
+    setEditing(false);
+    alert("Profile saved successfully!");
+});
+
+["unit", "reminder", "view"].forEach(id => {
+    $(id).addEventListener("change", saveProfile);
+});
+
+function readArray(key) {
+    try {
+        const value = JSON.parse(localStorage.getItem(key));
+        return Array.isArray(value) ? value : [];
+    } catch {
+        return [];
+    }
+}
+
+function updateStats() {
+    const workouts = readArray(workoutKey);
+
+    const activeDates = new Set(
+        workouts
+            .filter(item => item.date)
+            .map(item => new Date(item.date).toDateString())
+    );
+
+    const minutes = workouts.reduce((sum, item) => {
+        const duration = Number(item.duration);
+        return sum + (Number.isFinite(duration) && duration > 0 ? duration : 0);
+    }, 0);
+
+    const planner = readArray(plannerKey);
+    const completed = planner.reduce((sum, day) => {
+        const exercises = Array.isArray(day) ? day : [];
+        return sum + exercises.filter(item => item.done).length;
+    }, 0);
+
+    $("totalWorkouts").textContent = workouts.length;
+    $("activeDays").textContent = activeDates.size;
+    $("trainingTime").innerHTML = `${minutes} <span>min</span>`;
+    $("completedPlans").textContent = completed;
+}
+
+$("resetBtn").addEventListener("click", () => {
+    const confirmed = confirm(
+        "Reset your profile details and preferences? Your workout history will not be deleted."
+    );
+
+    if (!confirmed) return;
+
+    localStorage.removeItem(profileKey);
+    loadProfile();
+    setEditing(false);
+    alert("Profile details have been reset.");
+});
+
+$("menuBtn").addEventListener("click", () => {
+    $("sidebar").classList.toggle("open");
+});
+
+document.addEventListener("click", event => {
+    if (
+        window.innerWidth <= 700 &&
+        !$("sidebar").contains(event.target) &&
+        !$("menuBtn").contains(event.target)
+    ) {
+        $("sidebar").classList.remove("open");
+    }
+});
+
+$("todayDate").textContent = new Date().toLocaleDateString(
+    "en-IN",
+    {day:"numeric", month:"short", year:"numeric"}
+);
+
+$("year").textContent = new Date().getFullYear();
+
+loadProfile();
+updateStats();
+</script>
 
 </body>
-
 </html>
