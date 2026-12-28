@@ -1,163 +1,515 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <title>GymTrack | Workout History</title>
 
-    <title>GymTrack | History</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="style.css">
+        body {
+            background: #090909;
+            color: #fff;
+        }
+
+        header {
+            background: #111;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #e50914;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #e50914;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #ddd;
+            font-size: 13px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #e50914;
+        }
+
+        .hero {
+            padding: 55px 7%;
+            background: linear-gradient(100deg, #090909, #300609);
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 45px);
+            margin-bottom: 12px;
+        }
+
+        .hero h1 span {
+            color: #e50914;
+        }
+
+        .hero p {
+            color: #aaa;
+        }
+
+        main {
+            padding: 35px 7%;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            padding: 24px;
+            background: #151515;
+            border: 1px solid #292929;
+            border-radius: 12px;
+        }
+
+        .stat-card h3 {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            font-size: 30px;
+            color: #e50914;
+        }
+
+        .history-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .history-heading h2 {
+            font-size: 24px;
+        }
+
+        .history-heading span {
+            color: #e50914;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        input {
+            padding: 13px;
+            background: #171717;
+            border: 1px solid #333;
+            border-radius: 7px;
+            color: white;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #e50914;
+        }
+
+        button {
+            padding: 12px 17px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .clear-btn {
+            background: #e50914;
+            color: white;
+        }
+
+        .clear-btn:hover {
+            background: #b80710;
+        }
+
+        .history-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .history-card {
+            background: #151515;
+            border: 1px solid #292929;
+            border-left: 4px solid #e50914;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .history-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .history-card p {
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .delete-btn {
+            background: #292929;
+            color: #ff5555;
+        }
+
+        .delete-btn:hover {
+            background: #e50914;
+            color: white;
+        }
+
+        .empty {
+            padding: 50px 20px;
+            text-align: center;
+            background: #151515;
+            border: 1px dashed #444;
+            border-radius: 12px;
+            color: #999;
+        }
+
+        .empty h3 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            padding: 25px;
+            text-align: center;
+            background: #111;
+            color: #888;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 700px) {
+            header {
+                align-items: flex-start;
+                gap: 15px;
+                flex-direction: column;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .history-card {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- ================= NAVBAR ================= -->
+<header>
 
-    <header class="navbar">
+    <div class="logo">GYM<span>TRACK</span></div>
 
-        <div class="container nav-inner">
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="workouts.html">Workouts</a>
+        <a href="exercise.html">Exercises</a>
+        <a href="planner.html">Planner</a>
+        <a href="progress.html">Progress</a>
+        <a href="profile.html">Profile</a>
+        <a href="history.html" class="active">History</a>
+    </nav>
 
-            <!-- Logo -->
-            <a class="logo" href="index.html">
-                GYM<span>TRACK</span>
-            </a>
+</header>
 
-            <!-- Mobile Menu Button -->
-            <button id="menuBtn" class="menu-btn">
-                ☰
-            </button>
+<section class="hero">
 
-            <!-- Navigation -->
-            <nav id="navLinks" class="nav-links">
+    <h1>WORKOUT <span>HISTORY</span></h1>
 
-                <a href="index.html">
-                    Home
-                </a>
+    <p>
+        Every completed session is a step forward.
+        Track your training journey and review your consistency.
+    </p>
 
-                <a href="dashboard.html">
-                    Dashboard
-                </a>
+</section>
 
-                <a href="workouts.html">
-                    Workouts
-                </a>
+<main>
 
-                <a href="progress.html">
-                    Progress
-                </a>
+    <section class="stats">
 
-                <a href="planner.html">
-                    Planner
-                </a>
-
-                <a href="history.html">
-                    History
-                </a>
-
-                <a href="exercise.html">
-                    Exercises
-                </a>
-
-                <a href="profile.html">
-                    Profile
-                </a>
-                
-                <a href="diet.html">
-                    diet
-                </a>
-                 <a href="quotes.html">
-            quotes
-         </a>
-
-            </nav>
-
+        <div class="stat-card">
+            <h3>TOTAL WORKOUTS</h3>
+            <h2 id="totalWorkouts">0</h2>
         </div>
 
-    </header>
+        <div class="stat-card">
+            <h3>THIS MONTH</h3>
+            <h2 id="monthlyWorkouts">0</h2>
+        </div>
 
+        <div class="stat-card">
+            <h3>THIS WEEK</h3>
+            <h2 id="weeklyWorkouts">0</h2>
+        </div>
 
-    <!-- ================= MAIN ================= -->
+    </section>
 
-    <main class="container">
+    <section>
 
-        <!-- Page Header -->
+        <div class="history-heading">
 
-        <div class="section-head">
+            <h2>YOUR <span>ACTIVITY</span></h2>
 
-            <div>
-
-                <span class="badge">
-                    HISTORY
-                </span>
-
-                <h2>
-                    Workout History
-                </h2>
-
-                <p class="muted">
-                    Every workout you save will appear here.
-                </p>
-
-            </div>
-
-
-            <!-- Clear History Button -->
-
-            <button
-                id="clearHistory"
-                class="btn btn-danger"
-            >
-                Clear History
+            <button class="clear-btn" id="clearHistory">
+                Clear All History
             </button>
 
         </div>
 
+        <div class="controls">
 
-        <!-- ================= HISTORY LIST ================= -->
-
-        <section>
-
-            <div
-                id="historyList"
-                class="list"
+            <input
+                type="text"
+                id="searchHistory"
+                placeholder="Search workout..."
             >
 
-                <!-- JavaScript will insert
-                     workout history here -->
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- ================= FOOTER ================= -->
-
-    <footer>
-
-        <div class="container">
-
-            GYMTRACK • Train smart. Track progress.
+            <input
+                type="date"
+                id="filterDate"
+                aria-label="Filter by date"
+            >
 
         </div>
 
-    </footer>
+        <div class="history-list" id="historyList">
 
+        </div>
 
-    <!-- Toast Notification -->
+    </section>
 
-    <div id="toast" class="toast"></div>
+</main>
 
+<footer>
+    © 2026 GYMTRACK | YOUR JOURNEY. YOUR PROGRESS.
+</footer>
 
-    <!-- JavaScript -->
+<script>
 
-    <script src="app.js"></script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const STORAGE_KEY = "gymtrack_history";
+
+    const historyList = document.getElementById("historyList");
+    const searchInput = document.getElementById("searchHistory");
+    const dateInput = document.getElementById("filterDate");
+
+    const totalDisplay = document.getElementById("totalWorkouts");
+    const monthlyDisplay = document.getElementById("monthlyWorkouts");
+    const weeklyDisplay = document.getElementById("weeklyWorkouts");
+
+    let history = [];
+
+    try {
+        history = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        if (!Array.isArray(history)) history = [];
+    } catch {
+        history = [];
+    }
+
+    const saveHistory = () => {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+    };
+
+    const today = new Date();
+
+    const getDate = value => {
+        const date = new Date(value + "T00:00:00");
+        return Number.isNaN(date.getTime()) ? null : date;
+    };
+
+    function updateStats() {
+
+        const month = today.getMonth();
+        const year = today.getFullYear();
+
+        const startOfWeek = new Date(today);
+        startOfWeek.setHours(0, 0, 0, 0);
+
+        const day = startOfWeek.getDay();
+        startOfWeek.setDate(
+            startOfWeek.getDate() - (day === 0 ? 6 : day - 1)
+        );
+
+        const monthly = history.filter(item => {
+            const date = getDate(item.date);
+
+            return date &&
+                date.getMonth() === month &&
+                date.getFullYear() === year;
+        });
+
+        const weekly = history.filter(item => {
+            const date = getDate(item.date);
+
+            return date &&
+                date >= startOfWeek &&
+                date <= today;
+        });
+
+        totalDisplay.textContent = history.length;
+        monthlyDisplay.textContent = monthly.length;
+        weeklyDisplay.textContent = weekly.length;
+
+    }
+
+    function renderHistory() {
+
+        historyList.innerHTML = "";
+
+        const search = searchInput.value.toLowerCase();
+        const selectedDate = dateInput.value;
+
+        const filtered = history.filter(item => {
+
+            const name = (item.name || item.muscle || "Workout").toLowerCase();
+
+            const matchesSearch =
+                name.includes(search) ||
+                item.date.includes(search);
+
+            const matchesDate =
+                !selectedDate || item.date === selectedDate;
+
+            return matchesSearch && matchesDate;
+
+        });
+
+        if (filtered.length === 0) {
+
+            const empty = document.createElement("div");
+            empty.className = "empty";
+
+            const heading = document.createElement("h3");
+            heading.textContent = "No Workout Records Found";
+
+            const description = document.createElement("p");
+            description.textContent =
+                "Complete a workout to see your training history here.";
+
+            empty.append(heading, description);
+            historyList.appendChild(empty);
+
+            return;
+
+        }
+
+        filtered.slice().reverse().forEach(item => {
+
+            const card = document.createElement("div");
+            card.className = "history-card";
+
+            const info = document.createElement("div");
+
+            const heading = document.createElement("h3");
+            heading.textContent =
+                item.name || item.muscle || "Completed Workout";
+
+            const description = document.createElement("p");
+            description.textContent =
+                "Date: " + item.date;
+
+            info.append(heading, description);
+
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "delete-btn";
+            deleteButton.textContent = "Delete";
+
+            deleteButton.addEventListener("click", () => {
+
+                history = history.filter(
+                    workout => workout.id !== item.id
+                );
+
+                saveHistory();
+                updateStats();
+                renderHistory();
+
+            });
+
+            card.append(info, deleteButton);
+            historyList.appendChild(card);
+
+        });
+
+    }
+
+    searchInput.addEventListener("input", renderHistory);
+    dateInput.addEventListener("change", renderHistory);
+
+    document.getElementById("clearHistory")
+        .addEventListener("click", () => {
+
+            if (!history.length) {
+                alert("There is no workout history to clear.");
+                return;
+            }
+
+            const confirmClear = confirm(
+                "Are you sure you want to delete all workout history?"
+            );
+
+            if (!confirmClear) return;
+
+            history = [];
+
+            saveHistory();
+            updateStats();
+            renderHistory();
+
+        });
+
+    updateStats();
+    renderHistory();
+
+});
+
+</script>
 
 </body>
-
 </html>
