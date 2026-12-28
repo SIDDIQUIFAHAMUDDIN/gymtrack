@@ -1,230 +1,484 @@
-"use strict";
 
-/* =====================================
-   GYMTRACK - APP.JS
-   Homepage JavaScript
-===================================== */
-
-
-/* 1. MOBILE NAVIGATION */
-
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-if (menuToggle && navLinks) {
-
-    menuToggle.addEventListener("click", () => {
-
-        const isOpen = navLinks.classList.toggle("show");
-
-        menuToggle.setAttribute("aria-expanded", isOpen);
-
-        menuToggle.textContent = isOpen ? "✕" : "☰";
-
-    });
-
-    // Close menu after clicking a navigation link
-
-    document.querySelectorAll(".nav-links a").forEach(link => {
-
-        link.addEventListener("click", () => {
-
-            navLinks.classList.remove("show");
-
-            menuToggle.setAttribute("aria-expanded", "false");
-
-            menuToggle.textContent = "☰";
-
-        });
-
-    });
-
-}
-
-
-/* 2. ACTIVE NAVIGATION */
-
-const sections = document.querySelectorAll("main section[id]");
-const navigationItems = document.querySelectorAll(".nav-links a");
-
-if ("IntersectionObserver" in window) {
-
-    const sectionObserver = new IntersectionObserver(entries => {
-
-        entries.forEach(entry => {
-
-            if (entry.isIntersecting) {
-
-                navigationItems.forEach(link => {
-
-                    link.classList.toggle(
-                        "active",
-                        link.getAttribute("href") === "#" + entry.target.id
-                    );
-
-                });
-
-            }
-
-        });
-
-    }, {
-        threshold: 0.3
-    });
-
-    sections.forEach(section => sectionObserver.observe(section));
-
-}
-
-
-/* 3. ANIMATED STATISTICS COUNTERS */
-
-const counters = document.querySelectorAll(".counter");
-
-if ("IntersectionObserver" in window) {
-
-    const counterObserver = new IntersectionObserver(entries => {
-
-        entries.forEach(entry => {
-
-            if (!entry.isIntersecting) return;
-
-            const counter = entry.target;
-
-            const target = Number(counter.dataset.target);
-
-            if (!Number.isFinite(target)) return;
-
-            let current = 0;
-
-            const increment = Math.max(1, Math.ceil(target / 50));
-
-            const timer = setInterval(() => {
-
-                current += increment;
-
-                if (current >= target) {
-
-                    current = target;
-
-                    clearInterval(timer);
-
-                }
-
-                counter.textContent = current;
-
-            }, 30);
-
-            counterObserver.unobserve(counter);
-
-        });
-
-    }, {
-        threshold: 0.5
-    });
-
-    counters.forEach(counter => counterObserver.observe(counter));
-
-} else {
-
-    counters.forEach(counter => {
-        counter.textContent = counter.dataset.target;
-    });
-
-}
-
-
-/* 4. WEEKLY WORKOUT SCHEDULE */
-
-const trainingPlan = {
-
-    Monday: {
-        workout: "CHEST",
-        description: "Upper body chest training session."
-    },
-
-    Tuesday: {
-        workout: "BACK",
-        description: "Back training and pulling movements."
-    },
-
-    Wednesday: {
-        workout: "SHOULDERS",
-        description: "Shoulder training and stability work."
-    },
-
-    Thursday: {
-        workout: "ARMS",
-        description: "Biceps and triceps training session."
-    },
-
-    Friday: {
-        workout: "LEGS",
-        description: "Lower body training session."
-    },
-
-    Saturday: {
-        workout: "ABS",
-        description: "Core training and abdominal exercises."
-    },
-
-    Sunday: {
-        workout: "REST DAY",
-        description: "Recovery and preparation for next week."
+/* =========================================
+   GYMTRACK - MAIN JAVASCRIPT
+   Theme: Red & Black
+========================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    // =====================================
+    // 1. STORAGE FUNCTIONS
+    // =====================================
+
+    function getData(key, fallback = []) {
+        try {
+            const data = JSON.parse(localStorage.getItem(key));
+            return data ?? fallback;
+        } catch {
+            return fallback;
+        }
     }
 
-};
+    function saveData(key, data) {
+        localStorage.setItem(key, JSON.stringify(data));
+    }
 
+    function today() {
+        return new Date().toLocaleDateString("en-IN");
+    }
 
-const dayButtons = document.querySelectorAll(".day");
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
 
-const selectedDay = document.getElementById("selectedDay");
+    // =====================================
+    // 2. WORKOUT DATABASE
+    // =====================================
 
-const selectedWorkout = document.getElementById("selectedWorkout");
+    const workoutData = {
+        chest: [
+            { name: "Bench Press", sets: "4 Sets × 10 Reps" },
+            { name: "Incline Dumbbell Press", sets: "3 Sets × 10 Reps" },
+            { name: "Chest Fly", sets: "3 Sets × 12 Reps" },
+            { name: "Push Ups", sets: "3 Sets × 15 Reps" }
+        ],
 
-const scheduleDescription = document.getElementById("scheduleDescription");
+        back: [
+            { name: "Lat Pulldown", sets: "4 Sets × 10 Reps" },
+            { name: "Cable Row", sets: "3 Sets × 10 Reps" },
+            { name: "One Arm Dumbbell Row", sets: "3 Sets × 10 Reps" },
+            { name: "Back Extension", sets: "3 Sets × 12 Reps" }
+        ],
 
+        shoulders: [
+            { name: "Shoulder Press", sets: "4 Sets × 10 Reps" },
+            { name: "Lateral Raise", sets: "3 Sets × 12 Reps" },
+            { name: "Front Raise", sets: "3 Sets × 12 Reps" },
+            { name: "Reverse Fly", sets: "3 Sets × 12 Reps" }
+        ],
 
-dayButtons.forEach(button => {
+        biceps: [
+            { name: "Barbell Curl", sets: "3 Sets × 12 Reps" },
+            { name: "Hammer Curl", sets: "3 Sets × 12 Reps" },
+            { name: "Dumbbell Curl", sets: "3 Sets × 10 Reps" }
+        ],
 
-    button.addEventListener("click", () => {
+        triceps: [
+            { name: "Tricep Pushdown", sets: "3 Sets × 12 Reps" },
+            { name: "Overhead Extension", sets: "3 Sets × 12 Reps" },
+            { name: "Close Grip Press", sets: "3 Sets × 10 Reps" }
+        ],
 
-        const day = button.dataset.day;
+        legs: [
+            { name: "Squats", sets: "4 Sets × 10 Reps" },
+            { name: "Leg Press", sets: "3 Sets × 12 Reps" },
+            { name: "Leg Extension", sets: "3 Sets × 12 Reps" },
+            { name: "Leg Curl", sets: "3 Sets × 12 Reps" }
+        ],
 
-        // Check whether the selected day exists
+        abs: [
+            { name: "Crunches", sets: "3 Sets × 15 Reps" },
+            { name: "Plank", sets: "3 Sets × 30 Seconds" },
+            { name: "Leg Raises", sets: "3 Sets × 12 Reps" }
+        ]
+    };
 
-        if (!trainingPlan[day]) return;
+    // =====================================
+    // 3. MOBILE NAVIGATION
+    // =====================================
 
-        // Update active button
+    const menuBtn = document.querySelector(".menu-btn");
+    const navLinks = document.querySelector(".nav-links");
 
-        dayButtons.forEach(item => {
-            item.classList.remove("active");
+    if (menuBtn && navLinks) {
+        menuBtn.addEventListener("click", () => {
+            navLinks.classList.toggle("show");
         });
 
-        button.classList.add("active");
+        navLinks.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("show");
+            });
+        });
+    }
 
-        // Update schedule information
+    // Highlight current page
+    const currentPage = location.pathname.split("/").pop() || "index.html";
 
-        selectedDay.textContent = day.toUpperCase();
+    document.querySelectorAll(".nav-links a").forEach(link => {
+        const linkPage = link.getAttribute("href")?.split("/").pop();
 
-        selectedWorkout.textContent = trainingPlan[day].workout;
+        if (linkPage === currentPage) {
+            link.classList.add("active");
+        }
+    });
 
-        scheduleDescription.textContent =
-            trainingPlan[day].description;
+    // =====================================
+    // 4. WORKOUT PAGE
+    // =====================================
 
+    const muscleButtons = document.querySelectorAll("[data-muscle]");
+    const workoutList = document.getElementById("workoutList");
+    const completeWorkout = document.getElementById("completeWorkout");
+
+    let selectedMuscle = "chest";
+
+    function renderWorkout(muscle) {
+        if (!workoutList || !workoutData[muscle]) return;
+
+        selectedMuscle = muscle;
+
+        muscleButtons.forEach(button => {
+            button.classList.toggle(
+                "active",
+                button.dataset.muscle === muscle
+            );
+        });
+
+        workoutList.innerHTML = workoutData[muscle].map((exercise, index) => `
+            <div class="exercise-card">
+                <h3>${index + 1}. ${escapeHTML(exercise.name)}</h3>
+                <p class="sets">${escapeHTML(exercise.sets)}</p>
+            </div>
+        `).join("");
+
+        const exerciseCount = document.getElementById("exerciseCount");
+
+        if (exerciseCount) {
+            exerciseCount.textContent = workoutData[muscle].length;
+        }
+    }
+
+    muscleButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            renderWorkout(button.dataset.muscle);
+        });
+    });
+
+    if (workoutList && muscleButtons.length > 0) {
+        const firstMuscle = muscleButtons[0].dataset.muscle;
+
+        if (workoutData[firstMuscle]) {
+            renderWorkout(firstMuscle);
+        } else {
+            renderWorkout("chest");
+        }
+    }
+
+    if (completeWorkout) {
+        completeWorkout.addEventListener("click", () => {
+            const history = getData("gymtrack_history");
+
+            history.push({
+                id: Date.now(),
+                muscle: selectedMuscle,
+                date: today(),
+                completedAt: new Date().toISOString()
+            });
+
+            saveData("gymtrack_history", history);
+
+            alert("Workout completed successfully!");
+
+            updateDashboard();
+        });
+    }
+
+    // =====================================
+    // 5. DASHBOARD
+    // =====================================
+
+    function updateDashboard() {
+        const history = getData("gymtrack_history");
+        const profile = getData("gymtrack_profile", {});
+
+        const totalWorkouts = document.getElementById("totalWorkouts");
+        const todayWorkouts = document.getElementById("todayWorkouts");
+        const exerciseCount = document.getElementById("exerciseCount");
+        const userName = document.getElementById("userName");
+        const userWeight = document.getElementById("userWeight");
+        const userGoal = document.getElementById("userGoal");
+
+        if (totalWorkouts) {
+            totalWorkouts.textContent = history.length;
+        }
+
+        if (todayWorkouts) {
+            todayWorkouts.textContent = history.filter(
+                item => item.date === today()
+            ).length;
+        }
+
+        if (userName) {
+            userName.textContent = profile.name || "Athlete";
+        }
+
+        if (userWeight) {
+            userWeight.textContent = profile.weight
+                ? `${profile.weight} kg`
+                : "--";
+        }
+
+        if (userGoal) {
+            userGoal.textContent = profile.goal || "Set your goal";
+        }
+
+        if (exerciseCount && !workoutList) {
+            exerciseCount.textContent = Object.values(workoutData)
+                .reduce((total, exercises) => total + exercises.length, 0);
+        }
+    }
+
+    updateDashboard();
+
+    // =====================================
+    // 6. PROFILE PAGE
+    // =====================================
+
+    const profileForm = document.getElementById("profileForm");
+
+    if (profileForm) {
+        const profile = getData("gymtrack_profile", {});
+
+        ["name", "age", "weight", "height", "goal"].forEach(field => {
+            const input = profileForm.querySelector(`[name="${field}"]`);
+
+            if (input && profile[field] !== undefined) {
+                input.value = profile[field];
+            }
+        });
+
+        profileForm.addEventListener("submit", event => {
+            event.preventDefault();
+
+            const formData = new FormData(profileForm);
+            const newProfile = {};
+
+            ["name", "age", "weight", "height", "goal"].forEach(field => {
+                newProfile[field] = formData.get(field) || "";
+            });
+
+            saveData("gymtrack_profile", newProfile);
+
+            alert("Profile saved successfully!");
+
+            updateDashboard();
+        });
+    }
+
+    // =====================================
+    // 7. PLANNER PAGE
+    // =====================================
+
+    const plannerForm = document.getElementById("plannerForm");
+    const plannerList = document.getElementById("plannerList");
+
+    function renderPlanner() {
+        if (!plannerList) return;
+
+        const plans = getData("gymtrack_planner");
+
+        if (plans.length === 0) {
+            plannerList.innerHTML = `
+                <p class="muted">No activities added yet.</p>
+            `;
+            return;
+        }
+
+        plannerList.innerHTML = plans.map(plan => `
+            <div class="planner-item">
+                <div>
+                    <h3>${escapeHTML(plan.activity)}</h3>
+                    <p>${escapeHTML(plan.day)}</p>
+                </div>
+
+                <button class="btn btn-danger"
+                    data-delete-plan="${plan.id}">
+                    Delete
+                </button>
+            </div>
+        `).join("");
+    }
+
+    if (plannerForm) {
+        plannerForm.addEventListener("submit", event => {
+            event.preventDefault();
+
+            const day = document.getElementById("plannerDay");
+            const activity = document.getElementById("plannerActivity");
+
+            if (!day || !activity || !day.value || !activity.value.trim()) {
+                alert("Please fill in all planner fields.");
+                return;
+            }
+
+            const plans = getData("gymtrack_planner");
+
+            plans.push({
+                id: Date.now(),
+                day: day.value,
+                activity: activity.value.trim()
+            });
+
+            saveData("gymtrack_planner", plans);
+
+            plannerForm.reset();
+            renderPlanner();
+        });
+    }
+
+    if (plannerList) {
+        plannerList.addEventListener("click", event => {
+            const button = event.target.closest("[data-delete-plan]");
+
+            if (!button) return;
+
+            const id = Number(button.dataset.deletePlan);
+
+            const updatedPlans = getData("gymtrack_planner")
+                .filter(plan => plan.id !== id);
+
+            saveData("gymtrack_planner", updatedPlans);
+            renderPlanner();
+        });
+
+        renderPlanner();
+    }
+
+    // =====================================
+    // 8. PROGRESS PAGE
+    // =====================================
+
+    const progressForm = document.getElementById("progressForm");
+    const progressHistory = document.getElementById("progressHistory");
+
+    function renderProgress() {
+        if (!progressHistory) return;
+
+        const progress = getData("gymtrack_progress");
+
+        if (progress.length === 0) {
+            progressHistory.innerHTML = `
+                <p class="muted">No progress entries yet.</p>
+            `;
+            return;
+        }
+
+        progressHistory.innerHTML = progress.slice().reverse().map(item => `
+            <div class="progress-card">
+                <h3>${escapeHTML(item.weight)} kg</h3>
+                <p class="muted">${escapeHTML(item.date)}</p>
+            </div>
+        `).join("");
+    }
+
+    if (progressForm) {
+        progressForm.addEventListener("submit", event => {
+            event.preventDefault();
+
+            const weightInput = document.getElementById("progressWeight");
+
+            if (!weightInput || !weightInput.value) {
+                alert("Please enter a value.");
+                return;
+            }
+
+            const weight = Number(weightInput.value);
+
+            if (!Number.isFinite(weight) || weight <= 0) {
+                alert("Please enter a valid value.");
+                return;
+            }
+
+            const progress = getData("gymtrack_progress");
+
+            progress.push({
+                id: Date.now(),
+                weight,
+                date: today()
+            });
+
+            saveData("gymtrack_progress", progress);
+
+            progressForm.reset();
+            renderProgress();
+        });
+    }
+
+    renderProgress();
+
+    // =====================================
+    // 9. WORKOUT HISTORY PAGE
+    // =====================================
+
+    const historyList = document.getElementById("historyList");
+
+    function renderHistory() {
+        if (!historyList) return;
+
+        const history = getData("gymtrack_history");
+
+        if (history.length === 0) {
+            historyList.innerHTML = `
+                <p class="muted">No completed workouts yet.</p>
+            `;
+            return;
+        }
+
+        historyList.innerHTML = history.slice().reverse().map(item => `
+            <div class="history-item">
+                <div>
+                    <h3>${escapeHTML(item.muscle || "Completed Workout")}</h3>
+                    <small>${escapeHTML(item.date || "")}</small>
+                </div>
+
+                <button class="btn btn-danger"
+                    data-delete-history="${item.id}">
+                    Delete
+                </button>
+            </div>
+        `).join("");
+    }
+
+    if (historyList) {
+        historyList.addEventListener("click", event => {
+            const button = event.target.closest("[data-delete-history]");
+
+            if (!button) return;
+
+            const id = Number(button.dataset.deleteHistory);
+
+            const updatedHistory = getData("gymtrack_history")
+                .filter(item => item.id !== id);
+
+            saveData("gymtrack_history", updatedHistory);
+
+            renderHistory();
+            updateDashboard();
+        });
+
+        renderHistory();
+    }
+
+    // =====================================
+    // 10. CURRENT DATE
+    // =====================================
+
+    const dateElements = document.querySelectorAll(".current-date");
+
+    dateElements.forEach(element => {
+        element.textContent = new Date().toLocaleDateString("en-IN", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
     });
 
 });
-
-
-/* 5. CONSOLE MESSAGE */
-
-console.log(
-    "%c GYMTRACK ",
-    "background:#ed202b;color:white;font-size:20px;font-weight:bold;padding:10px;"
-);
-
-console.log(
-    "%c Train Smart. Track Progress. Get Stronger.",
-    "color:#ed202b;font-size:12px;font-weight:bold;"
-);
