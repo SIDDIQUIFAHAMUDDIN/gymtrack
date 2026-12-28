@@ -1,121 +1,241 @@
 
+/* =========================================
+   GYMTRACK - DIET JAVASCRIPT
+   Image-Based Meal Tracker
+========================================= */
+
 document.addEventListener("DOMContentLoaded", () => {
 
-    // GymTrack Diet System
     const mealForm = document.getElementById("mealForm");
+    const mealList = document.getElementById("mealList");
     const mealName = document.getElementById("mealName");
     const mealType = document.getElementById("mealType");
-    const mealCalories = document.getElementById("mealCalories");
-    const mealProtein = document.getElementById("mealProtein");
-    const mealList = document.getElementById("mealList");
 
-    const today = new Date().toISOString().split("T")[0];
+    const STORAGE_KEY = "gymtrack_diet";
 
-    let meals = JSON.parse(localStorage.getItem("gymtrack_diet")) || [];
+    // =====================================
+    // MEAL IMAGE DATABASE
+    // =====================================
 
-    // Save meals
-    function saveMeals() {
-        localStorage.setItem("gymtrack_diet", JSON.stringify(meals));
+    const mealImages = {
+        breakfast:
+        "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=800",
+
+        lunch:
+        "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800",
+
+        dinner:
+        "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800",
+
+        snack:
+        "https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800",
+
+        other:
+        "https://images.unsplash.com/photo-1547592180-85f173990554?w=800"
+    };
+
+    // =====================================
+    // SAMPLE MEAL IDEAS
+    // =====================================
+
+    const mealIdeas = [
+        {
+            name: "Oats & Fresh Fruits",
+            type: "breakfast",
+            description: "A breakfast idea with oats and fruit."
+        },
+        {
+            name: "Vegetable Rice Bowl",
+            type: "lunch",
+            description: "Rice served with colourful vegetables."
+        },
+        {
+            name: "Healthy Salad Bowl",
+            type: "dinner",
+            description: "A colourful combination of vegetables."
+        },
+        {
+            name: "Fruit & Nuts",
+            type: "snack",
+            description: "A simple snack idea."
+        },
+        {
+            name: "Dal & Roti",
+            type: "other",
+            description: "A familiar, balanced meal idea."
+        }
+    ];
+
+    // =====================================
+    // STORAGE
+    // =====================================
+
+    function getMeals() {
+        try {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch {
+            return [];
+        }
     }
 
-    // Render meals
+    function saveMeals(meals) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(meals));
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
+
+    function getImage(type) {
+        return mealImages[type] || mealImages.other;
+    }
+
+    // =====================================
+    // DISPLAY MEAL IDEAS
+    // =====================================
+
+    const mealIdeasContainer =
+        document.getElementById("mealIdeas");
+
+    if (mealIdeasContainer) {
+        mealIdeasContainer.innerHTML = mealIdeas.map(meal => `
+            <article class="meal-card">
+                <img
+                    src="${getImage(meal.type)}"
+                    alt="${escapeHTML(meal.name)}"
+                    loading="lazy"
+                >
+
+                <div class="meal-card-content">
+                    <span class="badge">
+                        ${escapeHTML(meal.type)}
+                    </span>
+
+                    <h3>${escapeHTML(meal.name)}</h3>
+
+                    <p>${escapeHTML(meal.description)}</p>
+                </div>
+            </article>
+        `).join("");
+    }
+
+    // =====================================
+    // DISPLAY SAVED MEALS
+    // =====================================
+
     function renderMeals() {
         if (!mealList) return;
 
-        mealList.innerHTML = "";
+        const meals = getMeals();
 
-        const todaysMeals = meals.filter(meal => meal.date === today);
-
-        todaysMeals.forEach(meal => {
-            const item = document.createElement("div");
-            item.className = "meal-item";
-
-            const info = document.createElement("div");
-
-            const heading = document.createElement("h3");
-            heading.textContent = meal.name;
-
-            const details = document.createElement("p");
-            details.textContent =
-                `${meal.type} | ${meal.calories} kcal | ${meal.protein}g Protein`;
-
-            info.append(heading, details);
-
-            const deleteBtn = document.createElement("button");
-            deleteBtn.textContent = "Delete";
-            deleteBtn.className = "delete-meal";
-
-            deleteBtn.addEventListener("click", () => {
-                meals = meals.filter(m => m.id !== meal.id);
-                saveMeals();
-                renderMeals();
-            });
-
-            item.append(info, deleteBtn);
-            mealList.appendChild(item);
-        });
-
-        updateNutrition();
-    }
-
-    // Update nutrition totals
-    function updateNutrition() {
-        const todaysMeals = meals.filter(meal => meal.date === today);
-
-        const totalCalories = todaysMeals.reduce(
-            (sum, meal) => sum + meal.calories, 0
-        );
-
-        const totalProtein = todaysMeals.reduce(
-            (sum, meal) => sum + meal.protein, 0
-        );
-
-        const calorieElement = document.getElementById("totalCalories");
-        const proteinElement = document.getElementById("totalProtein");
-
-        if (calorieElement) {
-            calorieElement.textContent = totalCalories;
+        if (meals.length === 0) {
+            mealList.innerHTML = `
+                <div class="empty-meals">
+                    <h3>No meals added yet</h3>
+                    <p>Start building your meal journal.</p>
+                </div>
+            `;
+            return;
         }
 
-        if (proteinElement) {
-            proteinElement.textContent = proteinElement.textContent =
-                totalProtein + "g";
-        }
+        mealList.innerHTML = meals.slice().reverse().map(meal => `
+            <article class="meal-card saved-meal">
+
+                <img
+                    src="${getImage(meal.type)}"
+                    alt="${escapeHTML(meal.name)}"
+                    loading="lazy"
+                >
+
+                <div class="meal-card-content">
+
+                    <span class="badge">
+                        ${escapeHTML(meal.type)}
+                    </span>
+
+                    <h3>${escapeHTML(meal.name)}</h3>
+
+                    <p>${escapeHTML(meal.date)}</p>
+
+                    <button
+                        class="btn btn-danger"
+                        data-delete-meal="${meal.id}"
+                        type="button"
+                    >
+                        Delete Meal
+                    </button>
+
+                </div>
+            </article>
+        `).join("");
     }
 
-    // Add meal
+    // =====================================
+    // ADD MEAL
+    // =====================================
+
     if (mealForm) {
         mealForm.addEventListener("submit", event => {
             event.preventDefault();
 
-            const name = mealName.value.trim();
-            const calories = Number(mealCalories.value);
-            const protein = Number(mealProtein.value);
+            const name = mealName?.value.trim();
+            const type = mealType?.value;
 
-            if (!name || !mealType.value ||
-                calories < 0 || protein < 0 ||
-                !Number.isFinite(calories) ||
-                !Number.isFinite(protein)) {
-                alert("Please enter valid meal details.");
+            if (!name || !type) {
+                alert("Please enter your meal name and category.");
                 return;
             }
+
+            const meals = getMeals();
 
             meals.push({
                 id: Date.now(),
                 name,
-                type: mealType.value,
-                calories,
-                protein,
-                date: today
+                type,
+                date: new Date().toLocaleDateString("en-IN")
             });
 
-            saveMeals();
+            saveMeals(meals);
+
             mealForm.reset();
+            renderMeals();
+
+            alert("Meal added successfully!");
+        });
+    }
+
+    // =====================================
+    // DELETE MEAL
+    // =====================================
+
+    if (mealList) {
+        mealList.addEventListener("click", event => {
+
+            const button = event.target.closest("[data-delete-meal]");
+
+            if (!button) return;
+
+            const id = Number(button.dataset.deleteMeal);
+
+            const updatedMeals = getMeals().filter(
+                meal => meal.id !== id
+            );
+
+            saveMeals(updatedMeals);
             renderMeals();
         });
     }
 
-    // Initial load
+    // =====================================
+    // INITIALIZE
+    // =====================================
+
     renderMeals();
 
 });
