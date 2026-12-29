@@ -972,3 +972,25 @@ footer span {
         height: 210px;
     }
 }
+.exercise-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 25px;
+    background: #ed3030;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    border-radius: 8px;
+    border: 1px solid #ff5555;
+    transition: .3s ease;
+}
+
+.exercise-btn:hover {
+    background: #fff;
+    color: #ed3030;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #ed303044;
+}
