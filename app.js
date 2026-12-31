@@ -478,76 +478,7 @@ document.addEventListener("DOMContentLoaded", () => {
             day: "numeric",
             month: "long",
             year: "numeric"
-           let trainerAssignments = JSON.parse(
-    localStorage.getItem("gymtrack_trainer_assignments")
-) || [];
-
-function saveAssignments() {
-    localStorage.setItem(
-        "gymtrack_trainer_assignments",
-        JSON.stringify(trainerAssignments)
-    );
-}
-
-function assignTrainer() {
-    const trainer = document.getElementById("trainerName")
-        .value.trim();
-
-    const client = document.getElementById("clientName")
-        .value.trim();
-
-    if (!trainer || !client) {
-        alert("Please enter both trainer and client names.");
-        return;
-    }
-
-    trainerAssignments.push({
-        id: Date.now(),
-        trainer: trainer,
-        client: client
-    });
-
-    saveAssignments();
-    displayAssignments();
-
-    document.getElementById("trainerName").value = "";
-    document.getElementById("clientName").value = "";
-}
-
-function displayAssignments() {
-    const list = document.getElementById("assignmentList");
-
-    list.innerHTML = "";
-
-    trainerAssignments.forEach(item => {
-        const row = document.createElement("tr");
-
-        const trainerCell = document.createElement("td");
-        trainerCell.textContent = item.trainer;
-
-        const clientCell = document.createElement("td");
-        clientCell.textContent = item.client;
-
-        const actionCell = document.createElement("td");
-        const removeButton = document.createElement("button");
-
-        removeButton.textContent = "Remove";
-        removeButton.onclick = () => {
-            trainerAssignments = trainerAssignments.filter(
-                assignment => assignment.id !== item.id
-            );
-
-            saveAssignments();
-            displayAssignments();
-        };
-
-        actionCell.appendChild(removeButton);
-        row.append(trainerCell, clientCell, actionCell);
-        list.appendChild(row);
-    });
-}
-
-displayAssignments();
+           
         });
     });
 
