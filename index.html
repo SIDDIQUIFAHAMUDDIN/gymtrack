@@ -1186,6 +1186,41 @@ document.querySelectorAll(".nav-links a").forEach(link => {
 document.getElementById("year").textContent =
     new Date().getFullYear();
 </script>
+<a href="admin.html" class="admin-dumbbell-btn">
+    <span class="dumbbell-icon">🏋️</span>
+    <span>ADMIN</span>
+</a>
 
+<style>
+.admin-dumbbell-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 22px;
+    background: #e51f2a;
+    color: #fff;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    border: 2px solid #ff303a;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(229, 31, 42, 0.35);
+    transition: 0.3s ease;
+}
+
+.admin-dumbbell-btn:hover {
+    background: #fff;
+    color: #e51f2a;
+    transform: translateY(-3px);
+    box-shadow: 0 0 22px rgba(229, 31, 42, 0.6);
+}
+
+.dumbbell-icon {
+    font-size: 22px;
+}
+</style>
 </body>
 </html>
