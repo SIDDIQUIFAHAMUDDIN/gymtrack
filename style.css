@@ -994,3 +994,94 @@ footer span {
     transform: translateY(-4px);
     box-shadow: 0 8px 25px #ed303044;
 }
+
+.trainer-section {
+    background: #151515;
+    padding: 30px;
+    margin: 30px 0;
+    border: 1px solid #333;
+    border-radius: 12px;
+}
+
+.trainer-section h2 {
+    color: white;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.trainer-section h2 span {
+    color: #ed292f;
+}
+
+.trainer-section p {
+    color: #999;
+    margin-bottom: 25px;
+}
+
+.trainer-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.trainer-form input {
+    flex: 1;
+    min-width: 180px;
+    padding: 14px;
+    background: #222;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 6px;
+}
+
+.trainer-form button {
+    padding: 14px 20px;
+    background: #ed292f;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.trainer-section h3 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.trainer-section table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.trainer-section th,
+.trainer-section td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #333;
+    color: white;
+}
+
+.trainer-section th {
+    color: #ed292f;
+}
+
+.trainer-section td button {
+    background: #ed292f;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+@media(max-width:600px) {
+    .trainer-section {
+        padding: 15px;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+}
